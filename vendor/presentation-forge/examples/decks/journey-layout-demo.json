@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Journey Layout Demo",
+    "filename": "journey-layout-demo.html"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Journey Layout Demo",
+      "subtitle": "Progression and split-diagram examples"
+    },
+    {
+      "layout": "image_text",
+      "title": "Split With Diagram",
+      "subtitle": "Use Mermaid instead of a static image",
+      "image_side": "right",
+      "body": "This keeps the same visual rhythm as image_text, but the visual panel becomes a live Mermaid diagram.",
+      "bullets": [
+        "Good for flows that need to stay editable.",
+        "Keeps the text on one side and the system picture on the other."
+      ],
+      "mermaid": "flowchart LR\n  A[Prompt] --> B[Agent]\n  B --> C[Deck]\n  C --> D[Presentation]"
+    },
+    {
+      "layout": "journey",
+      "title": "Increasing Difficulty",
+      "subtitle": "Entry to expert",
+      "items": [
+        {
+          "stage": "Entry",
+          "label": "Prompting",
+          "icon": "💬",
+          "text": "Ask better questions"
+        },
+        {
+          "stage": "Beginner",
+          "label": "Artifacts",
+          "icon_file": "document",
+          "text": "Capture reusable outputs"
+        },
+        {
+          "stage": "Intermediate",
+          "label": "Agents",
+          "icon_file": "agent",
+          "text": "Delegate bounded tasks"
+        },
+        {
+          "stage": "Advanced",
+          "label": "Harnesses",
+          "icon_file": "build",
+          "text": "Control workflow and validation"
+        }
+      ],
+      "caption": "Use short labels and one-line explanations for the cleanest result."
+    }
+  ]
+}

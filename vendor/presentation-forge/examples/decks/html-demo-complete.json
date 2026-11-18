@@ -1,0 +1,195 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "HTML Demo",
+  "subtitle": "A canonical browser-first showcase for HAAL PPTX Forge",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "PoV",
+  "confidentiality": "Internal",
+  "narrator": {
+    "persona": "a technical presenter showing the strongest browser-native parts of the platform",
+    "tone": "clear, direct, slightly animated",
+    "pacing": "one visual beat at a time, no filler",
+    "language": "en",
+    "avoid": ["as you can see", "moving on", "bullet point one"]
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "HTML Demo",
+      "subtitle": "The browser-first showcase for layouts, effects, and visual upgrade paths",
+      "badge": "canonical HTML demo",
+      "badge_color": "#0f172a",
+      "badge_text_color": "#93c5fd",
+      "brand": "haal-ai · HTML-first workflow",
+      "narration": "This deck is the canonical HTML demo for the platform. It does not try to prove every field in the schema. Instead, it shows the browser-first experience at its best: visual layouts, hover detail, zoomable diagrams, chart rendering, theme cycling, and a clean path from simple slide to richer slide."
+    },
+    {
+      "layout": "agenda",
+      "title": "What this HTML demo proves",
+      "two_col": true,
+      "items": [
+        {"label": "Visual-first authoring", "sublabel": "images, icons, logos, and stronger layout choice"},
+        {"label": "Interactive runtime", "sublabel": "tooltips, reveal, search, fullscreen, theme switch"},
+        {"label": "Diagram support", "sublabel": "Mermaid plus click-to-zoom and node tooltips"},
+        {"label": "Chart support", "sublabel": "native ECharts in HTML"},
+        {"label": "Decision guidance", "sublabel": "message shape to layout choice"},
+        {"label": "Portable workflow", "sublabel": "iterate in HTML before packaging elsewhere"}
+      ],
+      "narration": "The goal is focused. This demo proves the browser is the primary review and presentation surface. It highlights the visual-first layouts, the interactive runtime features, the Mermaid and chart support, and the practical decision logic for choosing a layout by message shape."
+    },
+    {
+      "layout": "section",
+      "title": "HTML Is The Primary Experience",
+      "subtitle": "It is where the platform feels richest and cheapest to iterate"
+    },
+    {
+      "layout": "icon_flow",
+      "title": "The authoring loop is short on purpose",
+      "icon_size": 76,
+      "rows": [
+        {
+          "items": [
+            {"label": "Draft", "icon_file": "document", "sublabel": "deck JSON", "tooltip": "Write slide titles, choose layouts, and keep the message visible before you polish details."},
+            {"label": "Render", "icon_file": "logic", "sublabel": "HTML output", "tooltip": "The renderer produces a single browser-ready file for fast review and playback."},
+            {"label": "Review", "icon_file": "meeting", "sublabel": "fix density", "tooltip": "Change slide order, titles, and layout choices while iteration is still cheap."}
+          ],
+          "arrows": ["becomes", "enables"]
+        },
+        {
+          "items": [
+            {"label": "Narrate", "icon_file": "human", "sublabel": "spoken layer", "tooltip": "Add narration only after the structure stops moving."},
+            {"label": "Record", "icon_file": "meeting", "sublabel": "video path", "tooltip": "HTML can drive self-running recorded playback cleanly."},
+            {"label": "Package", "icon_file": "build", "sublabel": "handoff later", "tooltip": "Once stable, export or package for other formats if needed."}
+          ],
+          "arrows": ["can drive", "ends as"]
+        }
+      ],
+      "caption": "Hover any node to reveal the extra explanation without cluttering the slide.",
+      "narration": "This is the core workflow in one slide. Draft the deck, render to HTML, and review it while the structure is still fluid. Only after that do you add narration, record playback, or package the result elsewhere. The tooltips here show the browser-specific strength clearly: the slide can stay clean while still carrying deeper detail on demand."
+    },
+    {
+      "layout": "image_text",
+      "title": "If the image carries the idea, let it lead",
+      "subtitle": "Move from text-first to image-led explanation when a real visual exists",
+      "image": "../../.assets/images/architecture.svg",
+      "image_side": "left",
+      "body": "HTML makes image-led slides easy to iterate because the review loop is immediate. When a real illustration exists, this layout usually communicates more clearly than another abstract bullet list.",
+      "bullets": [
+        "use one strong illustration, not a decorative filler",
+        "pair it with a short body paragraph and a small list",
+        "switch image side based on reading priority"
+      ],
+      "narration": "This is the upgrade path authors should use more often. If there is a meaningful visual, stop treating the slide like a text problem. Put the image on the leading side, keep the body short, and let the illustration do part of the explanation."
+    },
+    {
+      "layout": "key_points",
+      "title": "Peer concepts read better as cards than as bullets",
+      "points": [
+        {"title": "Message first", "text": "Slide titles should tell the audience what to think.", "icon_file": "human-idea", "tooltip": "A title like 'Latency dropped 40%' is better than 'Performance results'."},
+        {"title": "Visual bias", "text": "Prefer grids, images, flows, or diagrams over fallback bullets.", "icon_file": "improvment", "tooltip": "The layout should match the structure of the message rather than flattening everything into a list."},
+        {"title": "Cheap iteration", "text": "HTML makes it practical to cut, merge, and reframe slides fast.", "icon_file": "coder", "tooltip": "That speed is why HTML should absorb most of the revision work."}
+      ],
+      "narration": "Cards are often the right middle ground. They are more visual than bullets, but still disciplined enough for technical content. Tooltips make them even stronger in HTML, because the slide can stay scannable while still exposing deeper explanation to anyone who wants it."
+    },
+    {
+      "layout": "bullets",
+      "title": "Bullets still have a place, but they need structure",
+      "bullets": [
+        "Use bullets for summary, recap, or a short meeting outcome.",
+        "Add a callout when one line matters more than the others.",
+        {"text": "Use tooltip bullets for optional nuance.", "tooltip": "This keeps the slide readable while still supporting deeper inspection in the browser."},
+        "If the list describes a process or a system, switch layouts instead of adding more bullets."
+      ],
+      "callout": "Best rule: bullets are a fallback, not the visual default.",
+      "side_visual": "graph TD\n  A[raw list] --> B{real message shape}\n  B -->|peer concepts| C[key_points]\n  B -->|process| D[flow]\n  B -->|system| E[icon_flow]",
+      "narration": "Bullets are still useful, but only when they are treated with restraint. The browser helps here as well. A callout can isolate the key line, and a small Mermaid side visual can redirect the author toward a better layout if the list is really a process or a system in disguise."
+    },
+    {
+      "layout": "section",
+      "title": "Browser-Only Strengths",
+      "subtitle": "Diagrams, charts, reveal, theme cycling, and richer inspection"
+    },
+    {
+      "layout": "diagram",
+      "title": "Mermaid becomes a real presentation asset in HTML",
+      "mermaid": "flowchart LR\n  A[Deck JSON] --> B[render_html.py]\n  B --> C[Interactive HTML]\n  C --> D[Theme cycle]\n  C --> E[Search]\n  C --> F[Notes]\n  C --> G[Zoomable diagrams]",
+      "side_text": "Click the diagram in HTML to zoom it fullscreen. Hover nodes to see the tooltip layer without crowding the diagram labels.",
+      "tooltips": {
+        "Deck JSON": "Single source of truth for structure and content.",
+        "Interactive HTML": "Where the platform exposes its richest runtime behavior.",
+        "Theme cycle": "The palette can be stress-tested live from the rendered deck.",
+        "Zoomable diagrams": "Large technical diagrams become usable during live review."
+      },
+      "caption": "This is one of the clearest examples of HTML surpassing PPTX in the current platform.",
+      "narration": "This slide demonstrates one of the strongest HTML-only advantages. Mermaid is not just dumped into the page. It becomes interactive presentation material. You can zoom it, inspect it, and enrich it with node tooltips while keeping the base diagram readable."
+    },
+    {
+      "layout": "chart",
+      "title": "HTML can render the chart instead of approximating it",
+      "chart_type": "line",
+      "echarts_option": {
+        "tooltip": {"trigger": "axis"},
+        "legend": {"data": ["Draft quality", "Visual richness"]},
+        "xAxis": {"type": "category", "data": ["Initial draft", "After layout choice", "After HTML review", "After narration"]},
+        "yAxis": {"type": "value", "max": 100},
+        "series": [
+          {"name": "Draft quality", "type": "line", "smooth": true, "data": [38, 62, 84, 90]},
+          {"name": "Visual richness", "type": "line", "smooth": true, "data": [20, 55, 78, 82]}
+        ]
+      },
+      "caption": "Use `chart` when the audience genuinely needs a chart. If a number or small set of numbers is enough, prefer `stats`.",
+      "narration": "Charts are another clear HTML-first strength. When the message needs a real chart, the browser can render it directly rather than forcing the author into a table or a screenshot. That gives the platform a legitimate data-visualization lane for browser playback."
+    },
+    {
+      "layout": "step_by_step",
+      "title": "Reveal helps pace longer procedural explanation",
+      "reveal": true,
+      "two_col": true,
+      "steps": [
+        {"title": "Write the message title", "body": "Lead with the conclusion, not the topic label.", "icon": "1"},
+        {"title": "Choose the message shape", "body": "List, process, system, image-led explanation, number, or quote.", "icon": "2"},
+        {"title": "Pick the simplest fitting layout", "body": "Do not decorate before you choose the right shape.", "icon": "3"},
+        {"title": "Upgrade visually", "body": "Use image, icon, tooltip, or body panel where it truly helps.", "icon": "4"},
+        {"title": "Render HTML", "body": "Review the deck where it is fastest to improve.", "icon": "5"},
+        {"title": "Only then package", "body": "Move to video or PPTX once the deck stops changing structurally.", "icon": "6"}
+      ],
+      "caption": "Use arrow key reveal in the rendered HTML deck to control pace slide by slide.",
+      "narration": "Reveal is not a gimmick when the slide contains an ordered explanation. It lets the browser playback control pacing without changing the underlying content model. That is especially useful in a live walkthrough where too much visible structure at once would flatten the explanation."
+    },
+    {
+      "layout": "icon_grid",
+      "title": "Logos make ecosystem slides feel more deliberate",
+      "cols": 5,
+      "icon_size": 64,
+      "items": [
+        {"label": "GitHub", "icon_file": "github"},
+        {"label": "Microsoft", "icon_file": "microsoft"},
+        {"label": "Google", "icon_file": "google"},
+        {"label": "Oracle", "icon_file": "oracle"},
+        {"label": "PostgreSQL", "icon_file": "postgresql"}
+      ],
+      "caption": "When tools or brands are named explicitly, use logos from `.assets/logos/` instead of leaving the slide abstract.",
+      "narration": "This is a simple but important upgrade path. If the slide names actual platforms, use the logos. The browser renderer makes that easy, and the result feels more intentional than a text-only ecosystem slide."
+    },
+    {
+      "layout": "stats",
+      "title": "The HTML demo should prove the browser experience, not just schema coverage",
+      "items": [
+        {"value": "24", "label": "layouts in platform", "sublabel": "full current surface"},
+        {"value": "4", "label": "runtime themes", "sublabel": "cycle in the rendered deck"},
+        {"value": "5", "label": "browser strengths", "sublabel": "tooltips, zoom, chart, reveal, search"}
+      ],
+      "caption": "The HTML demo is meant to feel like a product tour, not a schema dump.",
+      "narration": "This is the framing slide. The HTML demo should not merely enumerate support. It should make the browser experience feel coherent and worth using as the main review and presentation surface."
+    },
+    {
+      "layout": "title",
+      "title": "HTML Demo",
+      "subtitle": "Use the browser to discover the right deck before you package the finished one.",
+      "badge": "render this first",
+      "narration": "That is the purpose of the canonical HTML demo. It shows the platform at full browser fidelity and reinforces the recommended workflow: discover, refine, and present in HTML first. Package later."
+    }
+  ]
+}

@@ -1,0 +1,2293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/pptx-forge/deck.schema.json",
+  "title": "PPTX-Forge Deck",
+  "description": "JSON schema for presentation decks consumed by render_html.py and render_pptx.py",
+  "type": "object",
+  "required": [
+    "slides"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reference": {
+      "type": "object",
+      "required": ["file", "sha256", "slide_count", "size_emu", "include_hidden"],
+      "properties": {
+        "file": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "slide_count": {"type": "integer", "minimum": 1},
+        "size_emu": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+        "include_hidden": {"type": "boolean"},
+        "pdf_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "visual_fidelity": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string",
+      "description": "Company or team name shown in footer"
+    },
+    "author": {
+      "type": "string",
+      "description": "Presenter name or ID shown as @author"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Clickable mailto link in footer"
+    },
+    "site": {
+      "type": "string",
+      "format": "uri",
+      "description": "Website URL shown in footer"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Presentation date (YYYY-MM-DD)"
+    },
+    "valid_until": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Expiry date (YYYY-MM-DD); omit for no expiry"
+    },
+    "maturity": {
+      "type": "string",
+      "enum": [
+        "Ideation",
+        "PoC",
+        "PoV",
+        "Production",
+        "POC",
+        "POV",
+        "IDEATION",
+        "PRODUCTION"
+      ],
+      "description": "Readiness stage shown as a badge (case-insensitive by convention)"
+    },
+    "confidentiality": {
+      "type": "string",
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Secret",
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "SECRET"
+      ],
+      "description": "Data classification label (case-insensitive by convention)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Deck title (used in browser tab; falls back to meta.title)"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Optional deck sub-title shown on the cover"
+    },
+    "narrator": {
+      "description": "TTS narration config. Either a voice name string (e.g. 'en-US-AriaNeural') or a config object.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "description": "Detailed narration persona and style config",
+          "additionalProperties": true
+        }
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "description": "Deck-level metadata block",
+      "additionalProperties": false,
+      "properties": {
+        "visual_mode": {"enum": ["authored", "reference"]},
+        "title": {
+          "type": "string"
+        },
+        "theme": {
+          "enum": [
+            "custom",
+            "dark",
+            "light",
+            "high-contrast"
+          ]
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "description": "Ordered list of slides",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "pptx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transition": {
+          "enum": [
+            "fade",
+            "morph",
+            "none"
+          ]
+        },
+        "animate": {
+          "enum": [
+            "auto",
+            "click",
+            "none"
+          ]
+        },
+        "watermark": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "description": "One slide. The 'layout' field selects the renderer; all other fields are layout-specific.",
+      "required": [
+        "layout"
+      ],
+      "properties": {
+        "layout": {
+          "type": "string",
+          "enum": [
+            "title",
+            "section",
+            "bullets",
+            "two_column",
+            "comparison",
+            "diagram",
+            "table",
+            "timeline",
+            "quote",
+            "key_points",
+            "icon_grid",
+            "icon_flow",
+            "explain_split",
+            "agenda",
+            "stats",
+            "step_by_step",
+            "code_snippet",
+            "checklist",
+            "image_text",
+            "progression",
+            "journey",
+            "canvas",
+            "person_grid",
+            "cycle",
+            "flow",
+            "column_flow",
+            "chart",
+            "scene"
+          ],
+          "description": "Renderer to use for this slide"
+        },
+        "title": {
+          "type": "string",
+          "description": "Slide heading (h2, except on 'title' slides where it is h1)"
+        },
+        "narration": {
+          "type": "string",
+          "description": "Speaker notes / TTS script. Shown in notes panel and used for audio narration."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Small footnote / source attribution rendered below the slide body"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/slide_title"
+        },
+        {
+          "$ref": "#/$defs/slide_section"
+        },
+        {
+          "$ref": "#/$defs/slide_bullets"
+        },
+        {
+          "$ref": "#/$defs/slide_two_column"
+        },
+        {
+          "$ref": "#/$defs/slide_comparison"
+        },
+        {
+          "$ref": "#/$defs/slide_diagram"
+        },
+        {
+          "$ref": "#/$defs/slide_table"
+        },
+        {
+          "$ref": "#/$defs/slide_timeline"
+        },
+        {
+          "$ref": "#/$defs/slide_quote"
+        },
+        {
+          "$ref": "#/$defs/slide_key_points"
+        },
+        {
+          "$ref": "#/$defs/slide_icon_grid"
+        },
+        {
+          "$ref": "#/$defs/slide_icon_flow"
+        },
+        {
+          "$ref": "#/$defs/slide_explain_split"
+        },
+        {
+          "$ref": "#/$defs/slide_agenda"
+        },
+        {
+          "$ref": "#/$defs/slide_stats"
+        },
+        {
+          "$ref": "#/$defs/slide_step_by_step"
+        },
+        {
+          "$ref": "#/$defs/slide_code_snippet"
+        },
+        {
+          "$ref": "#/$defs/slide_checklist"
+        },
+        {
+          "$ref": "#/$defs/slide_image_text"
+        },
+        {
+          "$ref": "#/$defs/slide_progression"
+        },
+        {
+          "$ref": "#/$defs/slide_journey"
+        },
+        {
+          "$ref": "#/$defs/slide_canvas"
+        },
+        {
+          "$ref": "#/$defs/slide_person_grid"
+        },
+        {
+          "$ref": "#/$defs/slide_cycle"
+        },
+        {
+          "$ref": "#/$defs/slide_flow"
+        },
+        {
+          "$ref": "#/$defs/slide_column_flow"
+        },
+        {
+          "$ref": "#/$defs/slide_chart"
+        },
+        {
+          "$ref": "#/$defs/slide_scene"
+        }
+      ]
+    },
+    "slide_title": {
+      "type": "object",
+      "description": "Title / cover slide \u2014 centred h1 + optional subtitle and badge",
+      "required": [
+        "layout",
+        "title"
+      ],
+      "properties": {
+        "layout": {
+          "const": "title"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Secondary text shown below the title in smaller font. Supports \\n line breaks."
+        },
+        "badge": {
+          "type": "string",
+          "description": "Small coloured pill shown above the title"
+        },
+        "badge_color": {
+          "type": "string",
+          "description": "CSS background colour for the badge (default: #e3f2fd)"
+        },
+        "badge_text_color": {
+          "type": "string",
+          "description": "CSS text colour for the badge (default: theme accent)"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "icon_file": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_section": {
+      "type": "object",
+      "description": "Section divider \u2014 full-bleed gradient with centred white text",
+      "required": [
+        "layout",
+        "title"
+      ],
+      "properties": {
+        "layout": {
+          "const": "section"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Lighter secondary line below the title"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "description": "SVG icon filename stem or emoji shown decoratively on section slides"
+        },
+        "icon_file": {
+          "type": "string",
+          "description": "SVG icon filename stem from the icons folder (no extension)"
+        }
+      }
+    },
+    "slide_bullets": {
+      "type": "object",
+      "description": "Animated bullet list with optional callout box and/or Mermaid side visual",
+      "required": [
+        "layout",
+        "title",
+        "bullets"
+      ],
+      "properties": {
+        "layout": {
+          "const": "bullets"
+        },
+        "title": {
+          "type": "string"
+        },
+        "bullets": {
+          "type": "array",
+          "description": "List items. Each item is a string or an object with optional tooltip.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "tooltip": {
+                    "type": "string",
+                    "description": "Content shown on hover"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "callout": {
+          "type": "string",
+          "description": "Highlighted callout box rendered below bullets"
+        },
+        "side_visual": {
+          "type": "string",
+          "description": "Mermaid diagram code rendered in a right-hand panel"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "column_def": {
+      "type": "object",
+      "description": "Column definition used by two_column",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Alias: 'points'"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Alias for 'bullets'"
+        },
+        "mermaid": {
+          "type": "string",
+          "description": "Mermaid diagram embedded in this column"
+        }
+      }
+    },
+    "slide_two_column": {
+      "type": "object",
+      "description": "Two side-by-side cards, each with title + text + bullets or Mermaid diagram",
+      "required": [
+        "layout",
+        "title"
+      ],
+      "properties": {
+        "layout": {
+          "const": "two_column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/column_def"
+        },
+        "right": {
+          "$ref": "#/$defs/column_def"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_comparison": {
+      "type": "object",
+      "description": "Green pros column vs red cons column",
+      "required": [
+        "layout",
+        "title"
+      ],
+      "properties": {
+        "layout": {
+          "const": "comparison"
+        },
+        "title": {
+          "type": "string"
+        },
+        "left_title": {
+          "type": "string",
+          "default": "Pros"
+        },
+        "right_title": {
+          "type": "string",
+          "default": "Cons"
+        },
+        "pros": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_diagram": {
+      "type": "object",
+      "description": "Mermaid diagram \u2014 full slide or diagram + text side-by-side",
+      "required": [
+        "layout",
+        "title",
+        "mermaid"
+      ],
+      "properties": {
+        "layout": {
+          "const": "diagram"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mermaid": {
+          "type": "string",
+          "description": "Mermaid diagram source code"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "side_text": {
+          "type": "string",
+          "description": "Explanatory text shown to the right of the diagram"
+        },
+        "tooltips": {
+          "type": "object",
+          "description": "Map of node ID \u2192 tooltip text for clickable diagram nodes",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "narration": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_table": {
+      "type": "object",
+      "description": "Data table with header row",
+      "required": [
+        "layout",
+        "title",
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "layout": {
+          "const": "table"
+        },
+        "title": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Column header labels"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "Table rows \u2014 each row is an array of cell values (HTML supported)"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_timeline": {
+      "type": "object",
+      "description": "Horizontal phase timeline \u2014 up to 5 phase cards with coloured top borders",
+      "required": [
+        "layout",
+        "title",
+        "phases"
+      ],
+      "properties": {
+        "layout": {
+          "const": "timeline"
+        },
+        "title": {
+          "type": "string"
+        },
+        "phases": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string",
+                "description": "e.g. 'Q1 2025', 'Week 1\u20132'"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_quote": {
+      "type": "object",
+      "description": "Full-slide pull quote with attribution",
+      "required": [
+        "layout",
+        "text"
+      ],
+      "properties": {
+        "layout": {
+          "const": "quote"
+        },
+        "text": {
+          "type": "string",
+          "description": "The quoted text (no title field needed)"
+        },
+        "attribution": {
+          "type": "string",
+          "description": "Speaker / source shown after an em-dash"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "key_point_item": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji or symbol shown above the title"
+        },
+        "icon_file": {
+          "type": "string",
+          "description": "SVG icon filename stem from the /icons/ folder (no extension)"
+        },
+        "text": {
+          "type": "string",
+          "description": "Body text shown below the title (alias: 'body')"
+        },
+        "body": {
+          "type": "string",
+          "description": "Alias for 'text'"
+        },
+        "tooltip": {
+          "type": "string",
+          "description": "Full text shown on hover; a 'hover for more' hint appears"
+        }
+      }
+    },
+    "slide_key_points": {
+      "type": "object",
+      "description": "Grid of up to 3 icon-card tiles \u2014 best for 2\u20133 key messages",
+      "required": [
+        "layout",
+        "title",
+        "points"
+      ],
+      "properties": {
+        "layout": {
+          "const": "key_points"
+        },
+        "title": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/key_point_item"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "icon_grid_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon_file": {
+          "type": "string",
+          "description": "SVG icon filename stem (no extension)"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji fallback if icon_file is absent or not found"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sublabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Accent-coloured sub-lines below the label"
+        },
+        "text": {
+          "type": "string",
+          "description": "Muted small text below sublabels. Use \\n for multiple lines."
+        }
+      }
+    },
+    "slide_icon_grid": {
+      "type": "object",
+      "description": "Grid (or row) of icon + label cells, optionally with arrows between them",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "icon_grid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/icon_grid_item"
+          }
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Columns in the grid (defaults to min(items.length, 5))"
+        },
+        "icon_size": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 256,
+          "default": 96,
+          "description": "Icon size in pixels"
+        },
+        "arrows": {
+          "type": "array",
+          "description": "Directional arrows inserted between items (must be items.length-1 entries or fewer)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string",
+                "description": "CSS colour for the arrow and label"
+              }
+            }
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "icon_flow_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon_file": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sublabel": {
+          "type": "string",
+          "description": "Accent-coloured subtitle under the label"
+        },
+        "tooltip": {
+          "type": "string"
+        }
+      }
+    },
+    "icon_flow_row": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/icon_flow_item"
+          }
+        },
+        "arrows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Labels placed on the arrows between items (items.length-1 entries)"
+        }
+      }
+    },
+    "slide_icon_flow": {
+      "type": "object",
+      "description": "Multi-row pipeline of icons connected by arrows. Rows snake left/right automatically.",
+      "required": [
+        "layout",
+        "title",
+        "rows"
+      ],
+      "properties": {
+        "layout": {
+          "const": "icon_flow"
+        },
+        "title": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/icon_flow_row"
+          }
+        },
+        "icon_size": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 256,
+          "default": 140
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "explain_point": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "icon_file": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Explanation shown in the right-hand card (alias: 'text')"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_explain_split": {
+      "type": "object",
+      "description": "Two-column rows: compact icon+title on the left, longer explanation on the right",
+      "required": [
+        "layout",
+        "title",
+        "points"
+      ],
+      "properties": {
+        "layout": {
+          "const": "explain_split"
+        },
+        "title": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/explain_point"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "agenda_item": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "sublabel": {
+          "type": "string",
+          "description": "Muted secondary text shown inline after the label"
+        }
+      }
+    },
+    "slide_agenda": {
+      "type": "object",
+      "description": "Numbered agenda list. Auto-switches to two columns when items > 5.",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "agenda"
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/agenda_item"
+          }
+        },
+        "two_col": {
+          "type": "boolean",
+          "description": "Force two-column layout (auto-enabled when items > 5)"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "stat_item": {
+      "type": "object",
+      "required": [
+        "value",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "Large displayed value \u2014 can include units, e.g. '92%', '1.4B', '<5ms'"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sublabel": {
+          "type": "string",
+          "description": "Smaller muted line below the label"
+        }
+      }
+    },
+    "slide_stats": {
+      "type": "object",
+      "description": "1\u20134 giant stat numbers that animate up on slide entry",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "stats"
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/stat_item"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "step_item": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Muted secondary text below the title (alias: 'text')"
+        },
+        "text": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji/symbol prefixed to the title"
+        }
+      }
+    },
+    "slide_step_by_step": {
+      "type": "object",
+      "description": "Numbered steps connected by a vertical line. Supports progressive reveal.",
+      "required": [
+        "layout",
+        "title",
+        "steps"
+      ],
+      "properties": {
+        "layout": {
+          "const": "step_by_step"
+        },
+        "title": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/step_item"
+          }
+        },
+        "reveal": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, steps are revealed one by one on spacebar press"
+        },
+        "two_col": {
+          "type": "boolean",
+          "description": "Arrange steps in two columns"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "annotation_item": {
+      "type": "object",
+      "required": [
+        "line",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_code_snippet": {
+      "type": "object",
+      "description": "Dark-themed syntax-highlighted code block with optional line annotations",
+      "required": [
+        "layout",
+        "title",
+        "code"
+      ],
+      "properties": {
+        "layout": {
+          "const": "code_snippet"
+        },
+        "title": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string",
+          "description": "Raw source code (not escaped)"
+        },
+        "lang": {
+          "type": "string",
+          "default": "python",
+          "description": "Language label shown in the top bar (display only)"
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/annotation_item"
+          },
+          "description": "Line-number callouts shown below the code block"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "checklist_item": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "done",
+            "fail",
+            "warn",
+            "todo"
+          ],
+          "default": "todo"
+        },
+        "detail": {
+          "type": "string",
+          "description": "Muted secondary text shown after the label"
+        }
+      }
+    },
+    "slide_checklist": {
+      "type": "object",
+      "description": "Status-icon rows (\u2713 done / \u2717 fail / \u26a0 warn / \u25cb todo). Supports reveal.",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "checklist"
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/checklist_item"
+          }
+        },
+        "reveal": {
+          "type": "boolean",
+          "default": false
+        },
+        "two_col": {
+          "type": "boolean"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_image_text": {
+      "type": "object",
+      "description": "Image or Mermaid visual on one side, title + body / bullets on the other",
+      "required": [
+        "layout",
+        "title"
+      ],
+      "properties": {
+        "layout": {
+          "const": "image_text"
+        },
+        "title": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string",
+          "description": "URL or relative path to the image file"
+        },
+        "mermaid": {
+          "type": "string",
+          "description": "Mermaid diagram source used instead of a static image"
+        },
+        "image_side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        },
+        "image_theme_tint": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none",
+            "light",
+            "force"
+          ],
+          "default": "auto",
+          "description": "On dark themes, auto/light recolours dark SVG illustrations for better visibility"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Sub-heading shown above body text in the text panel"
+        },
+        "body": {
+          "type": "string"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "journey_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "icon_file": {
+          "type": "string",
+          "description": "Optional SVG icon filename stem"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji fallback if icon_file is absent"
+        },
+        "label": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string",
+          "description": "Badge text for the level or maturity stage"
+        },
+        "level": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "sublabel": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "tooltip": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_journey": {
+      "type": "object",
+      "description": "Horizontal progression / staircase layout for leveled journeys and increasing difficulty",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "journey"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/journey_item"
+          }
+        },
+        "icon_size": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 192,
+          "default": 72
+        },
+        "staircase": {
+          "type": "boolean",
+          "default": true,
+          "description": "Raises each successive card slightly to suggest increasing difficulty"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_progression": {
+      "type": "object",
+      "description": "Full-width horizontal progression layout with a dedicated takeaway block",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "progression"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "Optional lead-in sentence shown above the stages"
+        },
+        "takeaway": {
+          "type": "string",
+          "description": "Bottom summary block used instead of a cramped side note"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/journey_item"
+          }
+        },
+        "icon_size": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 192,
+          "default": 44
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "canvas_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identifier used by connectors"
+        },
+        "title": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "sublabel": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "Left position in percent of slide width"
+        },
+        "y": {
+          "type": "number",
+          "description": "Top position in percent of slide height"
+        },
+        "w": {
+          "type": "number",
+          "description": "Width in percent of slide width"
+        },
+        "h": {
+          "type": "number",
+          "description": "Height in percent of slide height"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "soft",
+            "accent",
+            "outline"
+          ],
+          "default": "soft"
+        },
+        "color": {
+          "type": "string",
+          "description": "Optional accent colour for the card and connector labels"
+        },
+        "icon_file": {
+          "type": "string",
+          "description": "Built-in icon or shared logo name"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Emoji fallback if icon_file is absent"
+        },
+        "icon_size": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 192,
+          "default": 44
+        },
+        "asset_fit": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "icon",
+            "logo"
+          ],
+          "default": "auto",
+          "description": "Use logo when the asset is a wide brand mark rather than a square icon"
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional image path instead of icon/icon_file"
+        },
+        "image_theme_tint": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none",
+            "light",
+            "force"
+          ],
+          "default": "auto"
+        }
+      }
+    },
+    "canvas_connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "from_side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "to_side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "dashed"
+          ],
+          "default": "solid"
+        },
+        "label": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_canvas": {
+      "type": "object",
+      "description": "Freeform positioned canvas with cards, logos, and curved connectors",
+      "required": [
+        "layout",
+        "title",
+        "items"
+      ],
+      "properties": {
+        "layout": {
+          "const": "canvas"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/canvas_item"
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/canvas_connector"
+          }
+        },
+        "caption": {
+          "type": "string"
+        },
+        "narration": {
+          "type": "string"
+        }
+      }
+    },
+    "person_item": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "URL or path to avatar image"
+        },
+        "detail": {
+          "type": "string",
+          "description": "Optional extra line (e.g. team, location)"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email shown as a link on the person card"
+        },
+        "github": {
+          "type": "string",
+          "description": "GitHub username or profile URL shown on the person card"
+        },
+        "linkedin": {
+          "type": "string",
+          "description": "LinkedIn URL or handle"
+        }
+      }
+    },
+    "slide_person_grid": {
+      "type": "object",
+      "description": "Avatar + name + role cards \u2014 ideal for team or contributor slides",
+      "required": [
+        "layout",
+        "title",
+        "people"
+      ],
+      "properties": {
+        "layout": {
+          "const": "person_grid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/person_item"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Number of columns in the person grid (auto-calculated if omitted)"
+        }
+      }
+    },
+    "cycle_step": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_cycle": {
+      "type": "object",
+      "description": "SmartArt-style cycle: 3\u20138 circles in a ring with curved arrows",
+      "required": [
+        "layout",
+        "title",
+        "steps"
+      ],
+      "properties": {
+        "layout": {
+          "const": "cycle"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/cycle_step"
+          }
+        },
+        "arrow_labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Labels on arrows between steps (steps.length entries for a full cycle)"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "flow_step": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Box heading (alias: 'title')"
+        },
+        "title": {
+          "type": "string"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sub-bullets inside the box"
+        },
+        "text": {
+          "type": "string",
+          "description": "Single bullet alternative to 'bullets'"
+        }
+      }
+    },
+    "slide_flow": {
+      "type": "object",
+      "description": "Horizontal step flow: 2\u20136 gradient coloured boxes with arrows",
+      "required": [
+        "layout",
+        "title",
+        "steps"
+      ],
+      "properties": {
+        "layout": {
+          "const": "flow"
+        },
+        "title": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/flow_step"
+          }
+        },
+        "body": {
+          "type": "string",
+          "description": "Optional explanatory paragraph shown below the flow boxes (alias: 'message')"
+        },
+        "message": {
+          "type": "string"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "column_flow_item": {
+      "description": "A card item inside a column_flow column. Plain string or object.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "percent": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Renders a progress bar below the item text"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "todo",
+                "to do",
+                "backlog",
+                "wip",
+                "in progress",
+                "in_progress",
+                "doing",
+                "blocked",
+                "stuck",
+                "done",
+                "complete",
+                "completed",
+                "closed",
+                "abandoned",
+                "cancelled",
+                "canceled",
+                "dropped",
+                "review",
+                "testing",
+                "qa",
+                "validation"
+              ],
+              "description": "Semantic status dot colour"
+            }
+          }
+        }
+      ]
+    },
+    "column_flow_col": {
+      "type": "object",
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Column header text (alias: 'title')"
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column_flow_item"
+          },
+          "description": "Alias: 'bullets'"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column_flow_item"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "Semantic colour for the column header. Recognised values: todo, wip, blocked, done, review, abandoned + synonyms."
+        }
+      }
+    },
+    "slide_column_flow": {
+      "type": "object",
+      "description": "Kanban-style 2\u20136 vertical columns with a coloured header and stacked item cards",
+      "required": [
+        "layout",
+        "title",
+        "columns"
+      ],
+      "properties": {
+        "layout": {
+          "const": "column_flow"
+        },
+        "title": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/column_flow_col"
+          }
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "slide_chart": {
+      "type": "object",
+      "description": "Interactive Apache ECharts chart. Pass any ECharts 5 option object in echarts_option \u2014 theme defaults are injected automatically.",
+      "required": [
+        "layout",
+        "title",
+        "echarts_option"
+      ],
+      "properties": {
+        "layout": {
+          "const": "chart"
+        },
+        "title": {
+          "type": "string"
+        },
+        "chart_type": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "line",
+            "pie",
+            "gauge",
+            "radar",
+            "network",
+            "treemap",
+            "sankey",
+            "scatter",
+            "heatmap",
+            "candlestick",
+            "boxplot",
+            "effectScatter",
+            "parallel",
+            "funnel",
+            "themeRiver"
+          ],
+          "description": "Informational hint only \u2014 the actual chart type is defined inside echarts_option.series[].type"
+        },
+        "echarts_option": {
+          "type": "object",
+          "description": "Full Apache ECharts 5 option object (https://echarts.apache.org/en/option.html). The renderer merges theme defaults (colors, background, text, axis styles) before initialising the chart."
+        },
+        "narration": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "scene_element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "rect",
+            "ellipse",
+            "node",
+            "edge",
+            "image"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "font_size": {
+          "type": "number",
+          "minimum": 0
+        },
+        "padding": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stroke_width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "color": {
+          "enum": [
+            "bg",
+            "ink",
+            "muted",
+            "accent",
+            "accent2",
+            "surface",
+            "line",
+            "paper",
+            "navy",
+            "signal",
+            "violet",
+            "on_accent",
+            "none"
+          ]
+        },
+        "fill": {
+          "enum": [
+            "bg",
+            "ink",
+            "muted",
+            "accent",
+            "accent2",
+            "surface",
+            "line",
+            "paper",
+            "navy",
+            "signal",
+            "violet",
+            "on_accent",
+            "none"
+          ]
+        },
+        "stroke": {
+          "enum": [
+            "bg",
+            "ink",
+            "muted",
+            "accent",
+            "accent2",
+            "surface",
+            "line",
+            "paper",
+            "navy",
+            "signal",
+            "violet",
+            "on_accent",
+            "none"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "from_side": {
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "to_side": {
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "continuity": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+$",
+          "maxLength": 8000000
+        },
+        "icon_file": {
+          "type": "string",
+          "pattern": "^brand-[a-z]+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "edge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "from",
+              "to"
+            ]
+          },
+          "else": {
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h"
+            ]
+          }
+        }
+      ]
+    },
+    "slide_scene": {
+      "type": "object",
+      "required": [
+        "layout",
+        "title",
+        "elements"
+      ],
+      "properties": {
+        "source_slide": {"type": "integer", "minimum": 1},
+        "source_hidden": {"type": "boolean"},
+        "source_text": {"type": "array", "items": {"type": "string"}},
+        "layout": {
+          "const": "scene"
+        },
+        "title": {
+          "type": "string"
+        },
+        "surface": {
+          "enum": [
+            "dark",
+            "light",
+            "accent"
+          ]
+        },
+        "composition": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "narration": {
+          "type": "string"
+        },
+        "animate": {
+          "type": "boolean"
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/scene_element"
+          }
+        },
+        "beats": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "focus": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "font": {
+          "enum": [
+            "Arial",
+            "Aptos"
+          ]
+        },
+        "palette": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "bg",
+              "ink",
+              "muted",
+              "accent",
+              "accent2",
+              "surface",
+              "line",
+              "paper",
+              "navy",
+              "signal",
+              "violet",
+              "on_accent"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        }
+      }
+    }
+  }
+}

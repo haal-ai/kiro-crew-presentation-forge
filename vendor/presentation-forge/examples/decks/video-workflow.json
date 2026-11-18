@@ -1,0 +1,78 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "Video Workflow Example",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "PoV",
+  "confidentiality": "Internal",
+  "narrator": {
+    "persona": "an experienced engineer recording a concise walkthrough for asynchronous viewers",
+    "tone": "clear, warm, efficient",
+    "pacing": "steady and deliberate, leave space for the visual to land",
+    "language": "en",
+    "avoid": ["moving on", "this slide shows", "number one"]
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Video Workflow",
+      "subtitle": "Build the deck so narrated HTML can be recorded with minimal cleanup",
+      "narration": "When the final deliverable is a video, the deck should behave like a playback sequence, not just a live presentation. That changes the bar. Timing becomes stricter, slide density has to stay lower, and narration needs to fit the visual without overrunning it."
+    },
+    {
+      "layout": "flow",
+      "title": "The video path is intentionally simple",
+      "steps": [
+        {"label": "Lock structure", "text": "finish the HTML review loop first"},
+        {"label": "Add narration", "text": "one concise spoken beat per slide"},
+        {"label": "Record playback", "text": "capture the self-running HTML deck"}
+      ],
+      "body": "The less editing you do after recording, the more reliable the workflow becomes.",
+      "narration": "The workflow is simple on purpose. First, lock the structure while the deck is still in HTML review. Second, add narration that fits each slide tightly. Third, record the playback. If you still need structural edits after recording, you waited too long to stabilize the deck."
+    },
+    {
+      "layout": "image_text",
+      "title": "Recorded playback rewards visual restraint",
+      "subtitle": "A clean frame ages better than a crowded one",
+      "image": "../../.assets/images/video-to-watch.svg",
+      "image_side": "right",
+      "body": "Video viewers cannot ask you to pause and explain. Give them fewer elements per slide, stronger titles, and narration that lands before the next transition.",
+      "bullets": [
+        "cut decorative motion",
+        "use fewer bullets than in a live talk",
+        "let narration complete before auto-advance"
+      ],
+      "narration": "Recorded playback makes clutter more expensive. In a live room, you can point, pause, and adapt. In a video, the frame has to do more of the work. That is why this workflow prefers cleaner layouts, stronger slide titles, and shorter narration on each beat."
+    },
+    {
+      "layout": "stats",
+      "title": "Video-friendly decks optimize for timing",
+      "items": [
+        {"value": "1", "label": "main point", "sublabel": "per slide"},
+        {"value": "20s", "label": "target narration", "sublabel": "roughly per slide"},
+        {"value": "0", "label": "manual interventions", "sublabel": "during capture if possible"}
+      ],
+      "caption": "These are workflow heuristics, not hard technical limits.",
+      "narration": "Video playback works best when every slide carries one main point, the spoken layer stays around twenty seconds, and the capture session requires as little manual intervention as possible. The more self-running the deck becomes, the easier the video process is to repeat reliably."
+    },
+    {
+      "layout": "checklist",
+      "title": "Before you hit record",
+      "items": [
+        {"status": "done", "label": "HTML deck renders cleanly"},
+        {"status": "done", "label": "narration has been rehearsed by playback"},
+        {"status": "done", "label": "theme and contrast are checked fullscreen"},
+        {"status": "done", "label": "notes and overlays are closed"},
+        {"status": "todo", "label": "trim the intro and outro after capture"}
+      ],
+      "narration": "The capture checklist is mostly discipline. Make sure the HTML deck renders cleanly, narration has already been tested in playback, contrast looks good in fullscreen, and no presenter overlays are left open. The goal is a boring recording session. That usually means the workflow was healthy."
+    },
+    {
+      "layout": "title",
+      "title": "Video is a packaging step",
+      "subtitle": "Treat the recording session as proof the deck is finished, not as another editing loop.",
+      "narration": "The highest-leverage change is not in the recorder. It is in the discipline before recording. If the deck is already stable, concise, and narration-safe, video becomes a packaging step. That is where this workflow pays off."
+    }
+  ]
+}

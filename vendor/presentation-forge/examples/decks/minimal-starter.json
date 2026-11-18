@@ -1,0 +1,55 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "Minimal Starter Deck",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "Ideation",
+  "confidentiality": "Internal",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Minimal Starter Deck",
+      "subtitle": "A clean public starting point for a new presentation",
+      "badge": "small, valid, and easy to edit"
+    },
+    {
+      "layout": "agenda",
+      "title": "Agenda",
+      "items": [
+        {"label": "Context", "sublabel": "what changed and why it matters"},
+        {"label": "Approach", "sublabel": "the path we took"},
+        {"label": "Next step", "sublabel": "what happens after this deck"}
+      ]
+    },
+    {
+      "layout": "section",
+      "title": "Context",
+      "subtitle": "One section break is enough for a small deck"
+    },
+    {
+      "layout": "key_points",
+      "title": "This starter keeps only the essential pieces",
+      "points": [
+        {"title": "Valid schema shape", "text": "Title, metadata, and a slides array are enough to begin.", "icon_file": "target"},
+        {"title": "Clear slide titles", "text": "Start with claims, not vague topic names.", "icon_file": "sharpness-precision"},
+        {"title": "Low editing cost", "text": "Swap content without re-learning the layout system.", "icon_file": "documentation-paper"}
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Default authoring path",
+      "steps": [
+        {"label": "Draft", "description": "Write the core message before polishing the visuals."},
+        {"label": "Review", "description": "Render HTML, inspect the slide density, and cut weak content quickly."},
+        {"label": "Package", "description": "Export only when the deck is stable enough to survive a full pass."}
+      ],
+      "body": "This is the smallest workflow that still reflects how the platform is meant to be used."
+    },
+    {
+      "layout": "title",
+      "title": "Thank you",
+      "subtitle": "Replace this closing slide or remove it for an even smaller deck."
+    }
+  ]
+}

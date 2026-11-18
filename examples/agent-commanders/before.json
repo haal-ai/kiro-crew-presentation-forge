@@ -1,0 +1,379 @@
+{
+  "title": "Agent Commanders",
+  "subtitle": "Directing and supervising AI work",
+  "author": "Owner contributors",
+  "date": "2026-10-28",
+  "meta": {
+    "theme": "custom"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Agent Commanders",
+      "subtitle": "A workspace for directing and supervising several AI work sessions<br><br>Owner contributors | 28 October 2026",
+      "badge": "A working category | A management perspective",
+      "brand": "Owner contributors | 28 October 2026",
+      "notes": "The paper uses Agent Commander as a working term. It describes an interface from which a person can start, organize, supervise and coordinate several AI agents or sessions. Product inclusion does not imply that every candidate implements all the capabilities described.\n\nThe managerial question is how ongoing AI work can be made understandable and controllable. This presentation explains the category and a way to evaluate it. It does not establish market adoption or a product ranking.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "image_text",
+      "title": "From coding assistance to managing objectives",
+      "image": "../../vendor/presentation-forge/assets/images/AI-assitance.svg",
+      "image_side": "left",
+      "body": "The person sets an objective, delegates activities and reviews evidence. Editors and terminals remain execution tools.",
+      "bullets": [
+        "Coding assistance: the person directs each step.",
+        "Managing objectives: the person supervises ongoing work.",
+        "Potential scope: requirements through testing and maintenance."
+      ],
+      "subtitle": "A possible change in working practice. Adoption has not been measured by this paper.",
+      "notes": "In a traditional workflow, the editor and terminal are the main working environment, with AI assisting individual activities. An agent-first workspace puts objectives, assignments and supervision at the centre. Editors and terminals remain useful execution tools.\n\nThis could affect requirements, research, design, testing, documentation and maintenance as well as implementation. The paper interprets product developments as a signal of change. It contains no validated market study showing how widely this way of working has been adopted. Avoid presenting the shift as universal or inevitable.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "icon_grid",
+      "title": "What an Agent Commander brings together",
+      "cols": 3,
+      "icon_size": 76,
+      "items": [
+        {
+          "label": "Sessions and projects",
+          "icon_file": "todo-list",
+          "sublabels": [
+            "Organize ongoing work"
+          ]
+        },
+        {
+          "label": "Specialists",
+          "icon_file": "agent",
+          "sublabels": [
+            "Defined roles and assignments"
+          ]
+        },
+        {
+          "label": "Tools and applications",
+          "icon_file": "build",
+          "sublabels": [
+            "Connect work to real systems"
+          ]
+        },
+        {
+          "label": "Schedules and workflows",
+          "icon_file": "performance",
+          "sublabels": [
+            "Manage repeated activities"
+          ]
+        },
+        {
+          "label": "Memory and knowledge",
+          "icon_file": "data-code-doc",
+          "sublabels": [
+            "Retain context and sources"
+          ]
+        },
+        {
+          "label": "Artifacts and review",
+          "icon_file": "document",
+          "sublabels": [
+            "Preserve usable results"
+          ]
+        }
+      ],
+      "caption": "What is running? What needs attention? What has been completed? Capabilities vary by product.",
+      "notes": "The workspace connects several kinds of information that are often spread across separate chats and tools. Session management organizes conversations and projects. Execution capabilities include tools, applications, schedules and reusable workflows. Memory, source knowledge and artifacts preserve useful information beyond one conversation.\n\nThese are capability areas to inspect, not a statement that every candidate supports each one. A visible control alone does not prove that the underlying operation is supported by the chosen harness. For a manager, the first test is whether the workspace gives an accurate picture of ongoing work and outstanding decisions.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 2, 3, 4, 6, 7, 11 and 13.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "flow",
+      "title": "A practical example: resolving a reported defect",
+      "steps": [
+        {
+          "label": "Define",
+          "bullets": [
+            "Identify the defect",
+            "Agree on acceptance criteria"
+          ]
+        },
+        {
+          "label": "Investigate",
+          "bullets": [
+            "Reproduce the problem",
+            "Inspect relevant code"
+          ]
+        },
+        {
+          "label": "Fix and test",
+          "bullets": [
+            "Prepare a change",
+            "Collect test evidence"
+          ]
+        },
+        {
+          "label": "Review",
+          "bullets": [
+            "Inspect the result",
+            "A person accepts it"
+          ]
+        }
+      ],
+      "body": "Illustrative workflow, not a demonstrated product result. Keep assignments, blockers and approvals visible.",
+      "notes": "This is a constructed example that combines needs described in the paper. It is not evidence that a named product has performed this sequence successfully. A manager or developer sets the intended result, the relevant repository, limits on actions and acceptance criteria. Work then produces a reviewable change and test evidence.\n\nThe LLM selects the next action from capabilities placed in its context. The agent executes the requested tools through the harness and returns their results. A human remains responsible for accepting the outcome. Running a test is evidence about the tested behaviour, not proof that every defect has been removed.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 13, 16 and 18.2 through 18.5.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "diagram",
+      "title": "Several sessions or a coordinated team?",
+      "mermaid": "flowchart TB\n subgraph P[Parallel sessions]\n direction LR\n U[Person] --> R[Research session]\n U --> I[Implementation session]\n end\n subgraph C[Coordinated work]\n direction LR\n O[Objective] --> D[Delegation workflow]\n D --> W[Worker reports]\n W --> A[Acceptance review]\n end",
+      "caption": "Parallel sessions need the person to connect their results. Coordination adds tracked assignments and follow-up.",
+      "tooltips": {
+        "Person": "The user assigns independent activities and brings the results together.",
+        "Research session": "A separate conversation working on a research activity.",
+        "Implementation session": "A separate conversation working on a change.",
+        "Objective": "The agreed result and its limits.",
+        "Delegation workflow": "The LLM directs assignments through available tools. Agents execute those instructions.",
+        "Worker reports": "Reports must be checked against evidence. A success claim is not acceptance.",
+        "Acceptance review": "The agreed criteria determine whether the result is accepted."
+      },
+      "notes": "The source makes a clear distinction between managing several independent sessions and having an agent coordinate other agents. Both may be useful, but they offer different levels of coordination. In independent sessions the user carries the responsibility for bringing outputs together.\n\nIn a conductor workflow, the LLM directs delegation through the available tools. Agents execute those instructions and return reports. Inspect task assignments, dependencies and acceptance records. A worker saying it finished is different from evidence that the result was accepted. Coordination features should be tested with a real dependency and a failed or incomplete worker result.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 2.5, 5.6 and 13.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "explain_split",
+      "title": "Continuity across days and projects",
+      "points": [
+        {
+          "icon_file": "document",
+          "title": "Session history",
+          "body": "A record of what was discussed and done."
+        },
+        {
+          "icon_file": "agent",
+          "title": "Specialist memory",
+          "body": "Selected facts, decisions and corrections reused across sessions."
+        },
+        {
+          "icon_file": "data-code-doc",
+          "title": "Knowledge library",
+          "body": "Maintained source documents used with references."
+        }
+      ],
+      "caption": "Retention does not retrain the model. Inspect ownership, access, correction and deletion.",
+      "notes": "A long transcript, a reusable specialist prompt and persistent specialist memory are different things. Memory retains selected information for later retrieval. A knowledge library retains source material that can support referenced answers. Neither mechanism implies retraining the underlying model.\n\nManagers should check which information is shared, which belongs to a particular specialist, and how users can inspect and correct it. A no-memory session is also distinct from deleting its transcript. Local storage does not establish that embedding generation, retrieval processing or model inference all occur locally. Company knowledge packages should not copy another user's unrelated private conversations or credentials.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 2.6, 5 and 11.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "icon_flow",
+      "title": "Turning conversations into usable results",
+      "icon_size": 104,
+      "rows": [
+        {
+          "items": [
+            {
+              "label": "Produce",
+              "icon_file": "document",
+              "sublabel": "Document, report or analysis"
+            },
+            {
+              "label": "Review",
+              "icon_file": "human",
+              "sublabel": "Comments and corrections"
+            },
+            {
+              "label": "Retain",
+              "icon_file": "data-code-doc",
+              "sublabel": "Versions, sources and location"
+            },
+            {
+              "label": "Reuse",
+              "icon_file": "relation",
+              "sublabel": "Open later or use in new work"
+            }
+          ],
+          "arrows": [
+            "inspect",
+            "preserve",
+            "build on"
+          ]
+        }
+      ],
+      "caption": "Results should outlive the conversation. Publication is a separate delivery decision.",
+      "notes": "Artifacts are usable outputs rather than merely messages in a conversation. The paper asks for persistence, organization, preview, editing, comments, version history and reuse as inputs to later sessions. Supported formats and editing depth vary.\n\nA link to download a file is different from an integrated editable artifact. A generated website preview is different from publication to the intended audience. Review should establish where the output is stored, whether it can be opened after the session is archived and how an earlier version can be restored. Publication and withdrawal need explicit controls.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 3.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "cycle",
+      "title": "Ongoing work with human oversight",
+      "steps": [
+        {
+          "label": "Request",
+          "text": "Task or schedule"
+        },
+        {
+          "label": "Run",
+          "text": "Within limits"
+        },
+        {
+          "label": "Observe",
+          "text": "State and evidence"
+        },
+        {
+          "label": "Intervene",
+          "text": "Input or stop"
+        }
+      ],
+      "arrow_labels": [
+        "start",
+        "report",
+        "attention",
+        "continue"
+      ],
+      "body": "Bound duration and overlapping runs. Keep failures and results visible. A local schedule depends on its execution host being available.",
+      "notes": "Scheduling starts planned work without requiring a person to initiate each run. It does not make supervision unnecessary. Each run needs a defined task, configuration, maximum duration and behaviour when another run is still active. Accessible history should retain outputs and failures even if automated conversations are hidden from the ordinary session list.\n\nUseful notifications identify the work, the result and any next action. Clearing an alert does not resolve its underlying problem. For installed execution, verify awake-host and running-service requirements, handling of missed executions and continuation after the interface closes. Do not credit a cloud-only scheduler as a local capability.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 4, 5.7 and 8.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "image_text",
+      "title": "Connecting company tools and workflows",
+      "image": "../../vendor/presentation-forge/assets/images/architecture.svg",
+      "image_side": "right",
+      "body": "Purpose-built applications connect company context to reviewable delivery.",
+      "bullets": [
+        "Inputs: issues, code and internal documents.",
+        "Capabilities: connected tools and workflow views.",
+        "Outputs: changes, test evidence and research."
+      ],
+      "subtitle": "Verify the installed solution, its maintainer, permissions and dependencies. Possible extensions are not proven capabilities.",
+      "notes": "Applications combine an interface and related AI capabilities to meet a particular need. Connected tools can expose repositories, issue trackers or internal systems. MCP is one protocol used to expose tools and information; it is not a guarantee of permission enforcement or end-to-end integration.\n\nThe source lists practical needs including issue handling, PR review, security scanning, research, presentations and specification-driven development. Credit an actual working solution with a known maintainer and installation route, not something merely possible to develop. Owner's own custom applications should be described as proofs of concept requiring further work and live verification, rather than as production-ready solutions.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 7, 9 and 18.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "diagram",
+      "title": "Where work runs and who controls it",
+      "mermaid": "flowchart LR\n subgraph E[Execution environments]\n L[Local computer]\n H[Company managed host]\n end\n L --> ML[Local model]\n L --> EX[External model]\n H --> EX\n H --> MH[Model on company infrastructure]",
+      "caption": "Execution and model processing are separate choices. Vendor-hosted agent execution is outside the paper scope.",
+      "tooltips": {
+        "Local computer": "The installed agent environment and tools execute on the user computer.",
+        "Company managed host": "An additional installation on infrastructure controlled by the user or company. Its model options depend on that installation.",
+        "Local model": "Inference on the user computer. Confirm whether other processing steps also remain local.",
+        "External model": "Context may leave the execution host for remotely hosted inference. Inspect actual data paths.",
+        "Model on company infrastructure": "A possible self-managed inference arrangement. Verify support in the selected solution; this is not a product capability claim."
+      },
+      "notes": "The paper focuses on installed software running on the user's PC, with company-controlled remote installations assessed separately. A self-managed remote installation is an additional host that owns its own execution, state and configuration. It is not equivalent to a vendor-hosted agent service.\n\nExecution location differs from inference location. A local agent environment can call an external model and transmit context. Likewise locally stored knowledge may have been processed externally. Inspect actual data paths, credentials, memory ownership and host availability. Copying a session to another host does not automatically synchronize files, credentials, memory or workspace state.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 11.9 and 17.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "key_points",
+      "title": "Freedom to act requires clear boundaries",
+      "points": [
+        {
+          "title": "Access",
+          "icon_file": "terminal",
+          "text": "Define permitted files, tools and network destinations.",
+          "tooltip": "Check enforcement on the real operating system and harness, including backend-native tools."
+        },
+        {
+          "title": "Credentials",
+          "icon_file": "cloud-connection",
+          "text": "Protect secrets and approve extensions explicitly.",
+          "tooltip": "Application code may have different privileges from the agent sandbox."
+        },
+        {
+          "title": "Authority",
+          "icon_file": "human-hierarchy",
+          "text": "Make approval scope, expiry and revocation visible.",
+          "tooltip": "Mandatory policy should remain effective when routine approvals are automated."
+        },
+        {
+          "title": "Evidence",
+          "icon_file": "metric",
+          "text": "Record actions, grants and refusals. Test interruption.",
+          "tooltip": "A setting or a clean credential scan alone does not prove complete protection."
+        }
+      ],
+      "notes": "The paper separates sandboxing, mandatory denials, user approvals, extension trust and credential management. These controls have different enforcement points. Approval of a command or a session should not imply permission to weaken company policy. Time-limited automatic approval needs visible scope, expiry and revocation.\n\nSecurity is not established by the existence of a settings page. Inspect platform and harness differences, backend-native tool paths, application privileges, network egress and audit coverage. A credential scan has size and format limits, and a clean scan cannot establish that every secret is absent. Practical testing must verify the effective restrictions in the chosen configuration.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 16.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    },
+    {
+      "layout": "icon_grid",
+      "title": "How managers should evaluate the category",
+      "cols": 3,
+      "icon_size": 64,
+      "items": [
+        {
+          "label": "Kiro Crew",
+          "icon_file": "agent",
+          "sublabels": [
+            "Gateway across harnesses"
+          ]
+        },
+        {
+          "label": "Cognition",
+          "icon_file": "human-relation",
+          "sublabels": [
+            "Devin Desktop"
+          ]
+        },
+        {
+          "label": "Anthropic",
+          "icon_file": "claude",
+          "sublabels": [
+            "Claude Desktop / Claude Code"
+          ],
+          "asset_fit": "logo"
+        },
+        {
+          "label": "OpenAI",
+          "icon_file": "openai-codex",
+          "sublabels": [
+            "ChatGPT desktop / Codex"
+          ],
+          "asset_fit": "logo"
+        },
+        {
+          "label": "Cursor",
+          "icon_file": "cursor",
+          "sublabels": [
+            "Agents Window"
+          ],
+          "asset_fit": "logo"
+        },
+        {
+          "label": "Microsoft / GitHub",
+          "icon_file": "github-copilot",
+          "sublabels": [
+            "Copilot app"
+          ],
+          "asset_fit": "logo"
+        }
+      ],
+      "caption": "Candidates named in the draft, not a ranking. Proposed pilot: the same task and acceptance criteria. Measure quality, elapsed time, total cost and human effort; verify control and recovery.",
+      "notes": "These are the six candidates listed in the supplied paper, not an independently verified current inventory of products or features. The paper is a draft evaluation framework and does not provide completed comparative scores or a winner. Names on the slide follow the supplied draft; validate current packaging when preparing a real product selection.\n\nThe pilot is a proposed managerial next step rather than a measured finding. Use the same inputs, task boundaries and acceptance criteria. Record accepted output quality, elapsed time, full execution and model cost, and time spent guiding or correcting the work. Test interruption and permission enforcement. Distinguish documented, source-inspected, runtime-verified and unsupported capabilities, and record local and self-managed remote results separately.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 16, 17 and 18.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "animate": false,
+      "reveal": false,
+      "narration": ""
+    }
+  ]
+}

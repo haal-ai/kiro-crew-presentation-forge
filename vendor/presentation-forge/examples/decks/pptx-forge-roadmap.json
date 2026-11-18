@@ -1,0 +1,661 @@
+{
+  "title": "PPTX Forge — Product Roadmap",
+  "subtitle": "From Ideation to Production",
+  "company": "HAAL AI",
+  "author": "Philippe contributors",
+  "date": "2026-04-21",
+  "confidentiality": "internal",
+  "maturity": "Proof of Concept",
+  "narrator": {
+    "voice": "en-US-GuyNeural",
+    "style": "professional, clear, concise"
+  },
+  "meta": {
+    "title": "PPTX Forge — Product Roadmap",
+    "theme": "dark",
+    "filename": "pptx-forge-roadmap.html"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "PPTX Forge",
+      "subtitle": "AI-Powered Presentation Platform — Product Roadmap",
+      "badge": "Internal · PoC → MVP",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "icon": "document",
+      "narration": "Welcome to the PPTX Forge product roadmap. This deck covers what the platform does today, the recommended authoring workflow, and the phased plan to take it from proof-of-concept to production. Let's get started.",
+      "notes": "Opening slide. Set context: this is the plan colleagues need to understand and contribute to."
+    },
+
+    {
+      "layout": "section",
+      "title": "What PPTX Forge Does",
+      "subtitle": "capabilities · outputs · how it works",
+      "narration": "First, let's look at what PPTX Forge actually does and why it exists.",
+      "notes": "Section divider — capabilities overview"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "The Problem We Solve",
+      "icon": "human-idea",
+      "points": [
+        {
+          "title": "Presentations Take Too Long",
+          "text": "Engineers spend hours formatting slides instead of focusing on content",
+          "icon": "⏱️",
+          "tooltip": "Average 2-4 hours per 15-slide deck, mostly layout and styling work"
+        },
+        {
+          "title": "Inconsistent Branding",
+          "text": "Every team produces decks that look different — no visual identity",
+          "icon": "🎨",
+          "tooltip": "Fonts, colours, spacing, and layouts vary across teams and individuals"
+        },
+        {
+          "title": "No Reusability",
+          "text": "Slide content is locked in binary PPTX files — can't be versioned, searched, or reused",
+          "icon": "🔒",
+          "tooltip": "Content trapped in Office XML — no git diff, no search, no automation"
+        },
+        {
+          "title": "Cross-Platform Pain",
+          "text": "PowerPoint looks different on Mac, Windows, and web — narration varies by browser",
+          "icon": "💻",
+          "tooltip": "Font rendering, animation support, and speech synthesis all platform-dependent"
+        }
+      ],
+      "narration": "The problem is simple. Engineers spend hours formatting slides instead of thinking about content. Branding is inconsistent across teams. Slide content is locked in binary files that can't be versioned or searched. And presentations look different on every platform.",
+      "notes": "Frame the pain points clearly — these are the reasons the tool exists."
+    },
+
+    {
+      "layout": "icon_flow",
+      "title": "How PPTX Forge Works",
+      "icon": "logic",
+      "icon_size": 64,
+      "rows": [
+        {
+          "items": [
+            {"label": "Author", "icon_file": "human", "sublabel": "writes JSON content", "tooltip": "Structured JSON with layout hints — author focuses on message, not formatting"},
+            {"label": "AI Agent", "icon_file": "agent", "sublabel": "generates deck JSON", "tooltip": "Copilot or Claude generates the JSON from a prompt or outline"},
+            {"label": "Schema", "icon_file": "data-code-doc", "sublabel": "validates structure", "tooltip": "JSON Schema Draft-07 ensures deck structure is correct before rendering"}
+          ],
+          "arrows": ["prompt", "validates"]
+        },
+        {
+          "items": [
+            {"label": "Share", "icon_file": "world", "sublabel": "open in any browser", "tooltip": "Self-contained HTML — no server needed, works offline, any OS"},
+            {"label": "HTML / PPTX", "icon_file": "document", "sublabel": "rendered output", "tooltip": "23 layouts rendered with CSS animations, themes, and interactive features"},
+            {"label": "Renderer", "icon_file": "build", "sublabel": "render_html.py", "tooltip": "Python script transforms JSON into self-contained HTML or native PPTX"}
+          ],
+          "arrows": ["delivers", "produces"]
+        }
+      ],
+      "caption": "JSON in → beautiful presentation out. No PowerPoint required.",
+      "narration": "Here's the workflow. An author writes structured JSON — or more commonly, an AI agent generates it from a prompt. The JSON is validated against a schema, then rendered into self-contained HTML or native PPTX. The output opens in any browser, on any operating system, with no server required.",
+      "notes": "This is the core value proposition — JSON-driven, AI-assisted, cross-platform output."
+    },
+
+    {
+      "layout": "icon_grid",
+      "title": "23 Layout Types",
+      "icon": "details",
+      "cols": 4,
+      "icon_size": 48,
+      "items": [
+        {"label": "Title", "icon": "🏷️", "sublabels": ["Opening / closing"]},
+        {"label": "Section", "icon": "📌", "sublabels": ["Chapter breaks"]},
+        {"label": "Bullets", "icon": "📝", "sublabels": ["Talking points"]},
+        {"label": "Two Column", "icon": "◻️◻️", "sublabels": ["Side-by-side"]},
+        {"label": "Comparison", "icon": "⚖️", "sublabels": ["Pros vs cons"]},
+        {"label": "Key Points", "icon": "💡", "sublabels": ["Concept cards"]},
+        {"label": "Table", "icon": "📊", "sublabels": ["Data grid"]},
+        {"label": "Timeline", "icon": "📅", "sublabels": ["Roadmap phases"]},
+        {"label": "Icon Grid", "icon": "🗺️", "sublabels": ["System map"]},
+        {"label": "Icon Flow", "icon": "🔄", "sublabels": ["Pipeline"]},
+        {"label": "Step by Step", "icon": "1️⃣", "sublabels": ["Process"]},
+        {"label": "Cycle", "icon": "♻️", "sublabels": ["Lifecycle loop"]},
+        {"label": "Flow", "icon": "➡️", "sublabels": ["Linear process"]},
+        {"label": "Stats", "icon": "📈", "sublabels": ["Impact numbers"]},
+        {"label": "Quote", "icon": "💬", "sublabels": ["Single statement"]},
+        {"label": "Code Snippet", "icon": "🖥️", "sublabels": ["Source code"]},
+        {"label": "Diagram", "icon": "🔀", "sublabels": ["Mermaid charts"]},
+        {"label": "Checklist", "icon": "✅", "sublabels": ["Status tracker"]},
+        {"label": "Image Text", "icon": "🖼️", "sublabels": ["Photo + text"]},
+        {"label": "Person Grid", "icon": "👥", "sublabels": ["Team credits"]},
+        {"label": "Column Flow", "icon": "📋", "sublabels": ["Kanban view"]},
+        {"label": "Explain Split", "icon": "📖", "sublabels": ["Label + detail"]},
+        {"label": "Chart", "icon": "📉", "sublabels": ["ECharts visual"]},
+        {"label": "Agenda", "icon": "🗓️", "sublabels": ["Table of contents"]}
+      ],
+      "narration": "The platform supports 23 distinct layout types — from simple bullet lists to interactive Mermaid diagrams, data charts, icon pipelines, timelines, and team grids. Each layout is purpose-built with responsive CSS, hover tooltips, and smooth animations. The author picks the layout type in JSON, and the renderer handles all the visual design.",
+      "notes": "Show the breadth of layouts. Every slide type an engineer might need is covered."
+    },
+
+    {
+      "layout": "stats",
+      "title": "What Exists Today",
+      "icon": "metric",
+      "items": [
+        {"value": "23", "label": "Layouts", "sublabel": "HTML + PPTX"},
+        {"value": "4", "label": "Themes", "sublabel": "custom · dark · light · high-contrast"},
+        {"value": "58", "label": "Icons", "sublabel": "built-in SVG catalog"},
+        {"value": "0", "label": "Tests", "sublabel": "⚠️ needs attention"}
+      ],
+      "caption": "Feature-rich rendering — but no automated quality gates yet.",
+      "narration": "Here's where we stand today. 23 layouts, 4 themes, 58 built-in icons. The rendering engine is feature-complete and produces high-quality output. But we have zero automated tests — that's the gap we need to close before this can be trusted in production.",
+      "notes": "The stats tell the story: powerful but unvalidated."
+    },
+
+    {
+      "layout": "section",
+      "title": "Recommended Authoring Workflow",
+      "subtitle": "6 steps · from prompt to polished deck",
+      "narration": "Now let me walk you through the recommended workflow for creating a deck — the process we want the whole team to follow.",
+      "notes": "Section divider — workflow"
+    },
+
+    {
+      "layout": "flow",
+      "title": "The 6-Step Process",
+      "icon": "progression",
+      "steps": [
+        {"label": "1. Brief", "bullets": ["Define audience & goal", "Outline key messages", "Pick confidentiality level"]},
+        {"label": "2. Generate", "bullets": ["AI agent creates deck JSON", "Pre-flight interview collects metadata", "Schema validates structure"]},
+        {"label": "3. Render", "bullets": ["python render_html.py deck.json", "Instant HTML output", "Self-contained, no server"]},
+        {"label": "4. Review", "bullets": ["Open in browser", "Check layout choices", "Verify narration text"]},
+        {"label": "5. Iterate", "bullets": ["Edit JSON directly", "Or ask AI to refine", "Re-render in seconds"]},
+        {"label": "6. Ship", "bullets": ["Share HTML file", "Export PPTX if needed", "Commit JSON to git"]}
+      ],
+      "body": "The entire cycle takes minutes, not hours. JSON is versioned in git — every change is tracked.",
+      "narration": "The process has six steps. First, define your brief — audience, goal, key messages. Then have an AI agent generate the deck JSON for you. Render it to HTML with a single command. Review the output in your browser. Iterate by editing the JSON or asking the AI to refine it. And finally, ship — share the HTML file, export to PPTX if needed, and commit the JSON to git for version control. The whole cycle takes minutes.",
+      "notes": "This is the workflow we want standardized across the team."
+    },
+
+    {
+      "layout": "code_snippet",
+      "title": "It's Just One Command",
+      "icon": "terminal",
+      "lang": "bash",
+      "code": "# Render a deck to HTML with embedded neural narration\npython render_html.py deck.json -o presentation.html --theme dark\n\n# Generate PPTX for PowerPoint users\npython render_pptx.py deck.json -o presentation.pptx --narrate\n\n# Quick iteration — render and open in browser\npython render_html.py deck.json --open",
+      "annotations": [
+        {"line": 2, "text": "Embedded neural audio — works on any browser, any OS"},
+        {"line": 5, "text": "Native PPTX — editable in PowerPoint with narration"},
+        {"line": 8, "text": "--open flag launches default browser automatically"}
+      ],
+      "caption": "All tools live in .agents/skills/render-presentation-slide/tools/",
+      "narration": "In practice, it's just one command. Run render HTML dot py with your deck JSON, pick a theme, and you get a self-contained HTML file with embedded neural narration. Or render to PPTX for PowerPoint users. The open flag even launches the browser for you automatically.",
+      "notes": "Keep it concrete — show the actual commands people will run."
+    },
+
+    {
+      "layout": "section",
+      "title": "Roadmap: PoC → MVP → V2 → V3",
+      "subtitle": "phased plan · what ships when · who does what",
+      "narration": "Now for the roadmap. Here's how we take this from proof-of-concept to a product the whole team can rely on.",
+      "notes": "Section divider — roadmap"
+    },
+
+    {
+      "layout": "timeline",
+      "title": "Phased Delivery Plan",
+      "icon": "progression",
+      "phases": [
+        {
+          "name": "✅ PoC (Done)",
+          "time": "Jan–Apr 2026",
+          "items": [
+            "23 layouts — HTML + PPTX renderers",
+            "4 themes with runtime switcher",
+            "58 SVG icons + brand logos",
+            "Neural narration (edge-tts embedded audio)",
+            "JSON Schema validation",
+            "Comprehensive documentation",
+            "7 example decks"
+          ]
+        },
+        {
+          "name": "🎯 MVP",
+          "time": "May–Jun 2026",
+          "items": [
+            "Pytest suite — schema + render + layout fidelity",
+            "GitHub Actions CI — lint, test, example renders",
+            "pyproject.toml + pip-installable package",
+            "validate-deck CLI tool",
+            "Dependency version pinning",
+            "Error messages for deck authors"
+          ]
+        },
+        {
+          "name": "🚀 V2",
+          "time": "Jul–Sep 2026",
+          "items": [
+            "Chart layout in PPTX",
+            "Mermaid diagram PNG fallback in PPTX",
+            "Live preview server (watch mode)",
+            "Deck templates library",
+            "Python SDK — import and build decks programmatically",
+            "Performance benchmark suite"
+          ]
+        },
+        {
+          "name": "🌍 V3",
+          "time": "Q4 2026+",
+          "items": [
+            "REST API — render-as-a-service",
+            "Web UI for visual deck editing",
+            "Multi-language narration",
+            "Collaboration + versioning workflow",
+            "Internal PyPI / npm publication",
+            "Video export with narration capture"
+          ]
+        }
+      ],
+      "narration": "The timeline has four phases. The proof-of-concept is done — that's what you're looking at right now, with 23 layouts, 4 themes, and embedded neural narration. The MVP phase runs May through June and focuses on quality gates: automated tests, CI/CD, and making the tool installable via pip. V2 in Q3 adds feature completeness: charts in PPTX, live preview, templates, and a Python SDK. V3 in Q4 and beyond brings platform capabilities: a REST API, web UI, multi-language narration, and video export.",
+      "notes": "This is the core roadmap slide. Emphasize that PoC is DONE and MVP is about quality, not features."
+    },
+
+    {
+      "layout": "column_flow",
+      "title": "MVP — What Ships First",
+      "icon": "build",
+      "columns": [
+        {
+          "label": "🧪 Testing",
+          "items": [
+            "Schema validation tests",
+            "Example deck render tests",
+            "Layout render fidelity checks",
+            "Narration audio generation tests",
+            "Edge case coverage (empty slides, missing fields)"
+          ]
+        },
+        {
+          "label": "⚙️ CI/CD",
+          "items": [
+            "GitHub Actions workflow",
+            "Lint on PR (flake8 + black)",
+            "Test on PR (pytest)",
+            "Example render gate",
+            "Schema sync checker"
+          ]
+        },
+        {
+          "label": "📦 Packaging",
+          "items": [
+            "pyproject.toml",
+            "pip install pptx-forge",
+            "Version pinning (requirements)",
+            "CLI entry point",
+            "validate-deck command"
+          ]
+        },
+        {
+          "label": "🛡️ Quality",
+          "items": [
+            "Meaningful error messages",
+            "Deck validation before render",
+            "Type hints on public API",
+            "README quick-start update",
+            "Contributor guide"
+          ]
+        }
+      ],
+      "narration": "The MVP breaks down into four work streams. Testing — we need a pytest suite covering schema validation, example renders, and layout fidelity. CI/CD — GitHub Actions to lint, test, and render examples on every pull request. Packaging — make it pip-installable with a proper pyproject.toml and CLI entry point. And Quality — meaningful error messages, deck validation, and type hints so other developers can contribute.",
+      "notes": "This is the actionable breakdown colleagues need to pick up work items."
+    },
+
+    {
+      "layout": "comparison",
+      "title": "MVP vs V2 — What Can Wait",
+      "icon": "logic",
+      "left_title": "🎯 MVP (Must Have)",
+      "right_title": "🚀 V2 (Can Wait)",
+      "pros": [
+        "Automated tests (zero today → full coverage)",
+        "CI pipeline (lint + test + render gate)",
+        "pip install (no manual path setup)",
+        "validate-deck CLI (catch errors early)",
+        "Dependency pinning (reproducible builds)",
+        "Error messages (author-friendly feedback)"
+      ],
+      "cons": [
+        "Charts in PPTX (HTML works fine)",
+        "Mermaid PNG in PPTX (code fallback acceptable)",
+        "Live preview server (manual render is fast enough)",
+        "Deck templates (examples serve this role today)",
+        "Python SDK (CLI is sufficient for now)",
+        "Performance benchmarks (not a bottleneck yet)"
+      ],
+      "narration": "Here's how to prioritize. The left column is MVP — must have. Tests, CI, packaging, and validation. These are quality gates that make the tool trustworthy. The right column can wait for V2. Charts in PPTX, live preview, templates — these are nice-to-haves that don't block adoption. If it doesn't have tests and CI, it's not an MVP.",
+      "notes": "This slide helps colleagues understand what to focus on first."
+    },
+
+    {
+      "layout": "checklist",
+      "title": "Current Status — What's Done, What's Not",
+      "icon": "todo-list",
+      "two_col": true,
+      "items": [
+        {"status": "done", "label": "HTML renderer — 23 layouts", "detail": "Feature-complete with animations, tooltips, themes"},
+        {"status": "done", "label": "PPTX renderer — 22 layouts", "detail": "Missing chart layout only"},
+        {"status": "done", "label": "JSON Schema (Draft-07)", "detail": "Full deck + slide validation"},
+        {"status": "done", "label": "4 built-in themes", "detail": "custom, dark, light, high-contrast"},
+        {"status": "done", "label": "Neural narration (edge-tts)", "detail": "Embedded MP3 in HTML + PPTX"},
+        {"status": "done", "label": "58 SVG icons + logos", "detail": "Built-in catalog + brand assets"},
+        {"status": "done", "label": "7 example decks", "detail": "All render successfully"},
+        {"status": "done", "label": "Comprehensive documentation", "detail": "SKILL.md + 5 reference guides"},
+        {"status": "warn", "label": "No dependency pinning", "detail": "requirements.txt has no versions"},
+        {"status": "fail", "label": "Zero automated tests", "detail": "No pytest, no test files at all"},
+        {"status": "fail", "label": "No CI/CD pipeline", "detail": "No GitHub Actions, no lint gate"},
+        {"status": "fail", "label": "Not pip-installable", "detail": "No pyproject.toml or setup.py"},
+        {"status": "todo", "label": "validate-deck CLI", "detail": "Check deck JSON before rendering"},
+        {"status": "todo", "label": "Error handling", "detail": "Author-friendly error messages"},
+        {"status": "todo", "label": "Contributor guide", "detail": "How to add layouts, run tests"},
+        {"status": "todo", "label": "Chart in PPTX", "detail": "V2 — HTML-only today"}
+      ],
+      "narration": "Here's the full status checklist. Eight items are done — the rendering engine, themes, narration, icons, examples, and documentation. But we have critical gaps: zero automated tests, no CI/CD pipeline, and the tool isn't installable via pip. Those three are the MVP priority. The remaining items like the validation CLI and contributor guide round out the MVP scope.",
+      "notes": "Visual status makes it immediately clear what's done vs what needs work."
+    },
+
+    {
+      "layout": "explain_split",
+      "title": "How Colleagues Can Contribute",
+      "icon": "users",
+      "points": [
+        {
+          "icon": "🧪",
+          "title": "Write Tests",
+          "body": "Pick any layout and write a pytest that renders a minimal deck JSON and checks the output contains expected HTML structure. Start with 'title' and 'bullets' — they're the simplest."
+        },
+        {
+          "icon": "⚙️",
+          "title": "Set Up CI",
+          "body": "Create a GitHub Actions workflow that runs flake8 + pytest on every PR. Add a render gate that builds all example decks and fails if any crash. Use the existing examples/decks/ as test fixtures."
+        },
+        {
+          "icon": "📦",
+          "title": "Package It",
+          "body": "Add pyproject.toml with proper metadata, entry points for CLI commands, and pin all dependencies in requirements.txt. Target: pip install pptx-forge should just work."
+        },
+        {
+          "icon": "📖",
+          "title": "Try It & Report",
+          "body": "Use the tool for your next presentation. Create a deck JSON, render it, and report any confusing errors, missing features, or layout bugs. Real usage feedback is the fastest way to improve."
+        }
+      ],
+      "caption": "Every contribution moves us from PoC to MVP. Pick one track and start.",
+      "narration": "Here's how colleagues can jump in. Write tests — pick a layout and write a pytest for it. Set up CI — create a GitHub Actions workflow with lint and render gates. Package it — add a pyproject.toml so it's pip-installable. Or simply try it for your next presentation and report what breaks. Every contribution moves us closer to MVP.",
+      "notes": "Actionable — colleagues should be able to pick one of these and start immediately."
+    },
+
+    {
+      "layout": "cycle",
+      "title": "Continuous Improvement Loop",
+      "icon": "progression",
+      "steps": [
+        {"label": "Author", "text": "Create deck JSON"},
+        {"label": "Render", "text": "Generate HTML/PPTX"},
+        {"label": "Review", "text": "Check output quality"},
+        {"label": "Feedback", "text": "Report issues & ideas"},
+        {"label": "Improve", "text": "Fix renderer / add layouts"}
+      ],
+      "arrow_labels": ["triggers", "produces", "identifies", "drives", "enables"],
+      "body": "Every deck authored is a test case. Every bug report improves the renderer. The tool gets better the more people use it.",
+      "narration": "This is how we improve continuously. Every deck someone authors is a test case. Every bug report drives a fix. Every feature request shapes the roadmap. The more people use the tool, the better it gets. That's why the MVP focus is on making it easy to adopt — tests, CI, and packaging lower the barrier.",
+      "notes": "The virtuous cycle — adoption drives quality."
+    },
+
+    {
+      "layout": "table",
+      "title": "Technology Stack",
+      "icon": "build",
+      "headers": ["Component", "Technology", "Purpose", "Status"],
+      "rows": [
+        ["HTML Renderer", "Python + Jinja-style f-strings", "JSON → self-contained HTML with CSS/JS", "✅ Production"],
+        ["PPTX Renderer", "python-pptx", "JSON → native PowerPoint files", "✅ Production"],
+        ["Narration", "edge-tts (Microsoft Neural TTS)", "Text → embedded MP3 audio", "✅ Production"],
+        ["Diagrams", "Mermaid.js", "Code → flowcharts, sequences, graphs", "✅ HTML / ⚠️ PPTX fallback"],
+        ["Charts", "Apache ECharts", "Data → bar, line, pie, scatter charts", "✅ HTML only"],
+        ["Schema", "JSON Schema Draft-07", "Deck structure validation", "✅ Complete"],
+        ["Images", "Pillow", "Image processing for PPTX embedding", "✅ Production"],
+        ["PDF Export", "Playwright + LibreOffice", "HTML → PDF via headless browser", "✅ Functional"],
+        ["Testing", "pytest (planned)", "Unit + integration tests", "❌ Not started"],
+        ["CI/CD", "GitHub Actions (planned)", "Automated lint, test, render gates", "❌ Not started"]
+      ],
+      "narration": "Here's the technology stack. The HTML renderer uses pure Python with f-string templating. PPTX uses the python-pptx library. Narration comes from Microsoft's edge-tts neural voices. Diagrams use Mermaid.js, charts use Apache ECharts. Everything is self-contained — no external servers or APIs except for the TTS audio generation at render time.",
+      "notes": "Helps colleagues understand what they're working with."
+    },
+
+    {
+      "layout": "diagram",
+      "title": "Architecture Overview",
+      "icon": "logic",
+      "mermaid": "graph TB\n  A[\"📝 Deck JSON\"] --> B[\"🔍 Schema Validator\"]\n  B --> C{\"Output Format?\"}\n  C -->|HTML| D[\"render_html.py\"]\n  C -->|PPTX| E[\"render_pptx.py\"]\n  D --> F[\"🎙️ edge-tts\"]\n  E --> F\n  F --> G[\"📄 Self-contained HTML\"]\n  F --> H[\"📊 Native PPTX\"]\n  D --> I[\"🎨 Theme Engine\"]\n  D --> J[\"📐 23 Layout Renderers\"]\n  E --> I\n  E --> J\n  I --> G\n  I --> H\n  J --> G\n  J --> H",
+      "caption": "Single JSON input → multiple output formats. Shared theme engine and layout renderers.",
+      "side_text": "The architecture is simple: JSON goes in, validated against a schema, then routed to the HTML or PPTX renderer. Both renderers share the same theme engine and layout catalog. Narration is generated once via edge-tts and embedded in the output.",
+      "tooltips": {
+        "Schema Validator": "JSON Schema Draft-07 — catches structural errors before rendering",
+        "render_html.py": "~4200 lines — produces self-contained HTML with CSS, JS, and embedded audio",
+        "render_pptx.py": "~2100 lines — produces native PowerPoint using python-pptx",
+        "edge-tts": "Microsoft Neural TTS — generates natural-sounding MP3 audio from text",
+        "Theme Engine": "4 built-in themes + custom CSS injection + runtime theme cycling"
+      },
+      "narration": "This diagram shows the architecture. A deck JSON file enters the system, gets validated against the schema, then routes to either the HTML or PPTX renderer. Both share the same theme engine and layout catalog. Narration is generated via edge-tts and embedded directly in the output file. The result is a single self-contained file you can share with anyone.",
+      "notes": "Interactive diagram — click to zoom, hover nodes for tooltips."
+    },
+
+    {
+      "layout": "key_points",
+      "title": "Key Decisions for the Team",
+      "icon": "meeting",
+      "points": [
+        {
+          "title": "HTML-First Strategy",
+          "text": "HTML is the primary output — richer features, cross-platform, self-contained. PPTX is for handoff to PowerPoint users.",
+          "icon": "🌐",
+          "tooltip": "HTML supports all 23 layouts, charts, Mermaid, embedded audio, theme cycling. PPTX is a subset."
+        },
+        {
+          "title": "JSON is the Source of Truth",
+          "text": "Deck JSON lives in git. Binary PPTX files are rendered artifacts, not source. Version the JSON, not the output.",
+          "icon": "📄",
+          "tooltip": "JSON diffs cleanly in git, can be reviewed in PRs, and is searchable across the codebase."
+        },
+        {
+          "title": "AI-Assisted, Not AI-Only",
+          "text": "AI agents generate the first draft. Humans review, iterate, and own the final content. The tool serves both workflows.",
+          "icon": "🤝",
+          "tooltip": "Authors can write JSON manually, use AI to generate it, or mix both approaches."
+        },
+        {
+          "title": "Quality Before Features",
+          "text": "MVP is about tests, CI, and packaging — not new layouts. The rendering engine is already feature-complete.",
+          "icon": "🛡️",
+          "tooltip": "Zero tests today. Every new feature without tests increases technical debt."
+        }
+      ],
+      "narration": "Four key decisions for the team. First, HTML is our primary output — it's richer and cross-platform. PPTX is for handoff. Second, JSON is the source of truth — version it in git, not the rendered output. Third, the workflow is AI-assisted but human-owned — agents generate drafts, humans refine. And fourth, MVP is about quality, not features. We need tests and CI before anything else.",
+      "notes": "Strategic decisions that shape how colleagues should think about the tool."
+    },
+
+    {
+      "layout": "section",
+      "title": "Layout Showcase",
+      "subtitle": "every layout in action · real examples",
+      "narration": "Now let me show you every layout type in action with real examples, so you can see what's possible.",
+      "notes": "Section divider — layout showcase"
+    },
+
+    {
+      "layout": "bullets",
+      "title": "Bullets — The Workhorse Layout",
+      "icon": "document",
+      "bullets": [
+        {"text": "Default layout for talking points and summaries", "tooltip": "Most versatile — use when no visual layout fits better"},
+        {"text": "Supports plain strings or objects with tooltips", "tooltip": "Hover over any bullet to see more detail"},
+        {"text": "Optional callout box for key takeaways", "tooltip": "Highlighted box at the bottom of the slide"},
+        {"text": "Optional side_visual for inline Mermaid diagrams", "tooltip": "Adds a diagram column alongside the bullet list"},
+        {"text": "Reveal mode: bullets appear one-by-one on click", "tooltip": "Set reveal: true to animate bullet appearance"}
+      ],
+      "callout": "💡 Rule: only use bullets when no visual layout (icon_grid, flow, key_points) fits the content better.",
+      "narration": "The bullets layout is the workhorse. It supports plain text or objects with tooltips, an optional callout box for takeaways, and even a side visual for Mermaid diagrams. But the design rule is: only fall back to bullets when no visual layout fits better.",
+      "notes": "Demonstrate bullets with all features: tooltips, callout."
+    },
+
+    {
+      "layout": "two_column",
+      "title": "Two Column — Side-by-Side Concepts",
+      "icon": "logic",
+      "left": {
+        "title": "HTML Output",
+        "bullets": [
+          "Self-contained single file",
+          "All 23 layouts supported",
+          "Embedded neural narration",
+          "Interactive features (zoom, search)",
+          "Theme cycling at runtime"
+        ]
+      },
+      "right": {
+        "title": "PPTX Output",
+        "bullets": [
+          "Native PowerPoint format",
+          "22 layouts (no chart)",
+          "Embedded MP3 narration",
+          "Editable by anyone",
+          "Theme import from existing PPTX"
+        ]
+      },
+      "narration": "The two-column layout puts concepts side by side. Here we compare HTML and PPTX outputs. HTML is richer — all 23 layouts, interactive features, and theme cycling. PPTX is for handoff — native PowerPoint, editable by anyone, but with a few less features.",
+      "notes": "Real comparison content makes the layout demo useful, not just decorative."
+    },
+
+    {
+      "layout": "quote",
+      "text": "The best presentation tool is the one where you spend your time on the message, not the formatting.",
+      "attribution": "PPTX Forge Design Philosophy",
+      "icon": "human-idea",
+      "narration": "This quote captures the core philosophy. The best presentation tool is the one where you spend time on the message, not the formatting. That's what PPTX Forge delivers.",
+      "notes": "Quote layout — single impactful statement."
+    },
+
+    {
+      "layout": "image_text",
+      "title": "Image Text — Visuals Meet Content",
+      "subtitle": "Architecture diagram alongside explanation",
+      "image": "../../../../../.assets/images/architecture.svg",
+      "image_side": "left",
+      "body": "The image_text layout pairs a visual with structured text. Perfect for architecture diagrams, screenshots, photos, or illustrations from the .assets/images/ pool.",
+      "bullets": [
+        "Image on left or right (image_side field)",
+        "Body text + bullet points alongside",
+        "SVG and PNG images supported",
+        "Path relative to rendered HTML file"
+      ],
+      "narration": "The image-text layout pairs a visual with content. Here we show an architecture illustration alongside bullet points. You can place the image on either side. This is great for diagrams, screenshots, or any visual that needs explanation alongside it.",
+      "notes": "Uses a real asset from .assets/images/ to demonstrate the layout."
+    },
+
+    {
+      "layout": "step_by_step",
+      "title": "Step by Step — Sequential Processes",
+      "icon": "progression",
+      "reveal": false,
+      "steps": [
+        {"title": "Install dependencies", "body": "pip install -r requirements.txt", "icon": "📦"},
+        {"title": "Create your deck JSON", "body": "Write or generate structured JSON with slide content and layout hints", "icon": "📝"},
+        {"title": "Choose a theme", "body": "custom (default), dark, light, or high-contrast", "icon": "🎨"},
+        {"title": "Render to HTML", "body": "python render_html.py deck.json -o output.html --open", "icon": "⚡"},
+        {"title": "Review and iterate", "body": "Edit JSON, re-render, repeat until satisfied", "icon": "🔄"},
+        {"title": "Share the result", "body": "Self-contained HTML file — send to anyone, opens in any browser", "icon": "🚀"}
+      ],
+      "narration": "The step-by-step layout shows sequential processes with numbered steps. Here's the getting-started guide: install, create JSON, pick a theme, render, iterate, and share. Each step has a title, description, and icon.",
+      "notes": "6 steps is the sweet spot. Use step_by_step for 7+ items, flow for 2-6."
+    },
+
+    {
+      "layout": "agenda",
+      "title": "Agenda — Table of Contents",
+      "two_col": true,
+      "items": [
+        {"label": "What PPTX Forge Does", "sublabel": "capabilities & architecture"},
+        {"label": "Authoring Workflow", "sublabel": "6-step process"},
+        {"label": "Roadmap: PoC → MVP → V2 → V3", "sublabel": "phased delivery plan"},
+        {"label": "MVP Breakdown", "sublabel": "testing, CI, packaging, quality"},
+        {"label": "Layout Showcase", "sublabel": "every layout demonstrated"},
+        {"label": "Next Steps", "sublabel": "how to get started"}
+      ],
+      "narration": "The agenda layout gives a clean table of contents. Two-column mode works well for six or more items. Each row has a label and an optional sublabel for context.",
+      "notes": "Agenda layout demo — shows two_col mode."
+    },
+
+    {
+      "layout": "person_grid",
+      "title": "Person Grid — Team Credits",
+      "icon": "users",
+      "cols": 4,
+      "people": [
+        {"name": "Philippe contributors", "role": "Creator & Product Owner", "detail": "Architecture, design, implementation"},
+        {"name": "AI Agent", "role": "Co-Author", "detail": "JSON generation, layout selection, narration writing"},
+        {"name": "Your Name Here", "role": "Contributor", "detail": "Tests, CI/CD, packaging — join the MVP effort"},
+        {"name": "The Team", "role": "Users & Testers", "detail": "Every deck authored helps improve the tool"}
+      ],
+      "narration": "The person-grid layout shows team credits. Right now the team is small — me as creator and an AI agent as co-author. But we need contributors for tests, CI, and packaging. Your name could be here.",
+      "notes": "Person grid with initials fallback (no avatar images). Also a call-to-action."
+    },
+
+    {
+      "layout": "section",
+      "title": "Next Steps",
+      "subtitle": "what to do · starting today",
+      "narration": "Let's wrap up with concrete next steps.",
+      "notes": "Section divider — closing"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "Your First Actions",
+      "icon": "starting-your-learning",
+      "points": [
+        {
+          "title": "Try It Today",
+          "text": "Clone the repo, install requirements, render an example deck. See what the tool produces.",
+          "icon": "🏁",
+          "icon_file": "terminal",
+          "tooltip": "git clone → pip install -r requirements.txt → python render_html.py examples/decks/layout-gallery.json --open"
+        },
+        {
+          "title": "Create Your Own Deck",
+          "text": "Use the tool for a real presentation. Copy an example JSON, adapt the content, render and share.",
+          "icon": "📝",
+          "icon_file": "document",
+          "tooltip": "Real usage is the best way to find gaps and understand the authoring model"
+        },
+        {
+          "title": "Pick a MVP Track",
+          "text": "Choose testing, CI/CD, or packaging — and start contributing. Every PR moves us forward.",
+          "icon": "🎯",
+          "icon_file": "build",
+          "tooltip": "See the 'How Colleagues Can Contribute' slide for specific tasks per track"
+        }
+      ],
+      "narration": "Three actions starting today. First, try it — clone the repo, install dependencies, render an example. Second, create your own deck for a real presentation. Third, pick an MVP track — testing, CI, or packaging — and start contributing. Every pull request moves us closer to production.",
+      "notes": "Concrete, actionable closing."
+    },
+
+    {
+      "layout": "title",
+      "title": "Let's Build This Together",
+      "subtitle": "Questions? → Philippe contributors · HAAL AI",
+      "badge": "PPTX Forge · PoC → MVP",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "icon": "success",
+      "narration": "That's the plan. PPTX Forge is feature-complete at the proof-of-concept level. Now we need the team to help make it production-ready. Let's build this together. Questions? Reach out anytime.",
+      "notes": "Closing slide — call to action."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source_name": "Monthly_GenAI_2026_11_06.pptx",
+  "source_sha256": "6a51ad32673dab5df0e7900bed9bda7f4ce645b98859882e7fbe7226f8efb407",
+  "provenance": "User-supplied internal monthly presentation. Marks identify their owners; no endorsement. Original resolution retained.",
+  "assets": {
+    "brand-kiro": {
+      "entry": "ppt/media/image20.png",
+      "source_sha256": "675a3b301a26971da3753cb075ad703684aa2666d185860fc0301b24f6811467",
+      "source_size": [
+        128,
+        128
+      ],
+      "max_display_px": 128,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "brand-github": {
+      "entry": "ppt/media/image21.png",
+      "source_sha256": "1a81fbfbf0a8efe0a8a9a16f0951e679dbbda131fe014a150176056199968e06",
+      "source_size": [
+        32,
+        32
+      ],
+      "max_display_px": 48,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "brand-cognition": {
+      "entry": "ppt/media/image22.png",
+      "source_sha256": "cc0d90f719b018b8d8330b4e0b91f9c38fd6ed8209ac9fa1738da95dc3540bae",
+      "source_size": [
+        128,
+        128
+      ],
+      "max_display_px": 128,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "brand-claude": {
+      "entry": "ppt/media/image23.png",
+      "source_sha256": "016a82f1de75ef62adfac088da1e10ceef4d8e65813e2726c7308a755070dd7c",
+      "source_size": [
+        128,
+        128
+      ],
+      "max_display_px": 128,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "brand-aws": {
+      "entry": "ppt/media/image24.png",
+      "source_sha256": "218088b686acff127255c0ace0113e5d40d985f77cb2b2c2a82b98ea5058adcf",
+      "source_size": [
+        128,
+        128
+      ],
+      "max_display_px": 128,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "brand-cursor": {
+      "entry": "ppt/media/image25.png",
+      "source_sha256": "5c4d01615064ba91e5e14b96612e0b4fc7d6c94b491052582db93f902bcb5dfb",
+      "source_size": [
+        128,
+        128
+      ],
+      "max_display_px": 128,
+      "tint": false,
+      "role": "brand mark"
+    },
+    "custom-wordmark": {
+      "entry": "ppt/media/image7.svg",
+      "source_sha256": "cbbf4c7536e725964b4cc70a1eec6bb166f06604c62c2a08cef4faac0384af64",
+      "tint": false,
+      "role": "wide wordmark"
+    }
+  }
+}

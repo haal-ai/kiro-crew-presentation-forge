@@ -1,0 +1,91 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "Narration Workflow Example",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "PoC",
+  "confidentiality": "Internal",
+  "narrator": {
+    "persona": "a calm technical presenter explaining a practiced workflow to peers",
+    "tone": "direct, conversational, low-hype",
+    "pacing": "one clear idea per beat, short sentences when the visual is dense",
+    "language": "en",
+    "avoid": ["as you can see", "bullet point one", "moving on"]
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Narration Workflow",
+      "subtitle": "Add the spoken layer only after the deck stops moving",
+      "narration": "Narration is not the first draft of a deck. It is the layer you add once the slide order, titles, and visuals already hold together on their own. That sequence matters, because good narration supports a stable deck. It should not rescue a messy one."
+    },
+    {
+      "layout": "agenda",
+      "title": "What changes when narration starts",
+      "items": [
+        {"label": "Voice", "sublabel": "who is speaking and to whom"},
+        {"label": "Rhythm", "sublabel": "how long each slide should sound"},
+        {"label": "Wording", "sublabel": "speech-safe phrasing over document prose"}
+      ],
+      "narration": "Once narration begins, the work shifts. You are no longer deciding only what the audience reads. You are deciding how the deck sounds. That means picking a voice, tightening the rhythm, and rewriting any phrase that looks fine on screen but sounds awkward out loud."
+    },
+    {
+      "layout": "section",
+      "title": "Narration should sound like a colleague",
+      "subtitle": "Not like a product page or a script written for reading silently",
+      "narration": "The quality bar is simple. If a capable colleague would not say it that way in a room, it probably does not belong in the narration field. The spoken layer should add context, emphasis, and transitions. It should not read the slide back to the audience."
+    },
+    {
+      "layout": "explain_split",
+      "title": "The three checks before you write narration",
+      "points": [
+        {"icon_file": "target", "title": "Stable message", "body": "Make sure the slide already says the right thing visually."},
+        {"icon_file": "time-limit", "title": "Tight duration", "body": "Aim for roughly 15 to 25 seconds per slide, not mini-lectures."},
+        {"icon_file": "documentation-paper", "title": "Speech-safe wording", "body": "Rewrite filenames, abbreviations, and repetitive phrasing into something natural."}
+      ],
+      "narration": "Before you write a single narration line, check three things. First, the slide already works visually. Second, the expected duration is tight enough to keep momentum. Third, the wording will survive being spoken aloud without sounding robotic, clumsy, or over-produced."
+    },
+    {
+      "layout": "two_column",
+      "title": "Speaker notes and narration do different jobs",
+      "left": {
+        "title": "Notes",
+        "bullets": [
+          "private reminders",
+          "short prompts",
+          "safe to be fragmentary"
+        ],
+        "text": "Notes help the presenter. They do not need to sound good."
+      },
+      "right": {
+        "title": "Narration",
+        "bullets": [
+          "spoken aloud",
+          "complete prose",
+          "timed to the visual"
+        ],
+        "text": "Narration is part of the audience experience. It must sound intentional."
+      },
+      "narration": "Notes and narration look similar in JSON, but they are not interchangeable. Notes are reminders to the presenter. Narration is what the audience hears. If the line is going to be spoken, it needs full sentences, natural pacing, and enough restraint to stop when the point is made."
+    },
+    {
+      "layout": "checklist",
+      "title": "A narrated deck is ready when",
+      "items": [
+        {"status": "done", "label": "each slide has one main spoken point"},
+        {"status": "done", "label": "the voice matches the audience"},
+        {"status": "done", "label": "the script avoids reading bullets word for word"},
+        {"status": "done", "label": "timing feels tight rather than padded"},
+        {"status": "warn", "label": "any awkward acronyms are rewritten", "detail": "for example, speak Work in Progress instead of WIP"}
+      ],
+      "narration": "Treat narration like a final pass. The deck is ready when every slide has one main spoken idea, the voice matches the audience, and the script adds value instead of duplicating what is already visible. If a line sounds awkward in your head, it will sound worse when spoken by the renderer."
+    },
+    {
+      "layout": "title",
+      "title": "Narration last",
+      "subtitle": "Write the speech for the deck you decided to keep, not the draft you are still fixing.",
+      "narration": "That is the whole workflow. Stabilize the deck first. Then write narration that sounds like a practitioner talking to peers. When those two layers are done in that order, the spoken result feels deliberate instead of stitched together."
+    }
+  ]
+}

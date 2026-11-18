@@ -1,0 +1,14 @@
+[
+  "An agent commander brings several AI work sessions into one workspace. A person sets the objective, follows progress, and reviews the evidence. This is a working category, not an established industry standard.",
+  "The change is in the level of supervision. Instead of directing every action, a person agrees on a result and its limits. The work still needs clear acceptance criteria and human review.",
+  "A shared workspace connects sessions, specialists, tools, and retained results. The language model selects the next action. The harness runs the requested tool and returns its result. The person keeps a common view of the work.",
+  "Consider a reported defect. First define the scope and the acceptance criteria. Then reproduce the problem, make a change, and test it. The result is ready for a person to review against the evidence.",
+  "Several sessions running at once do not automatically form a coordinated workflow. Coordination requires assignments, shared results, and follow up. The language model directs delegation. The software executes those requests through the harness.",
+  "History, memory, and knowledge serve different purposes. History records what happened. Memory retains selected facts and decisions. Knowledge provides reference material. Retaining information does not retrain the model.",
+  "A useful result should remain available after the conversation ends. People need to review it, correct it, find its sources, and reuse it. An investigation report with evidence is more useful than an answer that cannot be found again.",
+  "Ongoing work needs visible supervision. A request or schedule starts the work. Limits constrain execution. The person observes progress and can provide input or stop it. A schedule also depends on the execution host remaining available.",
+  "Company context becomes useful when it leads to reviewable outputs. Issues, repositories, and documents can support changes, test evidence, or research. Each extension still needs a clear owner, known dependencies, and verified permissions.",
+  "Local execution does not mean local model processing. A local computer or company host may still send selected context to an external model service. Check the actual data path rather than relying on the name of the product.",
+  "Authority needs practical limits. Check access to files and tools, handling of credentials, approval scope, and audit records. A visible setting alone does not prove that enforcement works on the actual platform and harness.",
+  "Choose a product by testing the same bounded task with the same acceptance criteria. Compare accepted output, elapsed time, total cost, and human effort. Also verify permissions, data paths, and recovery. The paper does not establish a product ranking."
+]

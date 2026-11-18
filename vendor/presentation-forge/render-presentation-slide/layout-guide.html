@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Presentation</title>
+<style>
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100vw; height: 100vh; overflow: hidden;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #111;
+  color: #f1f5f9;
+}
+
+/* ── Slide Container ───────────────────────────────────────── */
+.deck { width:100vw; height:100vh; position:relative; }
+
+.slide {
+  position: absolute; top:0; left:0;
+  width: 100vw; height: 100vh;
+  background: #0f172a;
+  display: flex; flex-direction: column;
+  padding: 50px 70px;
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1; transform: translateX(0);
+  pointer-events: auto; z-index: 2;
+}
+.slide.prev {
+  opacity: 0; transform: translateX(-60px);
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+h1 { font-size:52px; font-weight:700; line-height:1.15; margin-bottom:20px;
+     color:#38bdf8; }
+h2 { font-size:38px; font-weight:600; line-height:1.2; margin-bottom:16px;
+     color:#38bdf8; }
+h3 { font-size:26px; font-weight:600; margin-bottom:12px;
+     color:#94a3b8; }
+p, li { font-size:22px; line-height:1.5; }
+ul, ol { padding-left:36px; }
+li { margin-bottom:10px; }
+li::marker { color:#38bdf8; }
+
+/* ── Utility ───────────────────────────────────────────────── */
+.slide-content {
+  flex:1; display:flex; flex-direction:column;
+  min-height:0; /* allow shrinking */
+}
+.center-content { display:flex; align-items:center; justify-content:center; }
+.two-col { display:flex; gap:40px; flex:1; min-height:0; }
+.two-col > * { flex:1; min-width:0; }
+.grow { flex:1; min-height:0; }
+
+.badge {
+  display:inline-block; padding:6px 18px; border-radius:20px;
+  font-size:18px; font-weight:600; letter-spacing:0.5px; margin-bottom:12px;
+}
+
+/* ── Accent Bar ────────────────────────────────────────────── */
+.accent-bar {
+  position:absolute; top:0; left:0; width:100%; height:6px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+/* ── Slide Number ──────────────────────────────────────────── */
+.slide-number {
+  position:absolute; bottom:24px; right:40px;
+  font-size:16px; color:#999; font-weight:300;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.card {
+  background:#f8f9fa; border-radius:16px; padding:28px;
+  border:1px solid #e9ecef;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-accent { border-left:5px solid #38bdf8; }
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* ── Table ─────────────────────────────────────────────────── */
+table { width:100%; border-collapse:collapse; font-size:20px; }
+th { background:#38bdf8; color:white; padding:12px 18px; text-align:left; font-weight:600; }
+td { padding:10px 18px; border-bottom:1px solid #dee2e6; }
+tr:nth-child(even) td { background:#f8f9fa; }
+tr { transition: background 0.15s; }
+tr:hover td { background:#e3f2fd !important; }
+
+/* ── Callout ───────────────────────────────────────────────── */
+.callout {
+  background:#f0f6ff; border-left:5px solid #38bdf8;
+  padding:20px 28px; border-radius:0 12px 12px 0;
+  font-size:22px; line-height:1.5; margin-top:20px;
+}
+
+/* ── Pros/Cons Columns ─────────────────────────────────────── */
+.pros { background:#e8f5e9; border-radius:16px; padding:28px; }
+.pros h3 { color:#2e7d32; }
+.cons { background:#ffebee; border-radius:16px; padding:28px; }
+.cons h3 { color:#c62828; }
+
+/* ── Icon List ─────────────────────────────────────────────── */
+.icon-list { list-style:none; padding-left:0; }
+.icon-list li { padding-left:36px; position:relative; margin-bottom:12px; }
+.icon-list li::before {
+  content: attr(data-icon); position:absolute; left:0; top:0; font-size:20px;
+}
+
+/* ── Timeline ──────────────────────────────────────────────── */
+.timeline { display:flex; gap:20px; flex:1; align-items:stretch; margin-top:24px; }
+.timeline-phase {
+  flex:1; border-radius:16px; padding:24px; display:flex; flex-direction:column;
+  border-top:5px solid #38bdf8; background:#f8f9fa;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.timeline-phase:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+.timeline-phase h3 { font-size:20px; margin-bottom:6px; }
+.timeline-phase .phase-time {
+  font-size:16px; color:#38bdf8; font-weight:600; margin-bottom:12px;
+}
+.timeline-phase ul { font-size:18px; }
+.timeline-phase li { margin-bottom:6px; }
+
+/* ── Key Points Grid ───────────────────────────────────────── */
+.points-grid {
+  display:grid; gap:24px; margin-top:24px; flex:1; align-content:start;
+}
+
+/* ── Mermaid ───────────────────────────────────────────────── */
+.mermaid { display:flex; align-items:center; justify-content:center; width:100%; }
+.mermaid svg { max-width:100%; max-height:100%; }
+/* Interactive: nodes receive pointer events and get cursor */
+.mermaid svg g[data-id], .mermaid .node { pointer-events:all !important; cursor:pointer; transition: filter 0.2s; }
+.mermaid svg g[data-id]:hover, .mermaid .node:hover { filter: brightness(1.2) drop-shadow(0 2px 10px rgba(0,0,0,0.35)); }
+/* Readable message text */
+.mermaid .messageText, .mermaid text.messageText { fill:#333 !important; }
+
+/* ── Footer Brand ──────────────────────────────────────────── */
+.footer-brand {
+  position:absolute; bottom:20px; left:70px;
+  font-size:14px; color:#aaa; font-weight:300; letter-spacing:1px;
+}
+
+/* ── Deck Metadata Bar ─────────────────────────────────────── */
+#deck-meta-bar {
+  position:fixed; bottom:12px; right:16px; z-index:150;
+  display:flex; align-items:center; gap:0;
+  font-size:11px;
+  user-select:none;
+}
+#deck-meta-pills {
+  display:flex; align-items:center; gap:6px;
+  opacity:0.35; transition:opacity 0.2s;
+  cursor:default;
+}
+#deck-meta-bar:hover #deck-meta-pills { opacity:0.85; }
+.dm-pill {
+  padding:2px 8px; border-radius:20px;
+  border:1px solid rgba(255,255,255,0.25);
+  background:rgba(0,0,0,0.45);
+  color:#ccc; font-size:11px; letter-spacing:0.3px;
+  white-space:nowrap; pointer-events:none;
+}
+#deck-meta-popup {
+  display:none; position:absolute; bottom:calc(100% + 8px); right:0;
+  min-width:220px; background:#1e293b;
+  border:1px solid rgba(255,255,255,0.12); border-radius:10px;
+  padding:12px 16px; box-shadow:0 8px 32px rgba(0,0,0,0.6);
+  flex-direction:column; gap:8px;
+  font-size:13px; line-height:1.4;
+}
+#deck-meta-bar:hover #deck-meta-popup { display:flex; }
+.dm-pop-label {
+  display:inline-block; min-width:90px;
+  color:#888; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;
+}
+.dm-pop-val { color:#e2e8f0; }
+
+/* ── Animated List Items ───────────────────────────────────── */
+.slide.active .animated-list li {
+  animation: fadeInUp 0.4s ease both;
+}
+.slide.active .animated-list li:nth-child(1) { animation-delay: 0.1s; }
+.slide.active .animated-list li:nth-child(2) { animation-delay: 0.2s; }
+.slide.active .animated-list li:nth-child(3) { animation-delay: 0.3s; }
+.slide.active .animated-list li:nth-child(4) { animation-delay: 0.4s; }
+.slide.active .animated-list li:nth-child(5) { animation-delay: 0.5s; }
+.slide.active .animated-list li:nth-child(6) { animation-delay: 0.6s; }
+.slide.active .animated-list li:nth-child(7) { animation-delay: 0.7s; }
+.slide.active .animated-list li:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ── Progress Bar ──────────────────────────────────────────── */
+#progress {
+  position:fixed; top:0; left:0; height:4px; z-index:100;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transition: width 0.3s ease;
+}
+
+/* ── Notes Panel ───────────────────────────────────────────── */
+#notes-panel {
+  position:fixed; bottom:0; left:0; width:100%; max-height:30vh;
+  background:rgba(0,0,0,0.92); color:#ddd; padding:20px 40px;
+  font-size:18px; line-height:1.6; z-index:90;
+  transform: translateY(100%); transition: transform 0.3s ease;
+  overflow-y:auto; border-top:3px solid #38bdf8;
+}
+#notes-panel.visible { transform: translateY(0); }
+#notes-panel .label {
+  font-size:13px; text-transform:uppercase; letter-spacing:2px;
+  color:#38bdf8; margin-bottom:8px;
+}
+
+/* ── Node Tooltip Strip ───────────────────────────────────── */
+#node-tip {
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(0,16,36,0.97); color:#cce4ff;
+  padding:14px 48px 14px 40px;
+  font-size:19px; line-height:1.5;
+  z-index:95;
+  transform: translateY(100%);
+  transition: transform 0.22s ease;
+  border-top:2px solid #38bdf8;
+  pointer-events:none;
+}
+#node-tip.visible { transform: translateY(0); }
+#node-tip.pinned { border-top-color:#fbbf24; }
+#node-tip .nt-label {
+  display:inline-block; font-size:12px; text-transform:uppercase;
+  letter-spacing:1.5px; color:#38bdf8; margin-right:12px; vertical-align:middle;
+}
+#node-tip .nt-pin {
+  position:absolute; right:20px; top:50%; transform:translateY(-50%);
+  font-size:16px; color:#fbbf24; opacity:0; transition:opacity 0.2s;
+}
+#node-tip.pinned .nt-pin { opacity:1; }
+
+/* ── Help Overlay ──────────────────────────────────────────── */
+#help-overlay {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.85); z-index:200;
+  display:none; align-items:center; justify-content:center;
+}
+#help-overlay.visible { display:flex; }
+#help-overlay .help-content {
+  background:#222; border-radius:16px; padding:40px; color:#eee;
+  max-width:600px; font-size:20px; line-height:2;
+}
+
+/* ── Progressive Reveal ───────────────────────────────────── */
+.reveal-item {
+  opacity:0; transform:translateY(16px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.reveal-item.revealed { opacity:1; transform:translateY(0); }
+
+/* ── Stat counter ─────────────────────────────────────────── */
+.stat-number { display:inline-block; }
+
+/* ── Mermaid fullscreen click hint ───────────────────────── */
+.mermaid { cursor:zoom-in; }
+
+/* ── Search overlay ───────────────────────────────────────── */
+#search-overlay.visible { display:flex !important; }
+.search-result-item {
+  padding:12px 20px; cursor:pointer; border-bottom:1px solid rgba(255,255,255,0.07);
+  display:flex; gap:14px; align-items:baseline;
+}
+.search-result-item:hover { background:rgba(255,255,255,0.07); }
+.search-result-num { font-size:13px; color:#38bdf8; min-width:24px; font-weight:700; }
+.search-result-title { font-size:17px; color:#f1f5f9; font-weight:600; }
+.search-result-sub { font-size:13px; color:#888; margin-left:8px; }
+
+/* ── Print / PDF mode ─────────────────────────────────────── */
+@page { size: landscape; margin: 0; }
+@media print {
+  /* Tell Chrome to render all colors and backgrounds exactly as on screen */
+  * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+  /* Hide navigation UI */
+  #progress, #notes-panel, #node-tip, #help-overlay, #search-overlay,
+  #diag-overlay, .nav-arrow, .dot-nav, .footer-brand, .help-hint, .anno-hint,
+  #anno-panel, #anno-file-input, #deck-meta-bar, .accent-bar, .slide-number { display:none !important; }
+  /* Deck: normal block flow so slides stack vertically */
+  html, body { overflow:visible !important; background:#0f172a !important; margin:0; padding:0; }
+  .deck { position:static !important; width:100vw !important; height:auto !important;
+    overflow:visible !important; display:block !important; }
+  /* Each slide fills exactly one landscape page */
+  .slide {
+    position:static !important;
+    display:flex !important; flex-direction:column !important;
+    width:100vw !important; height:100vh !important;
+    opacity:1 !important; transform:none !important;
+    page-break-after:always; break-after:page;
+    page-break-inside:avoid; break-inside:avoid;
+    overflow:hidden !important; box-shadow:none !important; margin:0;
+  }
+  /* flex-grow children still work */
+  .slide .grow { flex:1 !important; min-height:0 !important; }
+  .slide .slide-content { flex:1 !important; min-height:0 !important;
+    display:flex !important; flex-direction:column !important; }
+  .hover-lift { transform:none !important; }
+  .reveal-item { opacity:1 !important; transform:none !important; }
+}
+/* ── ?print URL preview mode ────────────────────────────────── */
+body.print-mode { overflow-y:auto !important; }
+body.print-mode .deck { position:static !important; display:block !important;
+  width:100% !important; height:auto !important; overflow:visible !important; }
+body.print-mode .slide {
+  position:static !important; display:flex !important; flex-direction:column !important;
+  width:100% !important; height:100vh !important;
+  opacity:1 !important; transform:none !important;
+  overflow:hidden !important; box-shadow:none !important; margin:0;
+  border-bottom:3px solid #38bdf8;
+}
+body.print-mode .slide .grow { flex:1 !important; min-height:0 !important; }
+body.print-mode .slide .slide-content { flex:1 !important; min-height:0 !important;
+  display:flex !important; flex-direction:column !important; }
+body.print-mode .reveal-item { opacity:1 !important; transform:none !important; }
+body.print-mode #progress, body.print-mode .nav-arrow, body.print-mode .dot-nav,
+body.print-mode #notes-panel, body.print-mode #node-tip, body.print-mode #help-overlay,
+body.print-mode #search-overlay, body.print-mode #diag-overlay, body.print-mode #deck-meta-bar,
+body.print-mode .help-hint, body.print-mode .anno-hint, body.print-mode .accent-bar,
+body.print-mode .slide-number { display:none !important; }
+#help-overlay kbd {
+  background:#444; padding:3px 10px; border-radius:4px;
+  font-family:monospace; font-size:16px;
+}
+
+/* ── Overview Grid ─────────────────────────────────────────── */
+.deck.overview {
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;
+  padding:20px; width:100vw; height:100vh; overflow:auto;
+  box-sizing:border-box; align-content:start;
+}
+.deck.overview .slide {
+  position:relative; opacity:1; transform:none !important;
+  pointer-events:auto; cursor:pointer;
+  border:3px solid transparent; border-radius:8px;
+  transition: border-color 0.2s;
+  overflow:hidden;
+  /* width / height / zoom set by JS in toggleOverview */
+}
+.deck.overview .slide:hover { border-color:#38bdf8; }
+.deck.overview .slide.active { border-color:#38bdf8; box-shadow:0 0 0 3px #38bdf840; }
+
+/* ── Nav Arrows ────────────────────────────────────────────── */
+.nav-arrow {
+  position: fixed; top: 50%; z-index: 50;
+  transform: translateY(-50%);
+  width: 52px; height: 52px;
+  border-radius: 50%; border: 2px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s, transform 0.25s, background 0.2s;
+  font-size: 20px; color: #555;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-arrow:hover {
+  background: #38bdf8; opacity: 1 !important; color: white;
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 4px 20px #38bdf840;
+}
+.nav-arrow.left { left: 20px; }
+.nav-arrow.right { right: 20px; }
+body:hover .nav-arrow { opacity: 0.45; }
+.nav-arrow.hidden { opacity: 0 !important; pointer-events: none; }
+
+/* ── Dot Navigation ────────────────────────────────────────── */
+.dot-nav {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  z-index: 50; display: flex; gap: 10px; padding: 8px 18px;
+  background: rgba(0,0,0,0.2); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  opacity: 0; transition: opacity 0.3s;
+}
+body:hover .dot-nav { opacity: 1; }
+.dot-nav .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.35); cursor: pointer;
+  transition: all 0.25s;
+}
+.dot-nav .dot:hover { background: rgba(255,255,255,0.75); transform: scale(1.4); }
+.dot-nav .dot.active {
+  background: #38bdf8; transform: scale(1.35);
+  box-shadow: 0 0 8px #38bdf880;
+}
+/* Hide nav in overview and print */
+.deck.overview ~ .nav-arrow, .deck.overview ~ .dot-nav { display: none; }
+
+/* ── Help Hint ─────────────────────────────────────────────── */
+.help-hint {
+  position: fixed; bottom: 22px; right: 20px; z-index: 50;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0,0,0,0.15); color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  opacity: 0; transition: opacity 0.3s, background 0.2s;
+}
+body:hover .help-hint { opacity: 1; }
+.help-hint:hover { background: #38bdf8; color: white; }
+
+/* ── Tippy overrides ───────────────────────────────────────── */
+.tippy-box { font-size: 16px !important; line-height: 1.5; }
+
+/* ── Annotation Panel ──────────────────────────────────────── */
+#anno-panel {
+  position: fixed; top: 0; right: 0; width: 380px; height: 100vh;
+  background: rgba(20,20,30,0.96); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 80; transform: translateX(100%); transition: transform 0.35s ease;
+  display: flex; flex-direction: column;
+  border-left: 3px solid #38bdf8;
+}
+#anno-panel.visible { transform: translateX(0); }
+#anno-panel .anno-header {
+  padding: 18px 22px 14px; display: flex; align-items: center;
+  justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+#anno-panel .anno-header h3 {
+  color: #38bdf8; font-size: 15px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px; margin: 0;
+}
+#anno-panel .anno-actions { display: flex; gap: 8px; }
+#anno-panel .anno-actions button {
+  background: rgba(255,255,255,0.08); border: none; color: #aaa;
+  padding: 5px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  transition: all 0.2s;
+}
+#anno-panel .anno-actions button:hover { background: #38bdf8; color: #fff; }
+#anno-panel .anno-slide-label {
+  padding: 10px 22px; font-size: 13px; color: #666;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+#anno-textarea {
+  flex: 1; margin: 0; padding: 18px 22px; border: none; resize: none;
+  background: transparent; color: #ddd; font-size: 16px; line-height: 1.6;
+  font-family: 'Segoe UI', sans-serif; outline: none;
+}
+#anno-textarea::placeholder { color: #555; }
+#anno-panel .anno-status {
+  padding: 10px 22px; font-size: 12px; color: #555;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between;
+}
+#anno-panel .anno-status .saved { color: #4caf50; }
+
+/* Dot annotation indicator */
+.dot-nav .dot.has-note {
+  box-shadow: 0 0 0 2px #ff9800, 0 0 8px #ff980060;
+}
+
+/* Annotation toggle button */
+.anno-hint {
+  position: fixed; bottom: 22px; right: 58px; z-index: 50;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0,0,0,0.15); color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer;
+  opacity: 0; transition: opacity 0.3s, background 0.2s;
+}
+body:hover .anno-hint { opacity: 1; }
+.anno-hint:hover { background: #38bdf8; color: white; }
+.anno-hint.has-notes { color: #ff9800; }
+
+/* ── Print ─────────────────────────────────────────────────── */
+@media print {
+  .slide { position:relative !important; opacity:1 !important; transform:none !important;
+            page-break-after:always; pointer-events:auto !important; }
+  #progress, #notes-panel, .slide-number, .nav-arrow, .dot-nav, .help-hint, .anno-hint, #anno-panel { display:none; }
+}
+
+
+/* -- Dark theme overrides: replace hardcoded light surfaces -- */
+.card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #f1f5f9;
+}
+.card p, .card li { color: #cbd5e1; }
+.card h3 { color: #94a3b8; }
+.kp-icon { color: #38bdf8; }
+.points-grid .card p { color: #94a3b8 !important; }
+
+td { color: #f1f5f9; border-bottom: 1px solid #334155; }
+tr:nth-child(even) td { background: #1e293b !important; }
+tr:hover td { background: #273549 !important; }
+
+.callout {
+  background: #0f2744 !important;
+  border-left-color: #38bdf8;
+  color: #bae6fd;
+}
+
+.pros {
+  background: #052e16 !important;
+  border: 1px solid #166534;
+}
+.pros h3 { color: #4ade80 !important; }
+.pros li { color: #bbf7d0; }
+
+.cons {
+  background: #2d0a0a !important;
+  border: 1px solid #991b1b;
+}
+.cons h3 { color: #f87171 !important; }
+.cons li { color: #fecaca; }
+
+.timeline-phase {
+  background: #1e293b !important;
+  border-top-color: #38bdf8;
+}
+.timeline-phase h3, .timeline-phase li { color: #e2e8f0; }
+.timeline-phase .phase-time { color: #38bdf8; }
+
+.nav-arrow {
+  background: rgba(30,41,59,0.92) !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+.mermaid .messageText, .mermaid text.messageText { fill: #f1f5f9 !important; }
+.mermaid .label, .mermaid text { fill: #f1f5f9; }
+
+.slide-number { color: #475569; }
+
+
+/* ══ Live-switchable theme overrides ════════════════════════════════════════ */
+
+/* ── DARK ────────────────────────────────────────────────────────────────── */
+body.theme-dark, body.theme-dark .deck { background: #0f172a !important; }
+body.theme-dark .slide { background: #0f172a !important; }
+body.theme-dark .slide h1, body.theme-dark .slide h2 { color: #38bdf8 !important; }
+body.theme-dark .slide h3 { color: #94a3b8 !important; }
+/* inline text_color / subheading_color overrides from rendered light source */
+body.theme-dark [style*="color:#0f172a"], body.theme-dark [style*="color:#1a1a2e"],
+body.theme-dark [style*="color:#212121"], body.theme-dark [style*="color:#2d2d2d"] { color: #f1f5f9 !important; }
+body.theme-dark [style*="color:#475569"], body.theme-dark [style*="color:#333333"],
+body.theme-dark [style*="color:#37474f"], body.theme-dark [style*="color:#4e342e"] { color: #94a3b8 !important; }
+body.theme-dark [style*="color:#1d4ed8"], body.theme-dark [style*="color:#0078d4"],
+body.theme-dark [style*="color:#1565c0"], body.theme-dark [style*="color:#e65100"] { color: #38bdf8 !important; }
+body.theme-dark [style*="color:#7c3aed"], body.theme-dark [style*="color:#00b4d8"],
+body.theme-dark [style*="color:#0277bd"]  { color: #818cf8 !important; }
+body.theme-dark .card { background: #1e293b !important; border-color: #334155 !important; }
+body.theme-dark .card h3 { color: #94a3b8 !important; }
+body.theme-dark .card p, body.theme-dark .card li { color: #cbd5e1 !important; }
+body.theme-dark .callout { background: #0f2744 !important; border-left-color: #38bdf8 !important; color: #bae6fd !important; }
+body.theme-dark .pros { background: #052e16 !important; border-color: #166534 !important; }
+body.theme-dark .pros h3 { color: #4ade80 !important; } body.theme-dark .pros li { color: #bbf7d0 !important; }
+body.theme-dark .cons { background: #2d0a0a !important; border-color: #991b1b !important; }
+body.theme-dark .cons h3 { color: #f87171 !important; } body.theme-dark .cons li { color: #fecaca !important; }
+body.theme-dark .timeline-phase { background: #1e293b !important; }
+body.theme-dark .timeline-phase h3, body.theme-dark .timeline-phase li { color: #e2e8f0 !important; }
+body.theme-dark .nav-arrow { background: rgba(30,41,59,0.92) !important; color: #94a3b8 !important; border-color: #334155 !important; }
+body.theme-dark tr:nth-child(even) td { background: #1e293b !important; }
+body.theme-dark .slide-content[style*="linear-gradient"] { background: linear-gradient(135deg,#38bdf8,#818cf8) !important; }
+/* Section slide: keep text white on the gradient — must beat the generic h1 color rule above */
+body.theme-dark .slide-content[style*="linear-gradient"] h1,
+body.theme-dark .slide-content[style*="linear-gradient"] h2 { color: #ffffff !important; }
+body.theme-dark .slide-content[style*="linear-gradient"] p { color: rgba(255,255,255,0.9) !important; }
+body.theme-dark pre { background: rgba(0,0,0,0.35) !important; }
+
+/* ── LIGHT ───────────────────────────────────────────────────────────────── */
+body.theme-light, body.theme-light .deck { background: #f8fafc !important; }
+body.theme-light .slide { background: #f8fafc !important; color: #0f172a !important; }
+/* Base inherited text: li/td/p get dark text (body has color:#f1f5f9 hardcoded in base CSS) */
+body.theme-light .slide li { color: #0f172a !important; }
+body.theme-light .slide td { color: #0f172a !important; border-bottom-color: #cbd5e1 !important; }
+body.theme-light .slide tr:hover td { background: #e0f2fe !important; }
+body.theme-light .slide p { color: #0f172a !important; }
+body.theme-light .slide h1, body.theme-light .slide h2 { color: #1d4ed8 !important; }
+body.theme-light .slide h3 { color: #475569 !important; }
+/* inline text_color / subheading_color overrides from rendered dark source */
+body.theme-light [style*="color:#f1f5f9"], body.theme-light [style*="color:#e2e8f0"],
+body.theme-light [style*="color:#cbd5e1"] { color: #0f172a !important; }
+body.theme-light [style*="color:#94a3b8"], body.theme-light [style*="color:#64748b"],
+body.theme-light [style*="color:#6b7280"] { color: #475569 !important; }
+body.theme-light [style*="color:#38bdf8"], body.theme-light [style*="color:#0ea5e9"] { color: #1d4ed8 !important; }
+body.theme-light [style*="color:#818cf8"], body.theme-light [style*="color:#a78bfa"] { color: #7c3aed !important; }
+body.theme-light .card { background: #ffffff !important; border-color: #cbd5e1 !important; }
+body.theme-light .card h3 { color: #1d4ed8 !important; }
+body.theme-light .card p, body.theme-light .card li { color: #475569 !important; }
+body.theme-light .callout { background: #eff6ff !important; border-left-color: #1d4ed8 !important; color: #1e40af !important; }
+body.theme-light .pros { background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+body.theme-light .pros h3 { color: #15803d !important; } body.theme-light .pros li { color: #166534 !important; }
+body.theme-light .cons { background: #fef2f2 !important; border-color: #fecaca !important; }
+body.theme-light .cons h3 { color: #dc2626 !important; } body.theme-light .cons li { color: #991b1b !important; }
+body.theme-light .timeline-phase { background: #ffffff !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; }
+body.theme-light .timeline-phase h3, body.theme-light .timeline-phase li { color: #0f172a !important; }
+body.theme-light .nav-arrow { background: rgba(255,255,255,0.92) !important; color: #475569 !important; border-color: #cbd5e1 !important; }
+body.theme-light tr:nth-child(even) td { background: #f1f5f9 !important; } body.theme-light th { background: #1d4ed8 !important; color: #fff !important; }
+body.theme-light .slide-content[style*="linear-gradient"] { background: linear-gradient(135deg,#1d4ed8,#7c3aed) !important; }
+/* Section slide: keep text white on gradient — beats the generic h1 color:#1d4ed8 rule */
+body.theme-light .slide-content[style*="linear-gradient"] h1,
+body.theme-light .slide-content[style*="linear-gradient"] h2 { color: #ffffff !important; }
+body.theme-light .slide-content[style*="linear-gradient"] p { color: rgba(255,255,255,0.9) !important; }
+body.theme-light pre { background: #f3f4f6 !important; } body.theme-light code { color: #111827 !important; }
+body.theme-light .accent-bar { background: linear-gradient(90deg,#1d4ed8,#7c3aed) !important; }
+body.theme-light #progress { background: #1d4ed8 !important; }
+body.theme-light .dot.active { background: #1d4ed8 !important; }
+body.theme-light .help-hint, body.theme-light #theme-btn { background: rgba(0,0,0,0.07) !important; border-color: rgba(0,0,0,0.15) !important; color: #334155 !important; }
+body.theme-light #notes-panel, body.theme-light #anno-panel { background: #ffffff !important; color: #0f172a !important; }
+body.theme-light #search-overlay { background: rgba(200,210,225,0.92) !important; }
+body.theme-light #search-input { background: #ffffff !important; color: #0f172a !important; border-color: #1d4ed8 !important; }
+body.theme-light .search-result-item { background: #f1f5f9 !important; }
+body.theme-light .search-result-item:hover { background: #e0f2fe !important; }
+body.theme-light .search-result-title { color: #0f172a !important; }
+/* White-transparent panel/row backgrounds → near-invisible on white → flip to dark-transparent */
+body.theme-light [style*="rgba(255,255,255,0.04)"] { background: rgba(0,0,0,0.05) !important; }
+body.theme-light [style*="rgba(255,255,255,0.03)"] { background: rgba(0,0,0,0.03) !important; }
+body.theme-light [style*="rgba(255,255,255,0.05)"] { background: rgba(0,0,0,0.05) !important; }
+body.theme-light [style*="rgba(255,255,255,0.08)"] { background: rgba(0,0,0,0.07) !important; }
+/* Row/panel borders that use rgba(255,255,255,...) */
+body.theme-light [style*="border-bottom:1px solid rgba(255,255,255"] { border-bottom-color: rgba(0,0,0,0.1) !important; }
+/* Badge: dark-navy bg + sky-blue text */
+body.theme-light [style*="background:#0f1a2e"] { background: #dbeafe !important; }
+body.theme-light [style*="color:#60a5fa"] { color: #1e40af !important; }
+/* Other inline accent colors not yet covered */
+body.theme-light [style*="color:#7c4dff"] { color: #6d28d9 !important; }
+body.theme-light [style*="color:#e65100"] { color: #c2410c !important; }
+body.theme-light [style*="color:#666"], body.theme-light [style*="color:#888"] { color: #374151 !important; }
+
+/* ── HIGH CONTRAST ───────────────────────────────────────────────────────── */
+body.theme-hc, body.theme-hc .deck { background: #000 !important; }
+body.theme-hc .slide { background: #000 !important; color: #ffffff !important; }
+/* Base inherited text */
+body.theme-hc .slide li { color: #ffffff !important; }
+body.theme-hc .slide td { color: #ffffff !important; border-bottom-color: rgba(255,255,0,0.3) !important; }
+body.theme-hc .slide tr:hover td { background: #1a1a00 !important; }
+body.theme-hc .slide p { color: #ffffff !important; }
+body.theme-hc .slide h1, body.theme-hc .slide h2, body.theme-hc .slide h3 { color: #ffff00 !important; }
+/* All inline text colors → white */
+body.theme-hc [style*="color:#f1f5f9"], body.theme-hc [style*="color:#e2e8f0"],
+body.theme-hc [style*="color:#cbd5e1"], body.theme-hc [style*="color:#94a3b8"],
+body.theme-hc [style*="color:#0f172a"], body.theme-hc [style*="color:#1a1a2e"],
+body.theme-hc [style*="color:#475569"], body.theme-hc [style*="color:#333333"],
+body.theme-hc [style*="color:#212121"], body.theme-hc [style*="color:#2d2d2d"] { color: #ffffff !important; }
+/* Accent colors → yellow/cyan */
+body.theme-hc [style*="color:#38bdf8"], body.theme-hc [style*="color:#1d4ed8"],
+body.theme-hc [style*="color:#0078d4"] { color: #ffff00 !important; }
+body.theme-hc [style*="color:#818cf8"], body.theme-hc [style*="color:#7c3aed"] { color: #00ffff !important; }
+/* Keep status colors readable */
+body.theme-hc [style*="color:#22c55e"] { color: #00ff00 !important; }
+body.theme-hc [style*="color:#ef4444"] { color: #ff4444 !important; }
+body.theme-hc [style*="color:#f59e0b"] { color: #ffd700 !important; }
+body.theme-hc .card { background: #111 !important; border: 2px solid #ffff00 !important; }
+body.theme-hc .card h3 { color: #ffff00 !important; }
+body.theme-hc .callout { background: #1a1a00 !important; border-left-color: #ffff00 !important; color: #ffff00 !important; }
+body.theme-hc .pros { background: #001a00 !important; border-color: #00ff00 !important; }
+body.theme-hc .pros h3 { color: #00ff00 !important; } body.theme-hc .pros li { color: #ccffcc !important; }
+body.theme-hc .cons { background: #1a0000 !important; border-color: #ff4444 !important; }
+body.theme-hc .cons h3 { color: #ff4444 !important; } body.theme-hc .cons li { color: #ffcccc !important; }
+body.theme-hc .timeline-phase { background: #111 !important; border-top-color: #ffff00 !important; }
+body.theme-hc .timeline-phase h3, body.theme-hc .timeline-phase li { color: #fff !important; }
+body.theme-hc .nav-arrow { background: #111 !important; border-color: #ffff00 !important; color: #ffff00 !important; }
+body.theme-hc .dot { background: #555 !important; border: 1px solid #ffff00; }
+body.theme-hc .dot.active { background: #ffff00 !important; }
+body.theme-hc .accent-bar { background: #ffff00 !important; }
+body.theme-hc #progress { background: #ffff00 !important; }
+body.theme-hc tr:nth-child(even) td { background: #111 !important; }
+body.theme-hc th { background: #ffff00 !important; color: #000 !important; }
+body.theme-hc .slide-content[style*="linear-gradient"] { background: #000 !important; border: 3px solid #ffff00; }
+body.theme-hc .slide-content[style*="linear-gradient"] h1,
+body.theme-hc .slide-content[style*="linear-gradient"] h2 { color: #ffff00 !important; }
+body.theme-hc .slide-content[style*="linear-gradient"] p { color: #00ffff !important; }
+body.theme-hc pre { background: #111 !important; } body.theme-hc code { color: #fff !important; }
+body.theme-hc .help-hint, body.theme-hc #theme-btn { background: #111 !important; border-color: #ffff00 !important; color: #ffff00 !important; }
+body.theme-hc #notes-panel, body.theme-hc #anno-panel { background: #000 !important; color: #fff !important; border-color: #ffff00 !important; }
+body.theme-hc #search-input { background: #000 !important; color: #fff !important; border-color: #ffff00 !important; }
+body.theme-hc .search-result-item { background: #111 !important; }
+body.theme-hc .search-result-item:hover { background: #1a1a00 !important; }
+body.theme-hc .search-result-title { color: #fff !important; }
+body.theme-hc .search-result-num { color: #ffff00 !important; }
+/* White-transparent panel backgrounds → near-black panels */
+body.theme-hc [style*="rgba(255,255,255,0.04)"] { background: #0d0d0d !important; outline: 1px solid rgba(255,255,0,0.25) !important; }
+body.theme-hc [style*="rgba(255,255,255,0.03)"] { background: #0d0d0d !important; }
+body.theme-hc [style*="rgba(255,255,255,0.05)"] { background: #0d0d0d !important; }
+body.theme-hc [style*="rgba(255,255,255,0.08)"] { background: #111 !important; }
+body.theme-hc [style*="border-bottom:1px solid rgba(255,255,255"] { border-bottom-color: rgba(255,255,0,0.3) !important; }
+/* Badge */
+body.theme-hc [style*="background:#0f1a2e"] { background: #000 !important; outline: 1px solid #ffff00 !important; }
+body.theme-hc [style*="color:#60a5fa"] { color: #ffff00 !important; }
+body.theme-hc [style*="color:#7c4dff"] { color: #00ffff !important; }
+body.theme-hc [style*="color:#e65100"] { color: #ffd700 !important; }
+body.theme-hc [style*="color:#666"], body.theme-hc [style*="color:#888"] { color: #ffffff !important; }
+
+</style>
+<!-- Tippy.js (tooltips) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/animations/scale.css">
+<script src="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy-bundle.umd.min.js"></script>
+</head>
+<body class="theme-dark">
+
+<div id="progress"></div>
+
+<div class="deck" id="deck">
+  
+    <section class="slide" id="slide-1" data-index="0">
+      <div class="accent-bar"></div>
+      <div class="slide-content center-content" style="text-align:center; flex-direction:column;">
+      <span class="badge" style="background:#0f1a2e;color:#60a5fa">Reference Deck</span>
+      <h1 style="font-size:64px; margin-bottom:24px;">Layout & Effects Guide</h1>
+      <p style="font-size:30px; color:#666; max-width:1200px;">A walkthrough of every layout and every interactive effect</p>
+      <div class="footer-brand">haal.ai</div>
+    </div>
+      <div class="slide-number">1</div>
+    </section>
+
+    <section class="slide" id="slide-2" data-index="1">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>What's Inside</h2>
+      <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;padding:16px 40px;">
+        <div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #38bdf8;">
+          <span style="font-size:22px;font-weight:800;color:#38bdf8;min-width:28px;text-align:right;">01</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Basic Text Layouts<span style="font-size:15px;color:#94a3b8;margin-left:10px;">bullets · two_column · comparison · table · timeline · quote</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #818cf8;">
+          <span style="font-size:22px;font-weight:800;color:#818cf8;min-width:28px;text-align:right;">02</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Visual Layouts<span style="font-size:15px;color:#94a3b8;margin-left:10px;">key_points · icon_grid · icon_flow</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #38bdf8;">
+          <span style="font-size:22px;font-weight:800;color:#38bdf8;min-width:28px;text-align:right;">03</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Explanation Layouts<span style="font-size:15px;color:#94a3b8;margin-left:10px;">explain_split · diagram</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #818cf8;">
+          <span style="font-size:22px;font-weight:800;color:#818cf8;min-width:28px;text-align:right;">04</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Content Blocks<span style="font-size:15px;color:#94a3b8;margin-left:10px;">stats · step_by_step · code_snippet · checklist</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #38bdf8;">
+          <span style="font-size:22px;font-weight:800;color:#38bdf8;min-width:28px;text-align:right;">05</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">People & Media<span style="font-size:15px;color:#94a3b8;margin-left:10px;">image_text · person_grid</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #818cf8;">
+          <span style="font-size:22px;font-weight:800;color:#818cf8;min-width:28px;text-align:right;">06</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Navigation<span style="font-size:15px;color:#94a3b8;margin-left:10px;">agenda · section · title</span></span>
+        </div><div style="display:flex;align-items:center;gap:16px;padding:13px 20px;
+                        background:rgba(255,255,255,0.04);border-radius:10px;border-left:3px solid #38bdf8;">
+          <span style="font-size:22px;font-weight:800;color:#38bdf8;min-width:28px;text-align:right;">07</span>
+          <span style="font-size:20px;font-weight:600;color:#f1f5f9;">Interactive Effects<span style="font-size:15px;color:#94a3b8;margin-left:10px;">reveal · counters · zoom · tooltips · search · timer</span></span>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">2</div>
+    </section>
+
+    <section class="slide" id="slide-3" data-index="2">
+      
+      <div class="slide-content center-content"
+      style="background:linear-gradient(135deg, #38bdf8, #818cf8);">
+      <div style="text-align:center;">
+        <h1 style="color:white; font-size:60px;">Basic Text Layouts</h1>
+        <p style="color:rgba(255,255,255,0.8); font-size:28px; margin-top:16px;">bullets · two_column · comparison · table · timeline · quote</p>
+      </div>
+    </div>
+      <div class="slide-number">3</div>
+    </section>
+
+    <section class="slide" id="slide-4" data-index="3">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Bullets — scannable point lists</h2>
+      <ul class="animated-list"><li>The most versatile layout. Use for talking points, summaries, or any list.</li><li>Plain strings render as simple list items.</li><li data-tippy-content="This tooltip text appears on hover. Add a tooltip key to any bullet object for supplemental context.">Objects can carry a tooltip — hover over this bullet →</li><li>A callout box can appear below the list — great for key warnings or takeaways.</li><li>Add side_visual with Mermaid code to show a diagram alongside the list.</li></ul>
+      <div class="callout">💡 When to use: talking points, meeting agendas, summaries. Limit to 5–7 items for readability.</div>
+    </div>
+      <div class="slide-number">4</div>
+    </section>
+
+    <section class="slide" id="slide-5" data-index="4">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Two Column — parallel ideas side by side</h2>
+      <div class="two-col grow">
+        <div class="card"><h3>When to Use</h3>
+<ul class='animated-list'><li>Problem ↔ Solution pairing</li><li>Before ↔ After comparison</li><li>Concept ↔ Example structure</li><li>Feature ↔ Benefit breakdown</li></ul></div>
+        <div class="card"><h3>Available Fields per Column</h3>
+<p style='margin-top:12px;'>Each column accepts title, text, bullets, and mermaid. Both columns render as equal-width cards.</p>
+<ul class='animated-list'><li>title — card heading</li><li>text — paragraph body</li><li>bullets — list items</li><li>mermaid — inline Mermaid diagram</li></ul></div>
+      </div>
+    </div>
+      <div class="slide-number">5</div>
+    </section>
+
+    <section class="slide" id="slide-6" data-index="5">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Comparison — binary trade-off in two columns</h2>
+      <div class="two-col grow">
+        <div class="pros">
+          <h3>✓ Use Comparison When</h3>
+          <ul class="icon-list animated-list"><li data-icon="✓">You have a clear two-sided debate</li><li data-icon="✓">Audience must weigh two options</li><li data-icon="✓">Design review or tool evaluation</li><li data-icon="✓">Architecture trade-off discussion</li></ul>
+        </div>
+        <div class="cons">
+          <h3>✗ Avoid It When</h3>
+          <ul class="icon-list animated-list"><li data-icon="✗">You have more than two dimensions</li><li data-icon="✗">One side is clearly dominant</li><li data-icon="✗">Items need more than a short phrase</li><li data-icon="✗">You want a positive-only list</li></ul>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">6</div>
+    </section>
+
+    <section class="slide" id="slide-7" data-index="6">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Table — structured multi-column data</h2>
+      <div class="grow" style="overflow:auto;">
+        <table><thead><tr><th>Layout</th><th>Best For</th><th>Key Fields</th><th>Effect</th></tr></thead><tbody><tr><td>bullets</td><td>Talking points</td><td>bullets[], callout</td><td>tooltip on item</td></tr><tr><td>two_column</td><td>Side-by-side ideas</td><td>left{}, right{}</td><td>—</td></tr><tr><td>comparison</td><td>Pros vs cons</td><td>pros[], cons[]</td><td>—</td></tr><tr><td>table</td><td>Grid / reference data</td><td>headers[], rows[]</td><td>—</td></tr><tr><td>timeline</td><td>Phases / roadmap</td><td>phases[]</td><td>—</td></tr><tr><td>quote</td><td>Memorable statement</td><td>text, attribution</td><td>—</td></tr></tbody></table>
+      </div>
+    </div>
+      <div class="slide-number">7</div>
+    </section>
+
+    <section class="slide" id="slide-8" data-index="7">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Timeline — phases, plans, roadmaps</h2>
+      <div class="timeline"><div class="timeline-phase" style="border-top-color:#38bdf8;">
+          <h3 style="color:#38bdf8;">Design</h3>
+          <div class="phase-time">Week 1–2</div>
+          <ul><li>Define layout catalogue</li><li>Sketch JSON schema</li><li>Pick accent colours</li></ul>
+        </div><div class="timeline-phase" style="border-top-color:#818cf8;">
+          <h3 style="color:#818cf8;">Implement</h3>
+          <div class="phase-time">Week 3–4</div>
+          <ul><li>Build Python renderers</li><li>Write CSS + JS layer</li><li>Wire interactive effects</li></ul>
+        </div><div class="timeline-phase" style="border-top-color:#7c4dff;">
+          <h3 style="color:#7c4dff;">Test</h3>
+          <div class="phase-time">Week 5</div>
+          <ul><li>Render all 20 layouts</li><li>Cross-browser check</li><li>Fix edge cases</li></ul>
+        </div><div class="timeline-phase" style="border-top-color:#e65100;">
+          <h3 style="color:#e65100;">Ship</h3>
+          <div class="phase-time">Week 6</div>
+          <ul><li>Render reference deck</li><li>Write documentation</li><li>Demo to team</li></ul>
+        </div></div>
+    </div>
+      <div class="slide-number">8</div>
+    </section>
+
+    <section class="slide" id="slide-9" data-index="8">
+      <div class="accent-bar"></div>
+      <div class="slide-content center-content" style="flex-direction:column;">
+      <div style="max-width:1400px; text-align:center;">
+        <div style="font-size:80px; color:#38bdf8; margin-bottom:16px;">&#10077;</div>
+        <p style="font-size:36px; line-height:1.5; font-style:italic;">The best presentation layouts are the ones the audience never notices — they only remember the ideas.</p>
+        <p style="font-size:22px; color:#888; margin-top:24px;">— Layout & Effects Guide, 2026</p>
+      </div>
+    </div>
+      <div class="slide-number">9</div>
+    </section>
+
+    <section class="slide" id="slide-10" data-index="9">
+      
+      <div class="slide-content center-content"
+      style="background:linear-gradient(135deg, #38bdf8, #818cf8);">
+      <div style="text-align:center;">
+        <h1 style="color:white; font-size:60px;">Visual Layouts</h1>
+        <p style="color:rgba(255,255,255,0.8); font-size:28px; margin-top:16px;">key_points · icon_grid · icon_flow · explain_split · diagram</p>
+      </div>
+    </div>
+      <div class="slide-number">10</div>
+    </section>
+
+    <section class="slide" id="slide-11" data-index="10">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Key Points — card grid with optional hover detail</h2>
+      <div class="points-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card card-accent hover-lift icon-flow-cell" style="cursor:pointer;display:flex;flex-direction:column;padding:20px 22px;" data-tip="key_points is perfect when you have 2–4 concepts of equal importance. Each deserves a card of its own. Hover reveals the extra detail you're reading now.">
+          <div class="kp-icon" style="font-size:36px; margin-bottom:8px;">🎯</div>
+          <h3 style="font-size:21px; margin-bottom:4px;">Focused Cards</h3>
+          <p style="font-size:17px; color:#94a3b8; margin:8px 0 0; line-height:1.5;">Each point gets its own card — icon, title, and body text at a glance.</p>
+          <div style="font-size:12px;color:#38bdf8;margin-top:auto;padding-top:10px;opacity:0.7;">hover for more ↑</div>
+        </div><div class="card card-accent hover-lift icon-flow-cell" style="cursor:pointer;display:flex;flex-direction:column;padding:20px 22px;" data-tip="Tooltips are rendered via tippy.js. They appear on mouseenter and disappear on mouseleave. Use them for supplemental info that is true but not essential to scan.">
+          <div class="kp-icon" style="font-size:36px; margin-bottom:8px;">💬</div>
+          <h3 style="font-size:21px; margin-bottom:4px;">Hover Tooltips</h3>
+          <p style="font-size:17px; color:#94a3b8; margin:8px 0 0; line-height:1.5;">Add a tooltip key to show extra detail on hover — no screen clutter.</p>
+          <div style="font-size:12px;color:#38bdf8;margin-top:auto;padding-top:10px;opacity:0.7;">hover for more ↑</div>
+        </div><div class="card card-accent hover-lift icon-flow-cell" style="cursor:pointer;display:flex;flex-direction:column;padding:20px 22px;" data-tip="If you add an icon_file key pointing to an SVG in the icons/ folder, it renders a larger SVG icon instead of an emoji. Great for branded or technical icons.">
+          <div class="kp-icon" style="font-size:36px; margin-bottom:8px;">🔢</div>
+          <h3 style="font-size:21px; margin-bottom:4px;">Auto Grid</h3>
+          <p style="font-size:17px; color:#94a3b8; margin:8px 0 0; line-height:1.5;">Column count is computed automatically — up to 3 across, or use icon_file.</p>
+          <div style="font-size:12px;color:#38bdf8;margin-top:auto;padding-top:10px;opacity:0.7;">hover for more ↑</div>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">11</div>
+    </section>
+
+    <section class="slide" id="slide-12" data-index="11">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Icon Grid — concept map or pipeline with SVG icons</h2>
+      <div class="grow center-content" style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:center; padding:20px 0;">
+        <div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+          <div><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-896 -496)"><path d="M955.7 536.8 946.8 536.8C943 536.8 939.9 539.8 939.9 543.6L939.9 551 935.4 551 935.4 545.1C935.4 543 935.5 540.3 934 538.6 933.1 537.6 932.1 536.8 931 536 930.2 535.5 929.4 534.9 928.8 534.1 928.5 533.7 928.3 533.2 928.1 532.7 929.3 532.2 930.6 532.1 931.8 532.2 932.4 532.2 932.9 531.8 932.9 531.2 933 530.6 932.6 530.1 932.1 529.9 930.6 529.7 929 529.9 927.5 530.4 927.5 530.2 927.5 530 927.4 529.9 927.3 529 927.5 528.1 927.7 527.2 928.5 525.1 930.5 524.2 932.4 523.5 932.7 523.4 933.1 523.3 933.6 523.2L933.9 523.1 934 523.1C934.5 523.2 934.9 523.3 935.3 523.4L935.8 523.5 936.4 523.6C937.4 524.8 937.9 526.3 937.8 527.8 937.7 529.3 937 530.7 935.8 531.7 935.4 532.1 935.3 532.8 935.7 533.3 936.1 533.7 936.7 533.8 937.2 533.4 937.9 532.8 938.5 532.1 938.9 531.3L939 531.3C940.7 531.1 942.4 530.6 943.9 529.8 944.1 529.6 944.3 529.4 944.4 529.1 944.5 528.8 944.4 528.5 944.2 528.3 943.8 527.8 943.2 527.7 942.7 528 941.8 528.5 940.9 528.9 939.8 529 939.9 528.7 940 528.3 940 528 940.1 526.7 939.9 525.4 939.4 524.3 940.2 524.4 941 524.5 941.8 524.5 942.5 524.5 943.2 524.4 943.9 524.3 945.2 525.9 946.9 527 948.9 527.5 951.5 528.8 953.9 530.5 953.9 533.3 953.9 533.7 954.1 534.2 954.4 534.4 954.8 534.6 955.2 534.6 955.6 534.4 956 534.2 956.2 533.7 956.1 533.3 956.1 531.1 955.1 529.1 953.4 527.8 954.8 527.7 956 527 956.9 526 957.3 525.5 957.2 524.8 956.8 524.4 956.3 524 955.6 524.1 955.2 524.5 954.7 525.1 953.4 525.6 951.5 525.5 949.6 525.5 947.7 524.8 946.3 523.6 947.9 522.9 949.3 521.7 950.2 520.2 950.5 519.7 950.3 519 949.8 518.6 949.3 518.3 948.6 518.5 948.3 519 946.6 522.1 943 523 937.3 521.6 938.6 520.5 939.2 518.8 939 517.1 939 516.7 938.8 516.3 938.4 516.1 938 515.9 937.6 515.9 937.2 516.2 936.8 516.4 936.7 516.9 936.7 517.3 936.8 519.9 935.4 520.4 933.1 521.1 932.8 521.2 932.4 521.3 932.1 521.4 931.5 520 930.2 518.9 928.7 518.5 928.3 518.4 927.9 518.5 927.6 518.8 927.3 519.1 927.2 519.5 927.3 520 927.4 520.4 927.7 520.7 928.2 520.8 929 521 929.6 521.6 930 522.3L930 522.4C928.1 523.2 926.6 524.7 925.9 526.6 925.7 527 925.6 527.5 925.6 528 925.4 527.8 925.2 527.6 925.1 527.3 924.7 526.5 924.4 525.5 924.3 524.6 924.2 524.2 923.9 523.8 923.6 523.7 923.2 523.5 922.8 523.6 922.5 523.9 922.2 524.2 922 524.6 922.2 525 922.4 526.2 922.7 527.3 923.3 528.3 923.9 529.3 924.7 530.1 925.8 530.6 925.9 532 926.4 533.4 927.1 534.7 926.4 535.6 925.5 536.3 924.5 536.9 924.2 537.1 924 537.5 923.9 537.9 923.9 538.3 924.1 538.7 924.5 538.9 924.9 539.1 925.3 539.1 925.6 538.8 926.6 538.1 927.5 537.4 928.3 536.5 928.9 537 929.5 537.4 930.1 537.8 931.1 538.4 931.9 539.1 932.7 540 933.6 541.1 933.6 543.2 933.6 545L933.6 551 929 551C929 543.6 925.4 543.2 925 543 923.5 542.6 919.6 540.5 918.7 536.3 918.6 536.1 918.6 535.8 918.6 535.6 916.9 533.2 917 529.9 918.9 527.6 918.7 526.9 918.6 526.2 918.6 525.5 918.6 522.3 920.9 519.5 924.1 518.9 925.1 516.1 927.7 514.2 930.6 514.3 931.1 514.3 931.7 514.4 932.2 514.5 933.4 513.1 935.1 512.3 937 512.1 938.9 512 940.7 512.6 942.1 513.9 943.9 512.7 946.1 512.4 948.1 513 950.2 513.6 951.8 515.2 952.5 517.2L952.9 517.2C956.7 517.2 959.7 520.2 959.8 524L959.8 524.3C962.1 525.6 963.4 528.1 963.2 530.7 962.4 534.2 959.3 536.9 955.7 536.8ZM977 547.3 970.1 535.4 970.1 535C970.5 524 964.9 513.7 955.4 508.2 945.9 502.6 934.2 502.6 924.7 508.2 915.2 513.7 909.6 524 910 535 910 544.4 914.3 553.3 921.8 559L921.8 584 953.4 584 953.4 572.1 958.3 572.1C961.5 572.1 964.5 570.9 966.7 568.6 968.9 566.4 970.1 563.3 970.1 560.2L970.1 554.2 974.5 554.2C977.1 554 979.4 551 977 547.3Z" fill="#C5D5F9"/></g></svg></div>
+          <div style="font-size:24px; font-weight:600; color:#f1f5f9;">Author</div>
+          <div style="font-size:18px; color:#38bdf8; font-weight:500; margin-top:4px;">writes JSON</div>
+        </div><div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;"><div style="font-size:36px;color:#38bdf8;">&#8594;</div><div style="font-size:16px;color:#38bdf8;">defines</div></div><div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+          <div><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-806 -507)"><path d="M862 529C862 533.418 858.418 537 854 537 849.582 537 846 533.418 846 529 846 524.582 849.582 521 854 521 858.418 521 862 524.582 862 529Z" fill="#C5D5F9"/><path d="M862 581C862 585.418 858.418 589 854 589 849.582 589 846 585.418 846 581 846 576.582 849.582 573 854 573 858.418 573 862 576.582 862 581Z" fill="#C5D5F9"/><path d="M888 529C888 533.418 884.418 537 880 537 875.582 537 872 533.418 872 529 872 524.582 875.582 521 880 521 884.418 521 888 524.582 888 529Z" fill="#C5D5F9"/><path d="M879 541 879 553 856 553 856 540.82C854.677 541.06 853.323 541.06 852 540.82L852 553 829 553 829 541C828.67 541 828.34 541 828 541 826.988 540.994 825.98 540.863 825 540.61L825 557 852 557 852 569.18C853.323 568.94 854.677 568.94 856 569.18L856 557 883 557 883 540.61C882.02 540.863 881.012 540.994 880 541 879.66 541 879.33 541 879 541Z" fill="#C5D5F9"/><path d="M836 529C836 533.418 832.418 537 828 537 823.582 537 820 533.418 820 529 820 524.582 823.582 521 828 521 832.418 521 836 524.582 836 529Z" fill="#C5D5F9"/></g></svg></div>
+          <div style="font-size:24px; font-weight:600; color:#f1f5f9;">Renderer</div>
+          <div style="font-size:18px; color:#38bdf8; font-weight:500; margin-top:4px;">render_html.py</div>
+        </div><div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;"><div style="font-size:36px;color:#38bdf8;">&#8594;</div><div style="font-size:16px;color:#38bdf8;">produces</div></div><div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+          <div><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-744 -339)"><path d="M767 421 767 353 792 353 792 374 817 374 817 421 767 421ZM798 355.5 810.5 368 798 368 798 355.5ZM798 347 761 347 761 427 823 427 823 369 798 347Z" fill="#C5D5F9"/><path d="M773 384 811 384 811 388 773 388Z" fill="#C5D5F9"/><path d="M773 376 786 376 786 380 773 380Z" fill="#C5D5F9"/><path d="M773 392 811 392 811 396 773 396Z" fill="#C5D5F9"/><path d="M773 400 811 400 811 404 773 404Z" fill="#C5D5F9"/><path d="M773 408 811 408 811 412 773 412Z" fill="#C5D5F9"/></g></svg></div>
+          <div style="font-size:24px; font-weight:600; color:#f1f5f9;">HTML Slide</div>
+          <div style="font-size:18px; color:#38bdf8; font-weight:500; margin-top:4px;">standalone file</div>
+        </div><div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;"><div style="font-size:36px;color:#38bdf8;">&#8594;</div><div style="font-size:16px;color:#38bdf8;">presents to</div></div><div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+          <div><svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-436 -187)"><path d="M455 212C455 214.761 452.761 217 450 217 447.239 217 445 214.761 445 212 445 209.239 447.239 207 450 207 452.761 207 455 209.239 455 212Z" fill="#9DB8F5"/><path d="M461.93 237.43C461.985 237.136 461.985 236.834 461.93 236.54L460.5 230.29 460 227.72 460 227.72 458.72 221.92C458.615 221.475 458.361 221.08 458 220.8 456.8 219.863 455.447 219.142 454 218.67 451.388 217.777 448.552 217.777 445.94 218.67 444.513 219.147 443.18 219.867 442 220.8 441.654 221.086 441.414 221.481 441.32 221.92L438.06 236.44C437.775 237.559 438.451 238.696 439.569 238.981 439.596 238.988 439.623 238.994 439.65 239 439.766 239.01 439.884 239.01 440 239 440.956 239.022 441.795 238.364 442 237.43L445 224 445 231.1 442 246 445 246 445 263 449 263 449 246 451 246 451 263 455 263 455 246 458 246 455 231.11 455 224 458 237.43C458.205 238.364 459.044 239.022 460 239 460.922 238.968 461.711 238.327 461.93 237.43Z" fill="#9DB8F5"/><path d="M481 212C481 214.761 478.761 217 476 217 473.239 217 471 214.761 471 212 471 209.239 473.239 207 476 207 478.761 207 481 209.239 481 212Z" fill="#9DB8F5"/><path d="M486 227.72 486 227.78 484.7 221.92C484.605 221.481 484.366 221.086 484.02 220.8 479.318 217.129 472.722 217.129 468.02 220.8 467.67 221.083 467.429 221.479 467.34 221.92L464.07 236.54C463.844 237.649 464.559 238.732 465.669 238.959 465.801 238.986 465.935 238.999 466.07 239 467 238.989 467.8 238.339 468 237.43L471 224 471 263 475 263 475 240 477 240 477 263 481 263 481 224 484.09 237.43C484.288 238.331 485.077 238.98 486 239L486 239C486.956 239.022 487.795 238.364 488 237.43Z" fill="#9DB8F5"/><path d="M520.1 250.13C517.909 257.735 509.968 262.124 502.363 259.933 496.214 258.162 491.985 252.529 492 246.13 492 246 492 245.87 492 245.73L490.45 240.54C487.009 249.178 491.222 258.969 499.86 262.41 508.498 265.851 518.289 261.638 521.73 253Z" fill="#9DB8F5"/><path d="M529.72 251.81 522.24 238.76C521.793 237.99 520.971 237.514 520.08 237.51L510.08 237.51C510.09 237.4 510.09 237.29 510.08 237.18L508.63 226C508.288 223.452 505.948 221.663 503.4 222 502.944 222.066 502.499 222.197 502.08 222.39 501.868 222.446 501.664 222.527 501.47 222.63L491.47 228.48C490.476 229.066 490.01 230.254 490.34 231.36L493.34 241.41C493.655 242.467 494.627 243.191 495.73 243.19 495.974 243.191 496.216 243.158 496.45 243.09 497.77 242.686 498.519 241.295 498.13 239.97L495.67 231.81 499.2 229.75 500.83 238.75C501.236 240.973 503.171 242.588 505.43 242.59 505.712 242.588 505.993 242.561 506.27 242.51L506.36 242.51 518.61 242.57 525.38 254.37C525.823 255.15 526.652 255.632 527.55 255.63 528.931 255.633 530.052 254.516 530.055 253.135 530.056 252.694 529.94 252.262 529.72 251.88Z" fill="#9DB8F5"/><path d="M508.54 215.64C508.54 218.401 506.301 220.64 503.54 220.64 500.779 220.64 498.54 218.401 498.54 215.64 498.54 212.879 500.779 210.64 503.54 210.64 506.301 210.64 508.54 212.879 508.54 215.64Z" fill="#9DB8F5"/></g></svg></div>
+          <div style="font-size:24px; font-weight:600; color:#f1f5f9;">Audience</div>
+          <div style="font-size:18px; color:#38bdf8; font-weight:500; margin-top:4px;">opens in browser</div>
+        </div>
+      </div>
+      <p style='text-align:center;font-size:20px;color:#888;margin-top:8px;'>Use icon_grid to map systems, actors, or pipeline steps. Add the arrows array to show relationships between items.</p>
+    </div>
+      <div class="slide-number">12</div>
+    </section>
+
+    <section class="slide" id="slide-13" data-index="12">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Icon Flow — two-row pipeline with hover tooltips</h2>
+      <div class="grow center-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 24px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;"><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="The author writes slides as a JSON array. No HTML, CSS, or JS required."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-896 -496)"><path d="M955.7 536.8 946.8 536.8C943 536.8 939.9 539.8 939.9 543.6L939.9 551 935.4 551 935.4 545.1C935.4 543 935.5 540.3 934 538.6 933.1 537.6 932.1 536.8 931 536 930.2 535.5 929.4 534.9 928.8 534.1 928.5 533.7 928.3 533.2 928.1 532.7 929.3 532.2 930.6 532.1 931.8 532.2 932.4 532.2 932.9 531.8 932.9 531.2 933 530.6 932.6 530.1 932.1 529.9 930.6 529.7 929 529.9 927.5 530.4 927.5 530.2 927.5 530 927.4 529.9 927.3 529 927.5 528.1 927.7 527.2 928.5 525.1 930.5 524.2 932.4 523.5 932.7 523.4 933.1 523.3 933.6 523.2L933.9 523.1 934 523.1C934.5 523.2 934.9 523.3 935.3 523.4L935.8 523.5 936.4 523.6C937.4 524.8 937.9 526.3 937.8 527.8 937.7 529.3 937 530.7 935.8 531.7 935.4 532.1 935.3 532.8 935.7 533.3 936.1 533.7 936.7 533.8 937.2 533.4 937.9 532.8 938.5 532.1 938.9 531.3L939 531.3C940.7 531.1 942.4 530.6 943.9 529.8 944.1 529.6 944.3 529.4 944.4 529.1 944.5 528.8 944.4 528.5 944.2 528.3 943.8 527.8 943.2 527.7 942.7 528 941.8 528.5 940.9 528.9 939.8 529 939.9 528.7 940 528.3 940 528 940.1 526.7 939.9 525.4 939.4 524.3 940.2 524.4 941 524.5 941.8 524.5 942.5 524.5 943.2 524.4 943.9 524.3 945.2 525.9 946.9 527 948.9 527.5 951.5 528.8 953.9 530.5 953.9 533.3 953.9 533.7 954.1 534.2 954.4 534.4 954.8 534.6 955.2 534.6 955.6 534.4 956 534.2 956.2 533.7 956.1 533.3 956.1 531.1 955.1 529.1 953.4 527.8 954.8 527.7 956 527 956.9 526 957.3 525.5 957.2 524.8 956.8 524.4 956.3 524 955.6 524.1 955.2 524.5 954.7 525.1 953.4 525.6 951.5 525.5 949.6 525.5 947.7 524.8 946.3 523.6 947.9 522.9 949.3 521.7 950.2 520.2 950.5 519.7 950.3 519 949.8 518.6 949.3 518.3 948.6 518.5 948.3 519 946.6 522.1 943 523 937.3 521.6 938.6 520.5 939.2 518.8 939 517.1 939 516.7 938.8 516.3 938.4 516.1 938 515.9 937.6 515.9 937.2 516.2 936.8 516.4 936.7 516.9 936.7 517.3 936.8 519.9 935.4 520.4 933.1 521.1 932.8 521.2 932.4 521.3 932.1 521.4 931.5 520 930.2 518.9 928.7 518.5 928.3 518.4 927.9 518.5 927.6 518.8 927.3 519.1 927.2 519.5 927.3 520 927.4 520.4 927.7 520.7 928.2 520.8 929 521 929.6 521.6 930 522.3L930 522.4C928.1 523.2 926.6 524.7 925.9 526.6 925.7 527 925.6 527.5 925.6 528 925.4 527.8 925.2 527.6 925.1 527.3 924.7 526.5 924.4 525.5 924.3 524.6 924.2 524.2 923.9 523.8 923.6 523.7 923.2 523.5 922.8 523.6 922.5 523.9 922.2 524.2 922 524.6 922.2 525 922.4 526.2 922.7 527.3 923.3 528.3 923.9 529.3 924.7 530.1 925.8 530.6 925.9 532 926.4 533.4 927.1 534.7 926.4 535.6 925.5 536.3 924.5 536.9 924.2 537.1 924 537.5 923.9 537.9 923.9 538.3 924.1 538.7 924.5 538.9 924.9 539.1 925.3 539.1 925.6 538.8 926.6 538.1 927.5 537.4 928.3 536.5 928.9 537 929.5 537.4 930.1 537.8 931.1 538.4 931.9 539.1 932.7 540 933.6 541.1 933.6 543.2 933.6 545L933.6 551 929 551C929 543.6 925.4 543.2 925 543 923.5 542.6 919.6 540.5 918.7 536.3 918.6 536.1 918.6 535.8 918.6 535.6 916.9 533.2 917 529.9 918.9 527.6 918.7 526.9 918.6 526.2 918.6 525.5 918.6 522.3 920.9 519.5 924.1 518.9 925.1 516.1 927.7 514.2 930.6 514.3 931.1 514.3 931.7 514.4 932.2 514.5 933.4 513.1 935.1 512.3 937 512.1 938.9 512 940.7 512.6 942.1 513.9 943.9 512.7 946.1 512.4 948.1 513 950.2 513.6 951.8 515.2 952.5 517.2L952.9 517.2C956.7 517.2 959.7 520.2 959.8 524L959.8 524.3C962.1 525.6 963.4 528.1 963.2 530.7 962.4 534.2 959.3 536.9 955.7 536.8ZM977 547.3 970.1 535.4 970.1 535C970.5 524 964.9 513.7 955.4 508.2 945.9 502.6 934.2 502.6 924.7 508.2 915.2 513.7 909.6 524 910 535 910 544.4 914.3 553.3 921.8 559L921.8 584 953.4 584 953.4 572.1 958.3 572.1C961.5 572.1 964.5 570.9 966.7 568.6 968.9 566.4 970.1 563.3 970.1 560.2L970.1 554.2 974.5 554.2C977.1 554 979.4 551 977 547.3Z" fill="#C5D5F9"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">Author</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">writes JSON</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;"><div style="font-size:26px;color:#38bdf8;line-height:1;">&#8594;</div><div style="font-size:12px;color:#94a3b8;white-space:nowrap;">creates</div></div><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="A deck is a JSON file with a slides array. Each slide has a layout key plus layout-specific fields."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-616 -359)"><path d="M692 377C692 381.418 679.464 385 664 385 648.536 385 636 381.418 636 377 636 372.582 648.536 369 664 369 679.464 369 692 372.582 692 377Z" fill="#9DB8F5"/><path d="M684 397C682.8 397 682 396.2 682 395 682 393.8 682.8 393 684 393 685.2 393 686 393.8 686 395 686 396.2 685.2 397 684 397ZM664 389C648.6 389 636 385.4 636 381L636 397C636 401.4 648.6 405 664 405 679.4 405 692 401.4 692 397L692 381C692 385.4 679.4 389 664 389Z" fill="#9DB8F5"/><path d="M684 417C682.8 417 682 416.2 682 415 682 413.8 682.8 413 684 413 685.2 413 686 413.8 686 415 686 416.2 685.2 417 684 417ZM664 409C648.6 409 636 405.4 636 401L636 417C636 421.4 648.6 425 664 425 679.4 425 692 421.4 692 417L692 401C692 405.4 679.4 409 664 409Z" fill="#9DB8F5"/><path d="M684 437C682.8 437 682 436.2 682 435 682 433.8 682.8 433 684 433 685.2 433 686 433.8 686 435 686 436.2 685.2 437 684 437ZM664 429C648.6 429 636 425.4 636 421L636 437C636 441.4 648.6 445 664 445 679.4 445 692 441.4 692 437L692 421C692 425.4 679.4 429 664 429Z" fill="#9DB8F5"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">JSON Deck</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">slide definitions</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;"><div style="font-size:26px;color:#38bdf8;line-height:1;">&#8594;</div><div style="font-size:12px;color:#94a3b8;white-space:nowrap;">fed into</div></div><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="render_html.py reads the JSON and outputs a single self-contained HTML file with all CSS, JS, and icons embedded."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-806 -507)"><path d="M862 529C862 533.418 858.418 537 854 537 849.582 537 846 533.418 846 529 846 524.582 849.582 521 854 521 858.418 521 862 524.582 862 529Z" fill="#C5D5F9"/><path d="M862 581C862 585.418 858.418 589 854 589 849.582 589 846 585.418 846 581 846 576.582 849.582 573 854 573 858.418 573 862 576.582 862 581Z" fill="#C5D5F9"/><path d="M888 529C888 533.418 884.418 537 880 537 875.582 537 872 533.418 872 529 872 524.582 875.582 521 880 521 884.418 521 888 524.582 888 529Z" fill="#C5D5F9"/><path d="M879 541 879 553 856 553 856 540.82C854.677 541.06 853.323 541.06 852 540.82L852 553 829 553 829 541C828.67 541 828.34 541 828 541 826.988 540.994 825.98 540.863 825 540.61L825 557 852 557 852 569.18C853.323 568.94 854.677 568.94 856 569.18L856 557 883 557 883 540.61C882.02 540.863 881.012 540.994 880 541 879.66 541 879.33 541 879 541Z" fill="#C5D5F9"/><path d="M836 529C836 533.418 832.418 537 828 537 823.582 537 820 533.418 820 529 820 524.582 823.582 521 828 521 832.418 521 836 524.582 836 529Z" fill="#C5D5F9"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">Renderer</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">Python script</div></div></div><div style="width:100%;display:flex;justify-content:flex-right;padding:0 60px;"><div style="font-size:24px;color:#818cf8;line-height:1;">&#8595;</div></div><div style="display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;flex-direction:row-reverse;"><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="The output is a single .html file. Open it in Chrome, Firefox, or Edge — no server needed."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-752 -191)"><path d="M816.42 263 783.42 263C779.278 263 775.92 266.358 775.92 270.5 775.92 274.642 779.278 278 783.42 278L816.42 278C820.562 278 823.92 274.642 823.92 270.5 823.92 266.358 820.562 263 816.42 263ZM785.42 273.5C783.763 273.5 782.42 272.157 782.42 270.5 782.42 268.843 783.763 267.5 785.42 267.5 787.077 267.5 788.42 268.843 788.42 270.5 788.42 272.157 787.077 273.5 785.42 273.5ZM799.92 273.5C798.263 273.5 796.92 272.157 796.92 270.5 796.92 268.843 798.263 267.5 799.92 267.5 801.577 267.5 802.92 268.843 802.92 270.5 802.92 272.157 801.577 273.5 799.92 273.5ZM814.42 273.5C812.763 273.5 811.42 272.157 811.42 270.5 811.42 268.843 812.763 267.5 814.42 267.5 816.077 267.5 817.42 268.843 817.42 270.5 817.42 272.157 816.077 273.5 814.42 273.5Z" fill="#9DB8F5"/><path d="M806.83 219C806.83 219.828 806.158 220.5 805.33 220.5 804.502 220.5 803.83 219.828 803.83 219 803.83 218.172 804.502 217.5 805.33 217.5 806.158 217.5 806.83 218.172 806.83 219Z" fill="#9DB8F5"/><path d="M808.61 209 802 209 802 204.45C803.913 203.345 804.569 200.899 803.464 198.986 802.359 197.073 799.913 196.417 798 197.522 796.087 198.626 795.431 201.073 796.536 202.986 796.887 203.594 797.392 204.099 798 204.45L798 209 791.39 209C788.968 209.005 787.005 210.968 787 213.39L787 224.61C787.005 227.032 788.968 228.995 791.39 229L808.61 229C811.032 228.995 812.995 227.032 813 224.61L813 213.39C812.995 210.968 811.032 209.005 808.61 209ZM795 222C793.343 222 792 220.657 792 219 792 217.343 793.343 216 795 216 796.657 216 798 217.343 798 219 798 220.657 796.657 222 795 222ZM805 222C803.343 222 802 220.657 802 219 802 217.343 803.343 216 805 216 806.657 216 808 217.343 808 219 808 220.657 806.657 222 805 222Z" fill="#9DB8F5"/><path d="M796.83 219C796.83 219.828 796.158 220.5 795.33 220.5 794.502 220.5 793.83 219.828 793.83 219 793.83 218.172 794.502 217.5 795.33 217.5 796.158 217.5 796.83 218.172 796.83 219Z" fill="#9DB8F5"/><path d="M826 249.82 826 241.49C826 239.01 823.99 237 821.51 237L816 237 816 232 784 232 784 238 776.49 238C776.219 238 776 237.781 776 237.51L776 229.22C779.438 228.205 781.401 224.595 780.386 221.158 780.114 220.236 779.641 219.386 779 218.67L776 221.33C776.42 221.786 776.658 222.38 776.67 223 776.662 224.381 775.537 225.494 774.156 225.486 772.776 225.479 771.663 224.354 771.67 222.973 771.673 222.376 771.89 221.801 772.28 221.35L769.28 218.72C766.923 221.428 767.208 225.534 769.915 227.89 770.528 228.424 771.235 228.837 772 229.11L772 237.51C772 239.99 774.01 242 776.49 242L784 242 784 260 816 260 816 241 821.51 241C821.781 241 822 241.219 822 241.49L822 249.82C818.584 250.925 816.711 254.59 817.816 258.005 818.093 258.86 818.544 259.648 819.14 260.32L822.14 257.66C821.726 257.206 821.498 256.614 821.5 256 821.501 254.619 822.621 253.501 824.002 253.502 825.383 253.503 826.501 254.624 826.5 256.004 826.5 256.61 826.279 257.195 825.88 257.65L828.88 260.28C831.246 257.588 830.982 253.487 828.289 251.121 827.623 250.535 826.844 250.093 826 249.82ZM812 246 809.22 246C809.123 246.017 809.031 246.055 808.95 246.11L805.89 249.24 803.56 243.72 799.21 252.72 796.16 241 793.81 246 789 246 789 244 792.54 244 796.7 235.15 799.78 246.93 803.69 238.93 806.57 245.75 807.57 244.75C808.009 244.306 808.596 244.039 809.22 244L812 244Z" fill="#9DB8F5"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">Browser</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">serves HTML</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;"><div style="font-size:26px;color:#38bdf8;line-height:1;">&#8594;</div><div style="font-size:12px;color:#94a3b8;white-space:nowrap;">delivers to</div></div><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="Arrow keys navigate slides. / searches, N toggles notes, T starts a timer, F goes fullscreen."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-1069 -187)"><path d="M1154.39 223.7C1152.65 219.608 1147.93 217.7 1143.83 219.439 1140.5 220.853 1138.53 224.314 1139 227.9L1128.26 232.39C1126.39 229.098 1123.13 226.832 1119.39 226.23L1119.39 214.7C1123.67 213.595 1126.24 209.232 1125.14 204.954 1124.03 200.676 1119.67 198.104 1115.39 199.208 1111.11 200.313 1108.54 204.676 1109.64 208.954 1110.37 211.772 1112.57 213.972 1115.39 214.7L1115.39 226.22C1111.68 226.82 1108.44 229.057 1106.57 232.31L1095.79 227.8C1096.64 223.267 1093.65 218.906 1089.11 218.061 1084.58 217.215 1080.22 220.205 1079.37 224.738 1078.53 229.272 1081.52 233.632 1086.05 234.478 1089.07 235.042 1092.16 233.897 1094.09 231.5L1105.14 236C1104.42 239.5 1105.23 243.143 1107.38 246L1098.79 254.7C1094.99 252.446 1090.08 253.7 1087.83 257.5 1085.57 261.3 1086.83 266.208 1090.63 268.462 1094.43 270.716 1099.34 269.462 1101.59 265.662 1103.08 263.146 1103.08 260.016 1101.59 257.5L1110.27 248.82C1114.55 251.794 1120.23 251.794 1124.51 248.82L1133.19 257.5C1131.35 260.668 1131.84 264.669 1134.39 267.3 1137.49 270.444 1142.56 270.477 1145.7 267.373 1148.85 264.269 1148.88 259.203 1145.78 256.059 1143.19 253.443 1139.16 252.924 1136 254.8L1127.36 246.07C1129 243.907 1129.89 241.266 1129.89 238.55 1129.89 237.734 1129.81 236.92 1129.65 236.12L1140.65 231.6C1142.83 234.497 1146.69 235.564 1150.05 234.2 1154.11 232.459 1156.03 227.798 1154.39 223.7ZM1117.45 231C1119.38 231 1120.95 232.567 1120.95 234.5 1120.95 236.433 1119.38 238 1117.45 238 1115.52 238 1113.95 236.433 1113.95 234.5 1113.95 232.567 1115.52 231 1117.45 231ZM1124.45 245 1110.45 245 1110.45 242.28C1110.46 241.732 1110.72 241.219 1111.15 240.88 1112.19 240.135 1113.34 239.57 1114.57 239.21 1115.51 238.94 1116.48 238.796 1117.46 238.78 1118.44 238.783 1119.41 238.928 1120.35 239.21 1121.59 239.532 1122.75 240.1 1123.77 240.88 1124.2 241.219 1124.46 241.732 1124.47 242.28Z" fill="#9DB8F5"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">Navigation</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">keyboard-driven</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;"><div style="font-size:26px;color:#38bdf8;line-height:1;">&#8594;</div><div style="font-size:12px;color:#94a3b8;white-space:nowrap;">experienced by</div></div><div class="icon-flow-cell" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;min-width:100px;max-width:120px;cursor:pointer;" data-tip="Each layout is optimised for a specific communication goal — the right layout gets the right idea across."><div><svg viewBox="0 0 96 96" width="80" height="80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-436 -187)"><path d="M455 212C455 214.761 452.761 217 450 217 447.239 217 445 214.761 445 212 445 209.239 447.239 207 450 207 452.761 207 455 209.239 455 212Z" fill="#9DB8F5"/><path d="M461.93 237.43C461.985 237.136 461.985 236.834 461.93 236.54L460.5 230.29 460 227.72 460 227.72 458.72 221.92C458.615 221.475 458.361 221.08 458 220.8 456.8 219.863 455.447 219.142 454 218.67 451.388 217.777 448.552 217.777 445.94 218.67 444.513 219.147 443.18 219.867 442 220.8 441.654 221.086 441.414 221.481 441.32 221.92L438.06 236.44C437.775 237.559 438.451 238.696 439.569 238.981 439.596 238.988 439.623 238.994 439.65 239 439.766 239.01 439.884 239.01 440 239 440.956 239.022 441.795 238.364 442 237.43L445 224 445 231.1 442 246 445 246 445 263 449 263 449 246 451 246 451 263 455 263 455 246 458 246 455 231.11 455 224 458 237.43C458.205 238.364 459.044 239.022 460 239 460.922 238.968 461.711 238.327 461.93 237.43Z" fill="#9DB8F5"/><path d="M481 212C481 214.761 478.761 217 476 217 473.239 217 471 214.761 471 212 471 209.239 473.239 207 476 207 478.761 207 481 209.239 481 212Z" fill="#9DB8F5"/><path d="M486 227.72 486 227.78 484.7 221.92C484.605 221.481 484.366 221.086 484.02 220.8 479.318 217.129 472.722 217.129 468.02 220.8 467.67 221.083 467.429 221.479 467.34 221.92L464.07 236.54C463.844 237.649 464.559 238.732 465.669 238.959 465.801 238.986 465.935 238.999 466.07 239 467 238.989 467.8 238.339 468 237.43L471 224 471 263 475 263 475 240 477 240 477 263 481 263 481 224 484.09 237.43C484.288 238.331 485.077 238.98 486 239L486 239C486.956 239.022 487.795 238.364 488 237.43Z" fill="#9DB8F5"/><path d="M520.1 250.13C517.909 257.735 509.968 262.124 502.363 259.933 496.214 258.162 491.985 252.529 492 246.13 492 246 492 245.87 492 245.73L490.45 240.54C487.009 249.178 491.222 258.969 499.86 262.41 508.498 265.851 518.289 261.638 521.73 253Z" fill="#9DB8F5"/><path d="M529.72 251.81 522.24 238.76C521.793 237.99 520.971 237.514 520.08 237.51L510.08 237.51C510.09 237.4 510.09 237.29 510.08 237.18L508.63 226C508.288 223.452 505.948 221.663 503.4 222 502.944 222.066 502.499 222.197 502.08 222.39 501.868 222.446 501.664 222.527 501.47 222.63L491.47 228.48C490.476 229.066 490.01 230.254 490.34 231.36L493.34 241.41C493.655 242.467 494.627 243.191 495.73 243.19 495.974 243.191 496.216 243.158 496.45 243.09 497.77 242.686 498.519 241.295 498.13 239.97L495.67 231.81 499.2 229.75 500.83 238.75C501.236 240.973 503.171 242.588 505.43 242.59 505.712 242.588 505.993 242.561 506.27 242.51L506.36 242.51 518.61 242.57 525.38 254.37C525.823 255.15 526.652 255.632 527.55 255.63 528.931 255.633 530.052 254.516 530.055 253.135 530.056 252.694 529.94 252.262 529.72 251.88Z" fill="#9DB8F5"/><path d="M508.54 215.64C508.54 218.401 506.301 220.64 503.54 220.64 500.779 220.64 498.54 218.401 498.54 215.64 498.54 212.879 500.779 210.64 503.54 210.64 506.301 210.64 508.54 212.879 508.54 215.64Z" fill="#9DB8F5"/></g></svg></div><div style="font-size:17px;font-weight:700;color:#f1f5f9;line-height:1.2;">Audience</div><div style="font-size:13px;color:#38bdf8;font-weight:500;line-height:1.2;">clear message</div></div></div>
+      </div>
+      <p style="text-align:center;font-size:18px;color:#94a3b8;margin-top:12px;">Hover any icon to see its tooltip. icon_flow supports up to two rows connected by a down-arrow connector.</p>
+    </div>
+      <div class="slide-number">13</div>
+    </section>
+
+    <section class="slide" id="slide-14" data-index="13">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Explain Split — label + explanation paired rows</h2>
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 0;">
+        
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">📐</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">Label Column</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">The left card is compact — just an icon and a short title. It acts as the hook or keyword that anchors the row. Use it for the concept name or action verb.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">📖</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">Explanation Column</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">The right card is wider and holds the full explanation. Use it for definitions, how-it-works descriptions, trade-off reasoning, or a feature-benefit pair.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">🎨</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">Visual Rhythm</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">Rows alternate between the two accent colours, creating a natural reading cadence that guides the eye down the slide without extra separators.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">✅</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">When to Use</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">Feature-benefit pairs, concept definitions, FAQ-style slides, or any time you need parallel structure without building a full table.</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+      <div class="slide-number">14</div>
+    </section>
+
+    <section class="slide" id="slide-15" data-index="14">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Diagram — Mermaid with hover tooltips & click-to-zoom</h2>
+      <div class="grow center-content" style="padding:20px;">
+        <div class="mermaid" data-tooltips='{"JSON Deck": "Your presentation source — a flat JSON file with a slides array. No HTML or CSS needed.", "render_html.py": "The Python renderer — reads JSON, applies the theme, and outputs a standalone HTML file.", "HTML File": "A single self-contained file with all CSS, JS, icons, and theme embedded inline.", "Browser": "Open in Chrome, Firefox, or Edge. All effects run client-side with no server.", "Audience": "Navigates with arrow keys. Effects like search, timer, and zoom are all keyboard-accessible.", "Theme + Effects": "Dark/light themes, six interactive effects, and Mermaid diagrams are all compiled in at build time."}'>flowchart LR
+  A[JSON Deck] --> B[render_html.py]
+  B --> C[HTML File]
+  C --> D[Browser]
+  D --> E[Audience]
+  B --> F[Theme + Effects]
+  F --> C</div>
+      </div>
+      <p style='text-align:center; color:#666; font-size:20px;'>Hover any node to see its tooltip. Click anywhere on the diagram to expand it fullscreen.</p>
+    </div>
+      <div class="slide-number">15</div>
+    </section>
+
+    <section class="slide" id="slide-16" data-index="15">
+      
+      <div class="slide-content center-content"
+      style="background:linear-gradient(135deg, #38bdf8, #818cf8);">
+      <div style="text-align:center;">
+        <h1 style="color:white; font-size:60px;">Content Blocks</h1>
+        <p style="color:rgba(255,255,255,0.8); font-size:28px; margin-top:16px;">stats · step_by_step · code_snippet · checklist</p>
+      </div>
+    </div>
+      <div class="slide-number">16</div>
+    </section>
+
+    <section class="slide" id="slide-17" data-index="16">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Stats — animated counters on slide entry</h2>
+      <div class="grow center-content" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:center;padding:16px 0;">
+        <div style="text-align:center;padding:24px 16px;">
+          <div class="stat-number" data-target="20" style="font-size:72px;font-weight:900;color:#38bdf8;line-height:1;letter-spacing:-2px;">20</div>
+          <div style="font-size:22px;font-weight:600;color:#f1f5f9;margin-top:8px;">Layouts Available</div>
+          <div style="font-size:16px;color:#94a3b8;margin-top:4px;">title, bullets, diagram…</div>
+        </div><div style="text-align:center;padding:24px 16px;">
+          <div class="stat-number" data-target="6" style="font-size:72px;font-weight:900;color:#818cf8;line-height:1;letter-spacing:-2px;">6</div>
+          <div style="font-size:22px;font-weight:600;color:#f1f5f9;margin-top:8px;">Interactive Effects</div>
+          <div style="font-size:16px;color:#94a3b8;margin-top:4px;">reveal, counter, zoom…</div>
+        </div><div style="text-align:center;padding:24px 16px;">
+          <div class="stat-number" data-target="1" style="font-size:72px;font-weight:900;color:#38bdf8;line-height:1;letter-spacing:-2px;">1</div>
+          <div style="font-size:22px;font-weight:600;color:#f1f5f9;margin-top:8px;">Output File</div>
+          <div style="font-size:16px;color:#94a3b8;margin-top:4px;">100% self-contained HTML</div>
+        </div><div style="text-align:center;padding:24px 16px;">
+          <div class="stat-number" data-target="0" style="font-size:72px;font-weight:900;color:#818cf8;line-height:1;letter-spacing:-2px;">0</div>
+          <div style="font-size:22px;font-weight:600;color:#f1f5f9;margin-top:8px;">Dependencies</div>
+          <div style="font-size:16px;color:#94a3b8;margin-top:4px;">works in any browser</div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:18px;color:#94a3b8;margin-top:16px;">Numbers animate from 0 to their target value when the slide is entered using requestAnimationFrame.</p>
+    </div>
+      <div class="slide-number">17</div>
+    </section>
+
+    <section class="slide" id="slide-18" data-index="17">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Step by Step — numbered guide with progressive reveal</h2>
+      <div class="grow" style="display:grid;grid-template-columns:1fr;gap:0 32px;padding:8px 24px;align-content:start;">
+        <div data-reveal-index="0" class="step-row reveal-item" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;">1</div>
+            <div style="width:2px;height:24px;background:#38bdf8;margin:0 auto;opacity:0.4;"></div>
+          </div>
+          <div style="padding-top:6px;padding-bottom:16px;">
+            <div style="font-size:20px;font-weight:700;color:#f1f5f9;"><span style="margin-right:8px;">📝</span>Write Your JSON</div>
+            <p style="font-size:17px;color:#94a3b8;margin:4px 0 0;line-height:1.5;">Create a slides array. Each slide needs at minimum a layout key plus the layout-specific fields.</p>
+          </div>
+        </div><div data-reveal-index="1" class="step-row reveal-item" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#818cf8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;">2</div>
+            <div style="width:2px;height:24px;background:#818cf8;margin:0 auto;opacity:0.4;"></div>
+          </div>
+          <div style="padding-top:6px;padding-bottom:16px;">
+            <div style="font-size:20px;font-weight:700;color:#f1f5f9;"><span style="margin-right:8px;">🎨</span>Choose a Theme</div>
+            <p style="font-size:17px;color:#94a3b8;margin:4px 0 0;line-height:1.5;">Pass --theme dark for dark mode, or omit the flag for the default light theme.</p>
+          </div>
+        </div><div data-reveal-index="2" class="step-row reveal-item" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;">3</div>
+            <div style="width:2px;height:24px;background:#38bdf8;margin:0 auto;opacity:0.4;"></div>
+          </div>
+          <div style="padding-top:6px;padding-bottom:16px;">
+            <div style="font-size:20px;font-weight:700;color:#f1f5f9;"><span style="margin-right:8px;">▶</span>Run the Renderer</div>
+            <p style="font-size:17px;color:#94a3b8;margin:4px 0 0;line-height:1.5;">python render_html.py your_deck.json -o output.html --open</p>
+          </div>
+        </div><div data-reveal-index="3" class="step-row reveal-item" style="display:flex;gap:16px;align-items:flex-start;">
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#818cf8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;">4</div>
+            
+          </div>
+          <div style="padding-top:6px;padding-bottom:16px;">
+            <div style="font-size:20px;font-weight:700;color:#f1f5f9;"><span style="margin-right:8px;">✅</span>Present</div>
+            <p style="font-size:17px;color:#94a3b8;margin:4px 0 0;line-height:1.5;">Navigate with ← → arrow keys. Press N for notes, / for search, T for a timer, F for fullscreen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">18</div>
+    </section>
+
+    <section class="slide" id="slide-19" data-index="18">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Code Snippet — highlighted code with line annotations</h2>
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;padding:8px 0;">
+        <div style="background:rgba(0,0,0,0.35);border-radius:10px;border:1px solid rgba(255,255,255,0.1);overflow:auto;max-height:65vh;">
+          <div style="padding:6px 16px;background:rgba(255,255,255,0.05);font-size:12px;color:#94a3b8;border-bottom:1px solid rgba(255,255,255,0.07);font-family:monospace;">python</div>
+          <pre style="margin:0;padding:20px;font-size:17px;line-height:1.6;font-family:'Fira Code','Consolas','Monaco',monospace;color:#f1f5f9;overflow-x:auto;tab-size:4;"><code>LAYOUT_RENDERERS = {
+    &quot;title&quot;:       _render_title,
+    &quot;bullets&quot;:     _render_bullets,
+    &quot;diagram&quot;:     _render_diagram,
+    &quot;stats&quot;:       _render_stats,
+    &quot;step_by_step&quot;: _render_step_by_step,
+    &quot;checklist&quot;:   _render_checklist,
+    # ... 14 more layouts
+}
+
+def build_slide(slide, num, theme):
+    layout   = slide.get(&quot;layout&quot;, &quot;bullets&quot;)
+    renderer = LAYOUT_RENDERERS.get(layout, _render_bullets)
+    return renderer(slide, num, theme)</code></pre>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;"><div style="font-size:15px;color:#94a3b8;"><span style="color:#38bdf8;font-weight:700;margin-right:8px;">Line 1</span>LAYOUT_RENDERERS maps each layout name to its Python renderer function.</div><div style="font-size:15px;color:#94a3b8;"><span style="color:#38bdf8;font-weight:700;margin-right:8px;">Line 11</span>build_slide() looks up the renderer by name. Unknown layouts fall back to bullets.</div></div>
+        <p style="font-size:16px;color:#94a3b8;margin-top:8px;">Use code_snippet for code samples, CLI commands, config snippets, or API payloads. Lang is shown as a header label only — no syntax colouring library is required.</p>
+      </div>
+    </div>
+      <div class="slide-number">19</div>
+    </section>
+
+    <section class="slide" id="slide-20" data-index="19">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Checklist — status rows with progressive reveal</h2>
+      <div class="grow" style="display:grid;grid-template-columns:1fr;gap:8px;align-content:center;padding:8px 24px;">
+        <div data-reveal-index="0" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#22c55e;font-weight:800;min-width:28px;text-align:center;">✓</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Define all 20 layouts</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">catalogue complete</span>
+        </div><div data-reveal-index="1" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#22c55e;font-weight:800;min-width:28px;text-align:center;">✓</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Implement Python renderers</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">all in LAYOUT_RENDERERS</span>
+        </div><div data-reveal-index="2" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#22c55e;font-weight:800;min-width:28px;text-align:center;">✓</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Add 6 interactive effects</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">reveal, counter, zoom, search, timer, print</span>
+        </div><div data-reveal-index="3" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#f59e0b;font-weight:800;min-width:28px;text-align:center;">⚠</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Image hosting support</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">needs a public URL — no local paths</span>
+        </div><div data-reveal-index="4" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#94a3b8;font-weight:800;min-width:28px;text-align:center;">○</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Syntax highlighting library</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">planned for next version</span>
+        </div><div data-reveal-index="5" class="checklist-row reveal-item" style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:8px;background:rgba(255,255,255,0.03);">
+          <span style="font-size:22px;color:#ef4444;font-weight:800;min-width:28px;text-align:center;">✗</span>
+          <span style="font-size:19px;font-weight:600;color:#f1f5f9;">Server-side rendering</span>
+          <span style="font-size:15px;color:#94a3b8;margin-left:12px;">out of scope — client-only by design</span>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">20</div>
+    </section>
+
+    <section class="slide" id="slide-21" data-index="20">
+      
+      <div class="slide-content center-content"
+      style="background:linear-gradient(135deg, #38bdf8, #818cf8);">
+      <div style="text-align:center;">
+        <h1 style="color:white; font-size:60px;">People & Media</h1>
+        <p style="color:rgba(255,255,255,0.8); font-size:28px; margin-top:16px;">image_text · person_grid</p>
+      </div>
+    </div>
+      <div class="slide-number">21</div>
+    </section>
+
+    <section class="slide" id="slide-22" data-index="21">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Image Text — visual on one side, details on the other</h2>
+      <div class="grow" style="display:flex;gap:32px;align-items:center;padding:8px 0;">
+        <div style="flex:1;"><div style="width:100%;height:300px;background:rgba(255,255,255,0.05);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#94a3b8;">image</div></div><div style="flex:1;"><div style="display:flex;flex-direction:column;justify-content:center;padding:8px;">
+      <h3 style="font-size:26px;font-weight:700;color:#38bdf8;margin:0 0 8px;">Fields & Usage</h3>
+      <p style="font-size:18px;color:#94a3b8;line-height:1.6;margin-top:12px;">Use image_text when a screenshot, diagram, chart, or photo provides context that words alone cannot. The image fills one half, the text fills the other.</p><ul style='padding-left:20px;margin:12px 0 0;'><li style="font-size:18px;color:#f1f5f9;margin-bottom:8px;line-height:1.5;">image — any public URL or data URI (empty = placeholder)</li><li style="font-size:18px;color:#f1f5f9;margin-bottom:8px;line-height:1.5;">image_side — left or right (default: left)</li><li style="font-size:18px;color:#f1f5f9;margin-bottom:8px;line-height:1.5;">subtitle — heading above the body text</li><li style="font-size:18px;color:#f1f5f9;margin-bottom:8px;line-height:1.5;">body — paragraph description</li><li style="font-size:18px;color:#f1f5f9;margin-bottom:8px;line-height:1.5;">bullets — list of details or features</li></ul>
+    </div></div>
+      </div>
+    </div>
+      <div class="slide-number">22</div>
+    </section>
+
+    <section class="slide" id="slide-23" data-index="22">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Person Grid — team or contributor showcase</h2>
+      <div class="grow center-content" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:16px 0;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px;background:rgba(255,255,255,0.04);border-radius:12px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;">AM</div>
+          <div style="font-size:18px;font-weight:700;color:#f1f5f9;">Alice Martin</div>
+          <div style="font-size:15px;color:#38bdf8;font-weight:600;">Layout Designer</div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">Defined all 20 layout schemas</div>
+        </div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px;background:rgba(255,255,255,0.04);border-radius:12px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;">BC</div>
+          <div style="font-size:18px;font-weight:700;color:#f1f5f9;">Bob Chen</div>
+          <div style="font-size:15px;color:#38bdf8;font-weight:600;">Python Dev</div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">Built render_html.py</div>
+        </div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px;background:rgba(255,255,255,0.04);border-radius:12px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;">CD</div>
+          <div style="font-size:18px;font-weight:700;color:#f1f5f9;">Claire Dubois</div>
+          <div style="font-size:15px;color:#38bdf8;font-weight:600;">CSS Engineer</div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">Theme system + animations</div>
+        </div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 12px;background:rgba(255,255,255,0.04);border-radius:12px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;">DP</div>
+          <div style="font-size:18px;font-weight:700;color:#f1f5f9;">David Park</div>
+          <div style="font-size:15px;color:#38bdf8;font-weight:600;">JS Developer</div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">Interactive effects layer</div>
+        </div>
+      </div>
+    </div>
+      <div class="slide-number">23</div>
+    </section>
+
+    <section class="slide" id="slide-24" data-index="23">
+      
+      <div class="slide-content center-content"
+      style="background:linear-gradient(135deg, #38bdf8, #818cf8);">
+      <div style="text-align:center;">
+        <h1 style="color:white; font-size:60px;">Navigation Layouts</h1>
+        <p style="color:rgba(255,255,255,0.8); font-size:28px; margin-top:16px;">title · section · agenda — the structural skeleton of any deck</p>
+      </div>
+    </div>
+      <div class="slide-number">24</div>
+    </section>
+
+    <section class="slide" id="slide-25" data-index="24">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Navigation Layout Reference</h2>
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 0;">
+        
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">🏠</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">title</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">The cover slide. Fields: title, subtitle, badge, badge_color, badge_text_color, brand. Use exactly once as the first slide of the deck.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">📂</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">section</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #818cf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">A chapter divider with a bold gradient background. Fields: title, subtitle. Use between topic groups to orient the audience and signal a change of subject.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:stretch;">
+          <!-- left: compact label card -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;
+                      background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <div style="flex-shrink:0;"><span style="font-size:32px;line-height:1;">📋</span></div>
+            <div style="font-size:19px;font-weight:700;color:#f1f5f9;line-height:1.25;">agenda</div>
+          </div>
+          <!-- right: explanation card -->
+          <div style="padding:14px 20px;background:rgba(255,255,255,0.04);border-radius:12px;
+                      border-left:3px solid #38bdf8;">
+            <p style="font-size:18px;color:#94a3b8;line-height:1.55;margin:0;">A numbered list of items. Fields: items[] (each with label and sublabel), two_col for 6+ items. Use at the start and optionally as a mid-deck recap slide.</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+      <div class="slide-number">25</div>
+    </section>
+
+    <section class="slide" id="slide-26" data-index="25">
+      <div class="accent-bar"></div>
+      <div class="slide-content">
+      <h2>Interactive Effects — keyboard shortcuts & gestures</h2>
+      <ul class="animated-list"><li>→ / Space — next slide (or reveal next item when reveal:true is active)</li><li>← — previous slide</li><li>/ — open the slide search overlay — type to filter, Enter to jump</li><li>T — start / pause the presenter timer shown in the notes panel</li><li>N — toggle speaker notes panel (add a notes key to any slide)</li><li>F — toggle browser fullscreen</li><li>Click any Mermaid diagram — expands it fullscreen (click or Esc to close)</li><li>Hover any icon, bullet, key_point card, or icon_flow cell with a tooltip key</li><li>Add ?print to the URL — reveals all slides for browser print-to-PDF</li></ul>
+      <div class="callout">💡 All effects are pure client-side JavaScript — they work offline in any modern browser with no server required.</div>
+    </div>
+      <div class="slide-number">26</div>
+    </section>
+
+    <section class="slide" id="slide-27" data-index="26">
+      <div class="accent-bar"></div>
+      <div class="slide-content center-content" style="text-align:center; flex-direction:column;">
+      <span class="badge" style="background:#0f1a2e;color:#60a5fa">End of Reference Deck</span>
+      <h1 style="font-size:64px; margin-bottom:24px;">That's All 20 Layouts</h1>
+      <p style="font-size:30px; color:#666; max-width:1200px;">Use this deck as a hands-on reference whenever you start a new presentation</p>
+      <div class="footer-brand">haal.ai</div>
+    </div>
+      <div class="slide-number">27</div>
+    </section>
+</div>
+
+<!-- Nav Arrows -->
+<div class="nav-arrow left" id="nav-left" aria-label="Previous slide">&#9664;</div>
+<div class="nav-arrow right" id="nav-right" aria-label="Next slide">&#9654;</div>
+<!-- Dot Navigation -->
+<div class="dot-nav" id="dot-nav"></div>
+<!-- Help hint -->
+<div class="help-hint" id="help-hint">?</div>
+<!-- Theme switcher -->
+<div id="theme-btn" title="Switch theme" style="position:fixed;bottom:16px;left:16px;z-index:160;
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:18px;user-select:none;transition:background 0.2s;"
+  onclick="cycleTheme()">&#127912;</div>
+<div id="theme-label" style="position:fixed;bottom:58px;left:8px;z-index:160;
+  font-size:11px;color:rgba(255,255,255,0.5);text-align:center;width:52px;
+  pointer-events:none;display:none;"></div>
+<!-- Narration button -->
+<div id="narrate-btn" title="Play narration (auto-advance)" style="position:fixed;bottom:16px;left:62px;z-index:160;
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:18px;user-select:none;transition:background 0.2s;"
+  onclick="toggleNarration()">&#127899;</div>
+<!-- Subtitles toggle -->
+<div id="cc-btn" title="Toggle subtitles (CC)" style="position:fixed;bottom:16px;left:108px;z-index:160;
+  height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:700;user-select:none;color:rgba(255,255,255,0.6);transition:all 0.2s;"
+  onclick="toggleCC()">CC</div>
+<!-- Voice picker -->
+<select id="voice-picker" title="Select voice" style="position:fixed;bottom:16px;left:156px;z-index:160;
+  height:28px;padding:0 8px;border-radius:14px;background:rgba(30,30,50,0.85);
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);font-size:12px;
+  cursor:pointer;max-width:220px;outline:none;"></select>
+<!-- Subtitle bar -->
+<div id="subtitle-bar" style="position:fixed;bottom:64px;left:50%;transform:translateX(-50%);
+  z-index:159;max-width:80vw;padding:10px 24px;border-radius:8px;
+  background:rgba(0,0,0,0.75);color:#fff;font-size:20px;line-height:1.5;
+  text-align:center;display:none;pointer-events:none;backdrop-filter:blur(4px);"></div>
+<!-- Annotation toggle -->
+<div class="anno-hint" id="anno-toggle" data-tippy-content="Annotations (A)">&#9998;</div>
+
+<!-- Annotation Panel -->
+<div id="anno-panel">
+  <div class="anno-header">
+    <h3>&#9998; My Notes</h3>
+    <div class="anno-actions">
+      <button id="anno-export" data-tippy-content="Download all notes as JSON">Export</button>
+      <button id="anno-import" data-tippy-content="Import notes from JSON file">Import</button>
+      <button id="anno-clear" data-tippy-content="Clear note for this slide">Clear</button>
+    </div>
+  </div>
+  <div class="anno-slide-label" id="anno-label">Slide 1</div>
+  <textarea id="anno-textarea" placeholder="Type your notes for this slide..."></textarea>
+  <div class="anno-status">
+    <span id="anno-saved"></span>
+    <span id="anno-count">0 slides annotated</span>
+  </div>
+</div>
+<input type="file" id="anno-file-input" accept=".json" style="display:none;">
+
+<div id="notes-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="label">Speaker Notes</div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div id="timer-display" style="font-size:22px;font-weight:700;color:#38bdf8;font-variant-numeric:tabular-nums;display:none;">00:00</div>
+      <button id="timer-btn" title="Start/pause timer (T)" style="background:none;border:1px solid #38bdf8;border-radius:6px;color:#38bdf8;padding:3px 10px;cursor:pointer;font-size:13px;display:none;">▶ Start</button>
+    </div>
+  </div>
+  <div id="notes-text"></div>
+</div>
+
+<div id="node-tip">
+  <span class="nt-label">Node</span>
+  <span id="node-tip-text"></span>
+  <span class="nt-pin">&#128204; pinned</span>
+</div>
+
+<!-- Diagram fullscreen overlay -->
+<div id="diag-overlay" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.92);
+  align-items:center;justify-content:center;cursor:zoom-out;">
+  <div id="diag-overlay-inner" style="max-width:95vw;max-height:90vh;overflow:auto;"></div>
+  <button id="diag-close" style="position:fixed;top:16px;right:24px;background:none;border:none;
+    color:#fff;font-size:32px;cursor:pointer;opacity:0.7;">&#10005;</button>
+</div>
+
+
+<!-- Deck Metadata Bar -->
+<div id="deck-meta-bar">
+  <div id="deck-meta-pills"><span class="dm-pill" style="color:#f59e0b;border-color:#f59e0b40;">🔒 Confidential</span> <span class="dm-pill">© HaaL-ai</span> <span class="dm-pill">@contributors</span> <span class="dm-pill">2026-04-17</span></div>
+  <div id="deck-meta-popup">
+    <div><span class="dm-pop-label">Company</span><span class="dm-pop-val">HaaL-ai</span></div>
+<div><span class="dm-pop-label">Classification</span><span class="dm-pop-val" style="color:#f59e0b;font-weight:700;">🔒 CONFIDENTIAL</span></div>
+<div><span class="dm-pop-label">Author</span><span class="dm-pop-val">@contributors</span></div>
+<div><span class="dm-pop-label">Date</span><span class="dm-pop-val">2026-04-17</span></div>
+  </div>
+</div>
+
+<!-- Slide search overlay -->
+<div id="search-overlay" style="display:none;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,0.85);
+  align-items:flex-start;justify-content:center;padding-top:15vh;">
+  <div style="width:min(600px,90vw);">
+    <input id="search-input" type="text" placeholder="Search slides…"
+      style="width:100%;box-sizing:border-box;padding:14px 18px;font-size:22px;border-radius:10px;
+        border:2px solid #38bdf8;background:#0f172a;color:#f1f5f9;outline:none;">
+    <div id="search-results" style="margin-top:10px;background:#1e293b;border-radius:10px;overflow:hidden;max-height:50vh;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div id="help-overlay">
+  <div class="help-content">
+    <h2 style="color:#38bdf8; margin-bottom:16px;">Keyboard Shortcuts</h2>
+    <div><kbd>→</kbd> <kbd>Space</kbd> <kbd>↓</kbd> &nbsp; Next slide</div>
+    <div><kbd>←</kbd> <kbd>↑</kbd> &nbsp; Previous slide</div>
+    <div><kbd>Home</kbd> &nbsp; First slide</div>
+    <div><kbd>End</kbd> &nbsp; Last slide</div>
+    <div><kbd>F</kbd> &nbsp; Toggle fullscreen</div>
+    <div><kbd>O</kbd> &nbsp; Overview / grid mode</div>
+    <div><kbd>N</kbd> &nbsp; Toggle speaker notes</div>
+    <div><kbd>A</kbd> &nbsp; Toggle annotations panel</div>
+    <div><kbd>/</kbd> &nbsp; Search slides</div>
+    <div><kbd>T</kbd> &nbsp; Toggle presenter timer</div>
+    <div><kbd>?</kbd> &nbsp; This help</div>
+    <div><kbd>Esc</kbd> &nbsp; Close overlay</div>
+    <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;">🎨 <strong>Theme button</strong> &nbsp; (bottom-left) — cycle Dark → Light → High Contrast</div>
+    <div>🖱 <strong>Scroll</strong> &nbsp; Next / previous slide</div>
+    <div>👆 <strong>Swipe</strong> &nbsp; Next / previous slide (touch)</div>
+    <div>🖱 <strong>Click right half</strong> &nbsp; Next — <strong>left half</strong> &nbsp; Previous</div>
+    <p style="margin-top:20px; font-size:14px; color:#888;">Click anywhere to close</p>
+  </div>
+</div>
+
+<!-- Mermaid CDN -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+if (typeof mermaid !== 'undefined') {
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#38bdf8',
+    primaryTextColor: '#fff',
+    primaryBorderColor: '#38bdf8',
+    lineColor: '#94a3b8',
+    secondaryColor: '#818cf8',
+    tertiaryColor: '#1e293b',
+    signalColor: '#94a3b8',
+    signalTextColor: '#f1f5f9',
+    actorTextColor: '#fff',
+    actorBkg: '#38bdf8',
+    actorBorder: '#38bdf8',
+    actorLineColor: '#666',
+    noteBkgColor: '#fff8dc',
+    noteTextColor: '#333',
+    noteBorderColor: '#e0d68a',
+    activationBkgColor: '#e8effb',
+    activationBorderColor: '#38bdf8'
+  },
+  flowchart: { curve: 'basis', padding: 20, useMaxWidth: true },
+  sequence: { actorMargin: 80, messageMargin: 50, useMaxWidth: true, mirrorActors: true, showSequenceNumbers: false },
+  fontSize: 16
+});
+}
+</script>
+
+<script>
+(function() {
+  const notes = ["Navigate with → or Space. Press / to search slides, T for a timer, N for speaker notes, F for fullscreen.", "", "", "Bullets is the default fallback layout. Any unknown layout name renders as bullets.", "", "", "", "", "", "", "", "", "", "", "The click-to-zoom effect is automatic for any diagram layout — no extra config needed. Mermaid tooltips require a tooltips object keyed by the exact node label.", "", "Use stats for your strongest 3–4 metrics. Keep values short — pure integers animate best. Suffixes like % or × render directly without animation.", "This slide uses reveal: true. Press → to reveal each step one at a time. The first step appears automatically on slide entry.", "", "Status icons: done=✓ green, warn=⚠ amber, todo=○ grey, fail=✗ red. This slide uses reveal: true — items appear one at a time with →.", "", "", "", "", "", "Demonstrate live: press / to search for a slide, T to start the timer, click the Mermaid diagram on the Diagram slide, and add ?print to the URL to see all 27 slides at once.", ""];
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  let overviewMode = false;
+  let notesVisible = false;
+
+  // ── Annotations state (declared early, used in goTo) ──
+  const TITLE = document.title;
+  const STORAGE_KEY = 'pptx-forge-notes::' + TITLE;
+  let annoVisible = false;
+  let annoData = {};
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) annoData = JSON.parse(raw);
+  } catch(e) {}
+
+  function loadAnnoForSlide() {
+    const txt = annoData[String(current)] || '';
+    document.getElementById('anno-textarea').value = txt;
+    document.getElementById('anno-label').textContent = 'Slide ' + (current + 1);
+  }
+
+  function goTo(n, _fromNarration) {
+    if (overviewMode) return;
+    // If user manually navigates, stop narration
+    if (!_fromNarration && typeof stopNarration === 'function' && _narrating) stopNarration();
+    const prev = current;
+    current = Math.max(0, Math.min(n, total - 1));
+    slides.forEach((sl, i) => {
+      sl.classList.remove('active', 'prev');
+      if (i === current) sl.classList.add('active');
+      else if (i === prev) sl.classList.add('prev');
+    });
+    // Re-init Mermaid for newly visible slide
+    const curSlide = slides[current];
+    const unrendered = curSlide.querySelectorAll('.mermaid:not([data-processed])');
+    if (unrendered.length && typeof mermaid !== 'undefined') {
+      try { mermaid.run({ nodes: unrendered }); } catch(e) {}
+    }
+    // Wire tooltips — retry a few times to cover async Mermaid rendering
+    setTimeout(() => wireNodeTooltips(curSlide), 300);
+    setTimeout(() => wireNodeTooltips(curSlide), 800);
+    setTimeout(() => wireNodeTooltips(curSlide), 1800);
+    wireFlowTooltips(curSlide);
+    // Progressive reveal — reset items, then reveal first
+    curSlide.querySelectorAll('.reveal-item').forEach(el => el.classList.remove('revealed'));
+    revealNext(curSlide);
+    // Animated stat counters
+    animateStats(curSlide);
+    // Update progress
+    document.getElementById('progress').style.width =
+      ((current + 1) / total * 100) + '%';
+    // Update notes
+    document.getElementById('notes-text').textContent = notes[current] || '';
+    // Update URL hash
+    try { history.replaceState(null, '', '#' + (current + 1)); } catch(e) {}
+    // Update dot navigation
+    document.querySelectorAll('.dot-nav .dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    // Update nav arrow visibility
+    document.getElementById('nav-left').classList.toggle('hidden', current === 0);
+    document.getElementById('nav-right').classList.toggle('hidden', current === total - 1);
+    // Update annotation panel if visible
+    if (annoVisible) loadAnnoForSlide();
+  }
+
+  // ── Node Tooltip System ───────────────────────────────────────────────────
+  let _nodeTipPinned = false;
+
+  function showNodeTip(text, pinned) {
+    const el = document.getElementById('node-tip');
+    const txt = document.getElementById('node-tip-text');
+    txt.textContent = text;
+    el.classList.add('visible');
+    if (pinned !== undefined) {
+      _nodeTipPinned = pinned;
+      el.classList.toggle('pinned', pinned);
+    }
+  }
+
+  function hideNodeTip() {
+    if (_nodeTipPinned) return;
+    const el = document.getElementById('node-tip');
+    el.classList.remove('visible', 'pinned');
+  }
+
+  // Single-shot: tries to wire once. If SVG/nodes not ready yet, caller must retry.
+  function wireNodeTooltips(slideEl) {
+    slideEl.querySelectorAll('.mermaid[data-tooltips]').forEach(mDiv => {
+      if (mDiv._tooltipsWired) return;
+      let tooltips;
+      try { tooltips = JSON.parse(mDiv.dataset.tooltips); } catch(e) { return; }
+      if (!tooltips || !Object.keys(tooltips).length) return;
+
+      const svg = mDiv.querySelector('svg');
+      if (!svg) { console.log('[tip] no SVG yet'); return; }
+      console.log('[tip] SVG found, inspecting nodes...');
+
+      // Mermaid v11: g[data-id] picks up EDGES (L_* format); nodes use g[id^="flowchart-"]
+      // Mermaid v9/v10: nodes use g.node
+      // Priority: non-L_ data-id nodes → flowchart- id nodes → g.node class
+      let nodeEls = Array.from(svg.querySelectorAll('g[data-id]'))
+        .filter(g => !g.getAttribute('data-id').startsWith('L_'));
+      if (!nodeEls.length) nodeEls = Array.from(svg.querySelectorAll('g[id^="flowchart-"]'));
+      if (!nodeEls.length) nodeEls = Array.from(svg.querySelectorAll('g.node'));
+      if (!nodeEls.length) {
+        console.log('[tip] no node elements; g[data-id] count=',
+          svg.querySelectorAll('g[data-id]').length,
+          'g[id^=flowchart] count=', svg.querySelectorAll('g[id^="flowchart-"]').length);
+        return;
+      }
+      console.log('[tip] found', nodeEls.length, 'nodes, wiring...');
+      let wiredCount = 0;
+      nodeEls.forEach(nodeEl => {
+        // Use full textContent — works for plain text, foreignObject, and tspan
+        const nodeText = nodeEl.textContent.replace(/\s+/g, ' ').trim();
+        const dataId   = (nodeEl.getAttribute('data-id') || nodeEl.id || '').trim();
+
+        // Mermaid concatenates tspan text without spaces → normalize both sides
+        const nodeNorm = nodeText.replace(/\s+/g, '').toLowerCase();
+        let tip = null;
+        for (const [k, v] of Object.entries(tooltips)) {
+          const kn     = k.replace(/\s+/g, ' ').trim();
+          const knNorm = kn.replace(/\s+/g, '').toLowerCase();
+          if (!kn || !nodeText) continue;
+          if (nodeNorm === knNorm || nodeNorm.includes(knNorm) || knNorm.includes(nodeNorm) || dataId === kn) {
+            tip = v; break;
+          }
+        }
+        if (!tip) { console.log('[tip] no match for', JSON.stringify(nodeText), 'id=', dataId); return; }
+        console.log('[tip] matched', JSON.stringify(nodeText), '->', JSON.stringify(tip.slice(0,40)));
+
+        wiredCount++;
+        nodeEl.style.pointerEvents = 'all';
+        nodeEl.style.cursor = 'pointer';
+        let localPinned = false;
+        nodeEl.addEventListener('mouseenter', () => { if (!localPinned) showNodeTip(tip, false); });
+        nodeEl.addEventListener('mouseleave', () => { if (!localPinned) hideNodeTip(); });
+        nodeEl.addEventListener('click', e => {
+          e.stopPropagation();
+          localPinned = !localPinned;
+          _nodeTipPinned = localPinned;
+          if (localPinned) showNodeTip(tip, true);
+          else { _nodeTipPinned = false; hideNodeTip(); }
+        });
+      });
+      if (wiredCount > 0) mDiv._tooltipsWired = true;
+    });
+  }
+
+  // Retry for slide 0 (if it has a diagram rendered at load time)
+  setTimeout(() => wireNodeTooltips(slides[0]), 600);
+  setTimeout(() => wireNodeTooltips(slides[0]), 1500);
+
+  // ── Icon Flow Tooltip System ─────────────────────────────────────────────
+  // Wires .icon-flow-cell[data-tip] elements — these are static HTML so no retry needed
+  function wireFlowTooltips(slideEl) {
+    slideEl.querySelectorAll('.icon-flow-cell[data-tip]').forEach(cell => {
+      if (cell._tipWired) return;
+      cell._tipWired = true;
+      const tip = cell.dataset.tip;
+      let localPinned = false;
+      cell.addEventListener('mouseenter', () => { if (!localPinned) showNodeTip(tip, false); });
+      cell.addEventListener('mouseleave', () => { if (!localPinned) hideNodeTip(); });
+      cell.addEventListener('click', e => {
+        e.stopPropagation();
+        localPinned = !localPinned;
+        _nodeTipPinned = localPinned;
+        if (localPinned) showNodeTip(tip, true);
+        else { _nodeTipPinned = false; hideNodeTip(); }
+      });
+    });
+  }
+  // Wire slide 0 immediately (icon_flow is static)
+  wireFlowTooltips(slides[0]);
+
+  // ── Progressive Reveal ────────────────────────────────────────────────────
+  // Tracks which reveal index has been shown per slide
+  const _revealIdx = {};
+  function revealNext(slideEl) {
+    const idx = slides.indexOf(slideEl);
+    const items = Array.from(slideEl.querySelectorAll('.reveal-item'));
+    if (!items.length) return false;
+    const next = (_revealIdx[idx] ?? -1) + 1;
+    if (next < items.length) {
+      items[next].classList.add('revealed');
+      _revealIdx[idx] = next;
+      return true;  // consumed the keypress
+    }
+    return false;
+  }
+  function hasUnrevealedItems() {
+    const items = Array.from(slides[current].querySelectorAll('.reveal-item'));
+    if (!items.length) return false;
+    const revealed = slides[current].querySelectorAll('.reveal-item.revealed').length;
+    return revealed < items.length;
+  }
+
+  // ── Animated Stat Counters ────────────────────────────────────────────────
+  function animateStats(slideEl) {
+    slideEl.querySelectorAll('.stat-number[data-target]').forEach(el => {
+      if (el._animated) return;
+      const raw    = el.dataset.target;
+      // Extract numeric part and suffix (e.g. "3×", "90%", "1.2M")
+      const match  = raw.match(/^([0-9]*\.?[0-9]+)(.*)$/);
+      if (!match) return;
+      const target = parseFloat(match[1]);
+      const suffix = match[2] || '';
+      const isFloat = match[1].includes('.');
+      const decimals = isFloat ? (match[1].split('.')[1] || '').length : 0;
+      el._animated = true;
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = (isFloat ? val.toFixed(decimals) : Math.round(val)) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // ── Diagram Fullscreen ────────────────────────────────────────────────────
+  const diagOverlay = document.getElementById('diag-overlay');
+  const diagInner   = document.getElementById('diag-overlay-inner');
+  document.getElementById('diag-close').addEventListener('click', () => {
+    diagOverlay.style.display = 'none'; diagInner.innerHTML = '';
+  });
+  diagOverlay.addEventListener('click', e => {
+    if (e.target === diagOverlay) { diagOverlay.style.display = 'none'; diagInner.innerHTML = ''; }
+  });
+  deck.addEventListener('click', e => {
+    if (overviewMode) return;
+    const mDiv = e.target.closest('.mermaid');
+    if (!mDiv) return;
+    e.stopPropagation();
+    const clone = mDiv.cloneNode(true);
+    clone.style.cssText = 'max-width:90vw;max-height:85vh;cursor:default;';
+    diagInner.innerHTML = '';
+    diagInner.appendChild(clone);
+    diagOverlay.style.display = 'flex';
+  });
+
+  // ── Slide Search ──────────────────────────────────────────────────────────
+  const searchOverlay = document.getElementById('search-overlay');
+  const searchInput   = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+  const slideTitles   = slides.map(sl => {
+    const h2 = sl.querySelector('h2,h1');
+    return h2 ? h2.textContent.trim() : '';
+  });
+  function openSearch() {
+    searchOverlay.classList.add('visible');
+    searchInput.value = '';
+    renderSearchResults('');
+    searchInput.focus();
+  }
+  function closeSearch() { searchOverlay.classList.remove('visible'); }
+  function renderSearchResults(q) {
+    const lower = q.toLowerCase();
+    searchResults.innerHTML = '';
+    slides.forEach((sl, i) => {
+      const title = slideTitles[i];
+      if (!q || title.toLowerCase().includes(lower)) {
+        const row = document.createElement('div');
+        row.className = 'search-result-item';
+        row.innerHTML = '<span class="search-result-num">' + (i+1) + '</span>'
+          + '<span class="search-result-title">' + title + '</span>';
+        row.addEventListener('click', () => { goTo(i); closeSearch(); });
+        searchResults.appendChild(row);
+      }
+    });
+  }
+  searchInput.addEventListener('input', () => renderSearchResults(searchInput.value));
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSearch(); e.stopPropagation(); }
+    if (e.key === 'Enter') {
+      const first = searchResults.querySelector('.search-result-item');
+      if (first) first.click();
+    }
+  });
+  searchOverlay.addEventListener('click', e => {
+    if (e.target === searchOverlay) closeSearch();
+  });
+
+  // ── Presenter Timer ───────────────────────────────────────────────────────
+  let _timerRunning = false, _timerStart = null, _timerElapsed = 0, _timerRAF = null;
+  const timerDisplay = document.getElementById('timer-display');
+  const timerBtn     = document.getElementById('timer-btn');
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    return String(m).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+  }
+  function timerTick() {
+    if (!_timerRunning) return;
+    timerDisplay.textContent = formatTime(_timerElapsed + (Date.now() - _timerStart));
+    _timerRAF = requestAnimationFrame(timerTick);
+  }
+  function toggleTimer() {
+    // Show timer controls whenever notes panel is open
+    const notesVisible = document.getElementById('notes-panel').classList.contains('visible');
+    if (!notesVisible) toggleNotes();
+    timerDisplay.style.display = 'inline';
+    timerBtn.style.display = 'inline';
+    if (_timerRunning) {
+      _timerElapsed += Date.now() - _timerStart;
+      _timerRunning = false;
+      cancelAnimationFrame(_timerRAF);
+      timerBtn.textContent = '▶ Resume';
+    } else {
+      _timerStart = Date.now();
+      _timerRunning = true;
+      timerBtn.textContent = '⏸ Pause';
+      timerTick();
+    }
+  }
+  timerBtn.addEventListener('click', toggleTimer);
+
+  // ── Print/PDF mode ────────────────────────────────────────────────────────
+  if (window.location.search.includes('print')) {
+    document.body.classList.add('print-mode');
+    slides.forEach(sl => { sl.classList.add('active'); });
+  }
+
+  // ── Theme switcher (body-class CSS — no DOM patching needed) ─────────────
+  const _themeClasses = ['theme-dark', 'theme-light', 'theme-hc'];
+  const _themeNames   = ['Dark', 'Light', 'High Contrast'];
+  let _themeIdx = 0;
+  const _themeLabel = document.getElementById('theme-label');
+
+  function cycleTheme() {
+    _themeIdx = (_themeIdx + 1) % _themeClasses.length;
+    document.body.className = document.body.className.replace(/\btheme-\S+/g, '').trim() + ' ' + _themeClasses[_themeIdx];
+    _themeLabel.textContent = _themeNames[_themeIdx];
+    _themeLabel.style.display = 'block';
+    clearTimeout(_themeLabel._hide);
+    _themeLabel._hide = setTimeout(() => { _themeLabel.style.display = 'none'; }, 1500);
+  }
+  window.cycleTheme = cycleTheme;
+
+  // ── Narration (Web Speech API) ───────────────────────────────────────────
+  const _synth = window.speechSynthesis;
+  let _narrating = false;
+  let _ccVisible = true;
+  let _narrateUtterance = null;
+  let _selectedVoice = null;
+  const _narrateBtn  = document.getElementById('narrate-btn');
+  const _ccBtn       = document.getElementById('cc-btn');
+  const _subtitleBar = document.getElementById('subtitle-bar');
+  const _voicePicker = document.getElementById('voice-picker');
+
+  // Auto-pick best voice: prefer Natural/Online/Neural/Premium voices in English
+  function _pickBestVoice(voices) {
+    const en = voices.filter(v => v.lang.startsWith('en'));
+    const priorities = ['natural', 'online', 'neural', 'premium', 'enhanced'];
+    for (const kw of priorities) {
+      const match = en.find(v => v.name.toLowerCase().includes(kw));
+      if (match) return match;
+    }
+    // Fallback: prefer non-local (network voices tend to sound better)
+    return en.find(v => !v.localService) || en[0] || voices[0];
+  }
+
+  function _loadVoices() {
+    const voices = _synth.getVoices();
+    if (!voices.length) return; // not ready yet
+    const en = voices.filter(v => v.lang.startsWith('en'));
+    // Populate dropdown
+    _voicePicker.innerHTML = '';
+    en.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = v.name.replace('Microsoft ', '').replace(' Online (Natural)', ' ✦').replace(' Online', ' ⭐') + (v.localService ? '' : ' 🌐');
+      _voicePicker.appendChild(opt);
+    });
+    // Select best
+    if (!_selectedVoice) {
+      _selectedVoice = _pickBestVoice(voices);
+      _voicePicker.value = _selectedVoice.name;
+    }
+  }
+
+  if (_synth.onvoiceschanged !== undefined) {
+    _synth.onvoiceschanged = _loadVoices;
+  }
+  // Also try immediately (Chrome loads sync sometimes)
+  setTimeout(_loadVoices, 100);
+
+  _voicePicker.addEventListener('change', () => {
+    const voices = _synth.getVoices();
+    _selectedVoice = voices.find(v => v.name === _voicePicker.value) || _selectedVoice;
+  });
+
+  function _showSubtitle(text) {
+    if (!_ccVisible || !text) { _subtitleBar.style.display = 'none'; return; }
+    _subtitleBar.textContent = text;
+    _subtitleBar.style.display = 'block';
+  }
+
+  function _hideSubtitle() {
+    _subtitleBar.style.display = 'none';
+  }
+
+  function _narrateSlide(idx) {
+    if (!_narrating) return;
+    const text = notes[idx] || '';
+    _showSubtitle(text);
+    if (!text) {
+      setTimeout(() => {
+        if (!_narrating) return;
+        if (idx + 1 < total) { goTo(idx + 1, true); _narrateSlide(idx + 1); }
+        else { stopNarration(); }
+      }, 1200);
+      return;
+    }
+    _narrateUtterance = new SpeechSynthesisUtterance(text);
+    if (_selectedVoice) _narrateUtterance.voice = _selectedVoice;
+    _narrateUtterance.rate  = 0.95;
+    _narrateUtterance.pitch = 1;
+    _narrateUtterance.lang  = _selectedVoice ? _selectedVoice.lang : 'en-US';
+    _narrateUtterance.onend = () => {
+      if (!_narrating) return;
+      if (idx + 1 < total) {
+        setTimeout(() => {
+          if (!_narrating) return;
+          goTo(idx + 1, true);
+          _narrateSlide(idx + 1);
+        }, 600);
+      } else {
+        stopNarration();
+      }
+    };
+    _narrateUtterance.onerror = () => { stopNarration(); };
+    _synth.speak(_narrateUtterance);
+  }
+
+  function stopNarration() {
+    _narrating = false;
+    if (_synth) _synth.cancel();
+    _hideSubtitle();
+    _narrateBtn.textContent = String.fromCodePoint(0x1F399);
+    _narrateBtn.style.background = 'rgba(255,255,255,0.1)';
+    _voicePicker.style.display = 'block';
+  }
+
+  function startNarration() {
+    if (!_synth) { alert('Speech synthesis not supported in this browser.'); return; }
+    _narrating = true;
+    _narrateBtn.textContent = '⏹';
+    _narrateBtn.style.background = 'rgba(239,68,68,0.35)';
+    _voicePicker.style.display = 'none';
+    _narrateSlide(current);
+  }
+
+  function toggleNarration() {
+    if (_narrating) stopNarration();
+    else startNarration();
+  }
+
+  function toggleCC() {
+    _ccVisible = !_ccVisible;
+    _ccBtn.style.color      = _ccVisible ? '#fff'               : 'rgba(255,255,255,0.3)';
+    _ccBtn.style.background = _ccVisible ? 'rgba(59,130,246,0.4)' : 'rgba(255,255,255,0.1)';
+    if (!_ccVisible) _hideSubtitle();
+    else if (_narrating) _showSubtitle(notes[current] || '');
+  }
+
+  window.toggleNarration = toggleNarration;
+  window.toggleCC = toggleCC;
+  window.stopNarration = stopNarration;
+
+  function toggleOverview() {
+    overviewMode = !overviewMode;
+    if (overviewMode) {
+      deck.classList.add('overview');
+      slides.forEach(sl => { sl.classList.remove('prev'); sl.classList.add('active'); });
+      // Compute zoom scale: cell width / full viewport width
+      // Grid: 4 cols, gap 16px×3, padding 20px×2
+      requestAnimationFrame(() => {
+        const cellW = (window.innerWidth - 40 - 48) / 4;
+        const scale = cellW / window.innerWidth;
+        slides.forEach(sl => {
+          sl.style.width = window.innerWidth + 'px';
+          sl.style.height = window.innerHeight + 'px';
+          sl.style.zoom = scale;
+          sl.style.padding = '50px 70px';
+          sl.style.opacity = '1';
+          sl.style.pointerEvents = 'auto';
+        });
+      });
+    } else {
+      deck.classList.remove('overview');
+      slides.forEach(sl => {
+        sl.style.cssText = ''; // clear all JS-applied inline overrides
+        sl.classList.remove('active', 'prev');
+      });
+      goTo(current);
+    }
+  }
+
+  function toggleNotes() {
+    notesVisible = !notesVisible;
+    document.getElementById('notes-panel').classList.toggle('visible', notesVisible);
+  }
+
+  function toggleHelp() {
+    document.getElementById('help-overlay').classList.toggle('visible');
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.getElementById('help-overlay').classList.remove('visible');
+      diagOverlay.style.display = 'none';
+      if (searchOverlay.classList.contains('visible')) { closeSearch(); return; }
+      if (overviewMode) toggleOverview();
+      return;
+    }
+    if (e.key === '?' || (e.key === '/' && e.shiftKey)) { toggleHelp(); return; }
+    if (e.key === '/' && !e.shiftKey && document.activeElement !== document.getElementById('anno-textarea')) {
+      e.preventDefault(); openSearch(); return;
+    }
+    if (e.key === 't' || e.key === 'T') {
+      if (document.activeElement !== document.getElementById('anno-textarea')) {
+        toggleTimer(); return;
+      }
+    }
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+      return;
+    }
+    if (e.key === 'o' || e.key === 'O') { toggleOverview(); return; }
+    if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
+    if (e.key === 'a' || e.key === 'A') {
+      if (document.activeElement === document.getElementById('anno-textarea')) return;
+      toggleAnnotations(); return;
+    }
+
+    switch(e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ':
+        e.preventDefault();
+        // If current slide has unrevealed items, reveal next instead of advancing
+        if ((e.key === 'ArrowRight' || e.key === ' ') && hasUnrevealedItems()) {
+          revealNext(slides[current]);
+        } else {
+          goTo(current + 1);
+        }
+        break;
+      case 'ArrowLeft': case 'ArrowUp':
+        e.preventDefault(); goTo(current - 1); break;
+      case 'Home': goTo(0); break;
+      case 'End': goTo(total - 1); break;
+    }
+  });
+
+  // Click nav (left/right halves)
+  deck.addEventListener('click', e => {
+    if (overviewMode) {
+      const sl = e.target.closest('.slide');
+      if (sl) {
+        current = parseInt(sl.dataset.index);
+        toggleOverview();
+      }
+      return;
+    }
+    // Don't navigate if clicking interactive elements
+    if (e.target.closest('a, button, .mermaid')) return;
+    const x = e.clientX / window.innerWidth;
+    if (x > 0.5) goTo(current + 1);
+    else goTo(current - 1);
+  });
+
+  // Help overlay click-to-close
+  document.getElementById('help-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('help-overlay') ||
+        e.target.closest('.help-content'))
+      document.getElementById('help-overlay').classList.remove('visible');
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  deck.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  deck.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  });
+
+  // Mouse-wheel / trackpad scroll navigation (debounced)
+  let _wheelLock = false;
+  document.addEventListener('wheel', e => {
+    if (overviewMode || searchOverlay.classList.contains('visible')) return;
+    if (_wheelLock) return;
+    _wheelLock = true;
+    setTimeout(() => { _wheelLock = false; }, 600);
+    if (e.deltaY > 0) {
+      if (hasUnrevealedItems()) revealNext(slides[current]);
+      else goTo(current + 1);
+    } else {
+      goTo(current - 1);
+    }
+  }, { passive: true });
+
+  // Nav arrow click handlers
+  document.getElementById('nav-left').addEventListener('click', e => { e.stopPropagation(); goTo(current - 1); });
+  document.getElementById('nav-right').addEventListener('click', e => { e.stopPropagation(); goTo(current + 1); });
+
+  // Build dot navigation
+  const dotNav = document.getElementById('dot-nav');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('data-tippy-content', 'Slide ' + (i + 1));
+    dot.addEventListener('click', e => { e.stopPropagation(); goTo(i); });
+    dotNav.appendChild(dot);
+  });
+
+  // Help hint button
+  document.getElementById('help-hint').addEventListener('click', e => { e.stopPropagation(); toggleHelp(); });
+
+  // ── Annotations (localStorage) ────────────────────────────
+
+  function saveAnno() {
+    const txt = document.getElementById('anno-textarea').value.trim();
+    const key = String(current);
+    if (txt) annoData[key] = txt;
+    else delete annoData[key];
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(annoData)); } catch(e) {}
+    updateAnnoUI();
+  }
+
+  function updateAnnoUI() {
+    const count = Object.keys(annoData).length;
+    document.getElementById('anno-count').textContent = count + ' slide' + (count !== 1 ? 's' : '') + ' annotated';
+    document.getElementById('anno-saved').textContent = '';
+    // Update dot indicators
+    document.querySelectorAll('.dot-nav .dot').forEach((d, i) => {
+      d.classList.toggle('has-note', !!annoData[String(i)]);
+    });
+    // Update toggle button
+    document.getElementById('anno-toggle').classList.toggle('has-notes', count > 0);
+  }
+
+  function toggleAnnotations() {
+    annoVisible = !annoVisible;
+    document.getElementById('anno-panel').classList.toggle('visible', annoVisible);
+    if (annoVisible) {
+      loadAnnoForSlide();
+      document.getElementById('anno-textarea').focus();
+    }
+  }
+
+  // Auto-save on typing (debounced)
+  let annoTimer = null;
+  document.getElementById('anno-textarea').addEventListener('input', () => {
+    clearTimeout(annoTimer);
+    document.getElementById('anno-saved').textContent = '';
+    annoTimer = setTimeout(() => {
+      saveAnno();
+      document.getElementById('anno-saved').textContent = '✓ Saved';
+      document.getElementById('anno-saved').className = 'saved';
+    }, 400);
+  });
+
+  // Prevent keyboard nav when typing in annotation
+  document.getElementById('anno-textarea').addEventListener('keydown', e => {
+    e.stopPropagation();
+  });
+
+  // Toggle button
+  document.getElementById('anno-toggle').addEventListener('click', e => {
+    e.stopPropagation(); toggleAnnotations();
+  });
+
+  // Export: download as JSON
+  document.getElementById('anno-export').addEventListener('click', e => {
+    e.stopPropagation();
+    const payload = { title: TITLE, exportedAt: new Date().toISOString(), notes: annoData };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = TITLE.replace(/[^a-zA-Z0-9]/g, '_') + '_notes.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Import: load from JSON file
+  document.getElementById('anno-import').addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('anno-file-input').click();
+  });
+  document.getElementById('anno-file-input').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (data.notes && typeof data.notes === 'object') {
+          annoData = data.notes;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(annoData)); } catch(e) {}
+          loadAnnoForSlide();
+          updateAnnoUI();
+          document.getElementById('anno-saved').textContent = '✓ Imported ' + Object.keys(annoData).length + ' notes';
+          document.getElementById('anno-saved').className = 'saved';
+        }
+      } catch(err) { alert('Invalid JSON file'); }
+    };
+    reader.readAsText(file);
+    e.target.value = ''; // reset so same file can be re-imported
+  });
+
+  // Clear current slide note
+  document.getElementById('anno-clear').addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('anno-textarea').value = '';
+    saveAnno();
+    document.getElementById('anno-saved').textContent = '✓ Cleared';
+  });
+
+  // Init Tippy.js tooltips
+  if (typeof tippy !== 'undefined') {
+    tippy('[data-tippy-content]', {
+      animation: 'scale', placement: 'top', arrow: true,
+      delay: [200, 0], duration: [200, 150]
+    });
+  }
+
+  // Initial annotation UI state
+  updateAnnoUI();
+
+  // Hash-based starting slide
+  const hash = parseInt(location.hash.slice(1));
+  goTo(hash > 0 && hash <= total ? hash - 1 : 0);
+})();
+</script>
+</body>
+</html>

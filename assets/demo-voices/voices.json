@@ -1,0 +1,70 @@
+{
+  "voices": [
+    {
+      "id": "heart",
+      "name": "Heart",
+      "file": "heart.wav",
+      "gender": "female",
+      "accent": "American",
+      "description": "Clear, friendly explainer. Default host.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    },
+    {
+      "id": "michael",
+      "name": "Michael",
+      "file": "michael.wav",
+      "gender": "male",
+      "accent": "American",
+      "description": "Calm, curious. Default guest.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    },
+    {
+      "id": "emma",
+      "name": "Emma",
+      "file": "emma.wav",
+      "gender": "female",
+      "accent": "British",
+      "description": "Warm and measured.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    },
+    {
+      "id": "bella",
+      "name": "Bella",
+      "file": "bella.wav",
+      "gender": "female",
+      "accent": "American",
+      "description": "Bright and lively.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    },
+    {
+      "id": "george",
+      "name": "George",
+      "file": "george.wav",
+      "gender": "male",
+      "accent": "British",
+      "description": "Deep and steady.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    },
+    {
+      "id": "eric",
+      "name": "Eric",
+      "file": "eric.wav",
+      "gender": "male",
+      "accent": "American",
+      "description": "Direct and energetic.",
+      "expression": 0.8,
+      "cfg": 0.3,
+      "kind": "synthetic"
+    }
+  ]
+}

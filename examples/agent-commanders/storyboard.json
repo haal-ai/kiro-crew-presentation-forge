@@ -1,0 +1,98 @@
+[
+  {
+    "slide": 1,
+    "message": "One place to direct and review several AI work sessions.",
+    "relationship": "definition",
+    "composition": "editorial-cover",
+    "focus": "Agent Commanders",
+    "adjacent_contrast": "Open with large type and an asymmetric colour field."
+  },
+  {
+    "slide": 2,
+    "message": "The person moves from directing each action to supervising an objective.",
+    "relationship": "comparison",
+    "composition": "attention-shift",
+    "focus": "From steps to objectives",
+    "adjacent_contrast": "Move from an editorial cover to a diagram of responsibility."
+  },
+  {
+    "slide": 3,
+    "message": "Sessions, capabilities and retained results need a common operational view.",
+    "relationship": "containment",
+    "composition": "layered-workspace",
+    "focus": "The workspace connects the work",
+    "adjacent_contrast": "Expand from one assignment into a full architectural map."
+  },
+  {
+    "slide": 4,
+    "message": "A bounded task ends with evidence and human acceptance.",
+    "relationship": "sequence",
+    "composition": "worked-example",
+    "focus": "A reported defect becomes a reviewable change",
+    "adjacent_contrast": "Narrow the architecture into one concrete example, with a vertical reading route."
+  },
+  {
+    "slide": 5,
+    "message": "Coordination adds tracked assignments, worker reports and acceptance.",
+    "relationship": "dependency",
+    "composition": "coordination-lanes",
+    "focus": "Parallel work and coordinated work differ",
+    "adjacent_contrast": "Use two open lanes, with dependencies visible rather than comparison cards."
+  },
+  {
+    "slide": 6,
+    "message": "Continuity depends on retaining the right information under clear ownership.",
+    "relationship": "distinction",
+    "composition": "typographic-triptych",
+    "focus": "History, memory and knowledge are different",
+    "adjacent_contrast": "Pause the connected diagrams with a quiet typographic explanation."
+  },
+  {
+    "slide": 7,
+    "message": "A useful artifact remains reviewable, versioned and reusable.",
+    "relationship": "artifact-lifecycle",
+    "composition": "artifact-closeup",
+    "focus": "A result should outlive its conversation",
+    "adjacent_contrast": "Change scale to a single document, with an open reading route beside it."
+  },
+  {
+    "slide": 8,
+    "message": "Schedules and execution limits must remain connected to user oversight.",
+    "relationship": "feedback",
+    "composition": "oversight-orbit",
+    "focus": "Ongoing work needs visible supervision",
+    "adjacent_contrast": "Use a large spatial cycle to make feedback and intervention explicit."
+  },
+  {
+    "slide": 9,
+    "message": "Tools and applications connect sources to reviewable outputs.",
+    "relationship": "transformation",
+    "composition": "integration-bridge",
+    "focus": "Connect company context to usable delivery",
+    "adjacent_contrast": "Straighten the loop into a wide open input-to-output architecture."
+  },
+  {
+    "slide": 10,
+    "message": "Locally operated software can still transmit context to an external model.",
+    "relationship": "ownership",
+    "composition": "ownership-boundaries",
+    "focus": "Execution and model processing are separate",
+    "adjacent_contrast": "Expand the pipeline into an ownership map with a visible external boundary."
+  },
+  {
+    "slide": 11,
+    "message": "Permission settings must be backed by effective enforcement.",
+    "relationship": "constraints",
+    "composition": "statement-with-conditions",
+    "focus": "Authority has limits",
+    "adjacent_contrast": "Use a strong colour field and a sparse statement after the detailed architecture."
+  },
+  {
+    "slide": 12,
+    "message": "A fair pilot uses the same task and acceptance criteria, with control checks.",
+    "relationship": "decision",
+    "composition": "decision-close",
+    "focus": "Evaluate delivery before choosing a product",
+    "adjacent_contrast": "Close with a quiet decision and a measurement framework, not another icon grid."
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "name": "presentation-forge",
+  "version": "0.5.3",
+  "displayName": "Presentation Forge",
+  "description": "Create narrated presentations and podcasts, explain real applications, and turn research or screen recordings into clear videos. Create a podcast turns a topic, documents, web pages or project folders into an interview or a discussion with one to four people, using local voices or your own voice. Explain a demo records an actual journey through Kiro Crew, a Crew app, or another accessible web application, with optional source-code evidence and local Heart/Michael narration. Proof of concept; further work is required before production use.",
+  "author": "Presentation Forge contributors",
+  "tags": [
+    "application-demo",
+    "walkthrough",
+    "presentation",
+    "audio",
+    "voice-cloning",
+    "podcast",
+    "narration",
+    "video",
+    "playwright",
+    "source-code",
+    "html",
+    "pptx",
+    "research",
+    "screen-recording"
+  ],
+  "highlights": [
+    "Create a podcast: one to four people, as an interview with a host or as a discussion, written from your topic, documents, web pages or project folders.",
+    "Local voices: Heart and Michael by default, four more voices to vary, and your own voice recorded or uploaded in the app.",
+    "Checked speech: every sentence is turned back into text and compared with the script; missing words, stalls and repeats are spoken again.",
+    "Explain a demo: show a real application journey with continuous Playwright video capture and actual clicks.",
+    "Source-aware explanations: optionally read the application source to explain confirmed behavior; source files remain read only.",
+    "Expressive local demo narration: Heart explains and Michael asks questions, with expression from 0.8 to 1.0 and pauses to observe each step.",
+    "Complete demo outputs: MP4 video, captions, readable script, and the executed demonstration plan.",
+    "Background demo jobs: follow inspection, planning, narration and recording progress inside Presentation Forge.",
+    "Narrated presentations: turn a brief, documents, repositories or links into browser HTML, editable PowerPoint and MP4.",
+    "Research with sources: build presentation decks from YouTube captions or podcast transcripts.",
+    "Re-voice existing recordings: improve spoken English and align replacement narration with the recorded screens.",
+    "Presentation visuals: diagrams, charts, themes and editable PowerPoint titles, text, tables and shapes.",
+    "Proof of concept: demonstrated locally, with further work needed before production deployment."
+  ],
+  "defaultEnabled": false,
+  "iconUrl": "/app-assets/presentation-forge/icon.svg",
+  "useCases": [
+    "Turn meeting notes or a debrief into a short podcast where a host asks the questions and you answer in your own voice.",
+    "Make a discussion between two to four people, each with a specialty, about a document, a web page or a code project.",
+    "Explain how to complete a task in Kiro Crew or a Crew app, using a real recorded journey rather than invented product screens.",
+    "Create a feature walkthrough or onboarding video for an accessible web application; add its source folder when you want more grounded explanations.",
+    "Show a learning journey through TrainCast, with Heart explaining and Michael asking questions, plus captions and a script.",
+    "Turn a topic, brief, documents, repository or links into a narrated presentation for review, delivery or sharing.",
+    "Summarize themes and claims from YouTube videos or podcasts in a presentation that cites the original sources.",
+    "Improve an existing spoken screen recording while keeping the narration aligned with the visible actions."
+  ],
+  "configuration": [
+    "Create a podcast: give a topic (spoken or typed) and optionally documents, web pages or project folders. Choose 1 to 4 people, the format, the length and a voice and specialty for each person.",
+    "Add your own voice: read the text shown in the app for 20 to 40 seconds, or upload a recording, and confirm it is your voice or that you have permission. Personal voices stay on your computer.",
+    "Podcasts use the same local runtime as Explain a demo (Apple Silicon Mac and FFmpeg). The first podcast also downloads the Whisper speech checker, about 0.5 GB, once.",
+    "Explain a demo: enter the application address, dictate or type what to demonstrate, and optionally select its source folder. Set the approximate duration and voice expression; the minimum expression is 0.8.",
+    "Choose Prepare local voice and browser once. Local Chatterbox demo narration currently requires an Apple Silicon Mac and FFmpeg. The setup reuses cached models and installed Chrome when available.",
+    "For an application that needs a login, choose Sign in to the demo application, sign in normally, then close that dedicated browser window before recording.",
+    "The demo workflow runs in the background and produces MP4, captions, script and plan. Application access and any required login must be available; source code is optional and read only.",
+    "Presentation narration and the existing re-voice workflow use their configured online neural voices. Local Chatterbox narration is currently provided by Explain a demo.",
+    "Video exports need FFmpeg. Re-voicing existing recordings and podcasts without transcripts may also require a one-time local Whisper installation."
+  ],
+  "permissions": {
+    "api": [
+      "/api/apps/presentation-forge",
+      "/api/apps/presentation-forge/*",
+      "/api/chat",
+      "/api/chat/*"
+    ],
+    "mcpTools": [
+      "execute_bash",
+      "read",
+      "write",
+      "glob",
+      "grep",
+      "web_search",
+      "web_fetch"
+    ],
+    "storage": true,
+    "network": true,
+    "spawn": true
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      {
+        "route": "/presentation-forge",
+        "label": "Presentation Forge",
+        "iconUrl": "icon.svg"
+      }
+    ]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes",
+      "on_shutdown": "backend.routes:shutdown"
+    }
+  },
+  "agents": [
+    "agents/presentation-forge.json",
+    "agents/presentation-forge-demo.json",
+    "agents/presentation-forge-podcast.json",
+    "agents/presentation-forge-wording.json"
+  ],
+  "skills": [
+    "skills/presentation-forge-toolkit"
+  ],
+  "setup": {
+    "onInstall": "scripts/install.sh",
+    "onUninstall": "scripts/uninstall.sh"
+  },
+  "dependencies": {
+    "optionalCommands": [
+      "ffmpeg"
+    ]
+  },
+  "platform": {
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ]
+  },
+  "license": "Proprietary"
+}

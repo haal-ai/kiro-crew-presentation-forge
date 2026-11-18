@@ -1,0 +1,79 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "HTML Workflow Example",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "PoC",
+  "confidentiality": "Internal",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "HTML Workflow",
+      "subtitle": "Use the browser as the primary editing and review loop",
+      "badge": "fastest iteration path"
+    },
+    {
+      "layout": "agenda",
+      "title": "Why HTML first",
+      "items": [
+        {"label": "Speed", "sublabel": "render, inspect, fix, repeat"},
+        {"label": "Interaction", "sublabel": "notes, search, fullscreen, theme switch"},
+        {"label": "Decision quality", "sublabel": "cut repetition before packaging"}
+      ]
+    },
+    {
+      "layout": "section",
+      "title": "HTML is the working surface",
+      "subtitle": "It should absorb most of the iteration cost"
+    },
+    {
+      "layout": "image_text",
+      "title": "Start with one renderable draft",
+      "subtitle": "A deck does not need narration or polish to be useful on day one",
+      "image": "../../.assets/images/story-map.svg",
+      "image_side": "left",
+      "body": "The first HTML render is a thinking tool. Use it to find weak titles, overloaded slides, and bad layout choices while changes are still cheap.",
+      "bullets": [
+        "render often",
+        "fix message order before style",
+        "delete duplicate ideas aggressively"
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "The browser loop is short on purpose",
+      "steps": [
+        {"label": "Draft JSON", "bullets": ["content", "layout choice"]},
+        {"label": "Render HTML", "bullets": ["theme", "open in browser"]},
+        {"label": "Revise", "bullets": ["titles", "density", "sequence"]}
+      ],
+      "body": "If the deck still changes structurally, stay in HTML."
+    },
+    {
+      "layout": "key_points",
+      "title": "HTML review gives you the platform features that matter earliest",
+      "points": [
+        {"title": "Theme cycling", "text": "Stress-test legibility before anyone sees the deck.", "icon_file": "design"},
+        {"title": "Search and overview", "text": "Catch weak naming and repeated ideas quickly.", "icon_file": "explore-innovate"},
+        {"title": "Speaker notes", "text": "Capture intent without committing to narration yet.", "icon_file": "documentation-paper"}
+      ]
+    },
+    {
+      "layout": "checklist",
+      "title": "Leave HTML only when these are true",
+      "items": [
+        {"status": "done", "label": "slide order feels stable"},
+        {"status": "done", "label": "layout choices are deliberate"},
+        {"status": "done", "label": "titles state the message"},
+        {"status": "todo", "label": "narration is ready, if needed"},
+        {"status": "todo", "label": "PPTX handoff is requested"}
+      ]
+    },
+    {
+      "layout": "title",
+      "title": "HTML first",
+      "subtitle": "Use the fast loop to improve the thinking, not just the file format."
+    }
+  ]
+}

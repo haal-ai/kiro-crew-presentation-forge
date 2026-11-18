@@ -1,0 +1,648 @@
+{
+  "$schema": "../../deck.schema.json",
+  "title": "Layout & Effects Guide",
+  "subtitle": "Every layout demonstrated — with live effects",
+  "company": "HaaL-ai",
+  "author": "contributors",
+  "confidentiality": "Confidential",
+  "date": "2026-04-17",
+  "narrator": {
+    "persona": "an enthusiastic engineer showing off what they built — proud, playful, technically precise",
+    "tone": "energetic, witty, occasionally self-aware, never robotic",
+    "pacing": "punchy opening sentence, then settle into a rhythm — pause after key names",
+    "language": "en",
+    "avoid": [
+      "bullet point one",
+      "as you can see",
+      "this slide shows",
+      "moving on",
+      "let us now"
+    ]
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Layout & Effects Guide",
+      "subtitle": "A walkthrough of every layout and every interactive effect",
+      "badge": "Reference Deck",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "notes": "Navigate with → or Space. Press / to search slides, T for a timer, N for speaker notes, F for fullscreen.",
+      "narration": "Welcome. What you're about to see is not a presentation about presentations — well, okay, it is, but bear with me. This is a living reference deck that demonstrates every single layout and every interactive effect the renderer supports. Think of it as the test suite you can actually watch. Hit the right arrow — or just press Space — to move through the slides. Hit the slash key whenever you want to jump to a specific topic. And if you want to hear me talk through each slide automatically, hit that microphone button at the bottom. Let's go."
+    },
+    {
+      "layout": "agenda",
+      "title": "What's Inside",
+      "two_col": true,
+      "items": [
+        {
+          "label": "Basic Text Layouts",
+          "sublabel": "bullets · two_column · comparison · table · timeline · quote"
+        },
+        {
+          "label": "Visual Layouts",
+          "sublabel": "key_points · icon_grid · icon_flow"
+        },
+        {
+          "label": "Explanation Layouts",
+          "sublabel": "explain_split · diagram"
+        },
+        {
+          "label": "Content Blocks",
+          "sublabel": "stats · step_by_step · code_snippet · checklist"
+        },
+        {
+          "label": "People & Media",
+          "sublabel": "image_text · person_grid"
+        },
+        {
+          "label": "Navigation",
+          "sublabel": "agenda · section · title"
+        },
+        {
+          "label": "Interactive Effects",
+          "sublabel": "reveal · counters · zoom · tooltips · search · timer"
+        }
+      ],
+      "narration": "Right, so what are we covering? Seven categories. Basics first — bullets, columns, comparisons, tables, timelines, quotes. Then we move into visual layouts with icon grids and flows. Then the explainer layouts, the data blocks, and finally the interactive tricks — reveal animations, animated counters, diagram zoom, hover tooltips, a live search, and a presenter timer. That's the full toolkit. By the end of this deck you'll know exactly which layout to reach for and how to wire it up."
+    },
+    {
+      "layout": "section",
+      "title": "Basic Text Layouts",
+      "subtitle": "bullets · two_column · comparison · table · timeline · quote",
+      "narration": "First up — the basics. The layouts that carry ninety percent of any real presentation. Bullets for lists, two columns when you're comparing ideas side by side, a comparison layout for proper pros-and-cons debates, a table when you need a grid, a timeline for anything that moves through time or phases, and a quote when one voice deserves the whole screen. Simple ingredients. But how you combine them is where the craft is."
+    },
+    {
+      "layout": "bullets",
+      "title": "Bullets — scannable point lists",
+      "bullets": [
+        "The most versatile layout. Use for talking points, summaries, or any list.",
+        "Plain strings render as simple list items.",
+        {
+          "text": "Objects can carry a tooltip — hover over this bullet →",
+          "tooltip": "This tooltip text appears on hover. Add a tooltip key to any bullet object for supplemental context."
+        },
+        "A callout box can appear below the list — great for key warnings or takeaways.",
+        "Add side_visual with Mermaid code to show a diagram alongside the list."
+      ],
+      "callout": "💡 When to use: talking points, meeting agendas, summaries. Limit to 5–7 items for readability.",
+      "notes": "Bullets is the default fallback layout. Any unknown layout name renders as bullets.",
+      "narration": "Every presentation needs a workhorse layout, and bullets is exactly that. It's the one that shows up when nothing more specific fits — the default fallback for any layout name the renderer doesn't recognize. But don't underestimate it. You can attach a tooltip to any individual item — hover over the third bullet on this slide right now and see what happens. You can drop a callout box below the list for the one insight that the audience absolutely cannot miss. And if you need a diagram alongside? Put Mermaid code in the side_visual field and it renders right there in a second column. Simple. Reliable. The layout that's always there for you."
+    },
+    {
+      "layout": "two_column",
+      "title": "Two Column — parallel ideas side by side",
+      "left": {
+        "title": "When to Use",
+        "bullets": [
+          "Problem ↔ Solution pairing",
+          "Before ↔ After comparison",
+          "Concept ↔ Example structure",
+          "Feature ↔ Benefit breakdown"
+        ]
+      },
+      "right": {
+        "title": "Available Fields per Column",
+        "text": "Each column accepts title, text, bullets, and mermaid. Both columns render as equal-width cards.",
+        "bullets": [
+          "title — card heading",
+          "text — paragraph body",
+          "bullets — list items",
+          "mermaid — inline Mermaid diagram"
+        ]
+      },
+      "narration": "Some ideas refuse to exist alone. They only make sense next to something else — the problem beside the solution, the old approach beside the new one, the theory beside the example. Two column is built for exactly that. Each side is an independent card: its own title, a paragraph, a bullet list, or even an inline Mermaid diagram. Equal width, equal visual weight, no implied hierarchy between the two. Use it whenever you want the audience to hold two ideas simultaneously and compare them. Because sometimes the most powerful thing you can show is a contrast, held right next to each other."
+    },
+    {
+      "layout": "comparison",
+      "title": "Comparison — binary trade-off in two columns",
+      "left_title": "✓ Use Comparison When",
+      "right_title": "✗ Avoid It When",
+      "pros": [
+        "You have a clear two-sided debate",
+        "Audience must weigh two options",
+        "Design review or tool evaluation",
+        "Architecture trade-off discussion"
+      ],
+      "cons": [
+        "You have more than two dimensions",
+        "One side is clearly dominant",
+        "Items need more than a short phrase",
+        "You want a positive-only list"
+      ],
+      "narration": "Comparison is the confrontational sibling of two_column. Where two_column presents parallel ideas neutrally, comparison picks sides. You get a green left column with check marks and a red right column with crosses, and there's no pretending both options are equal. Use it for genuine debates — design reviews, architecture decisions, tool evaluations. But know when to stop. If one side clearly wins, comparison creates false balance. If you have more than two dimensions, a table does more work. Comparison is a scalpel, not a hammer. Reach for it when the debate is real, not when you're looking for permission to confirm what you already decided."
+    },
+    {
+      "layout": "table",
+      "title": "Table — structured multi-column data",
+      "headers": [
+        "Layout",
+        "Best For",
+        "Key Fields",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "bullets",
+          "Talking points",
+          "bullets[], callout",
+          "tooltip on item"
+        ],
+        [
+          "two_column",
+          "Side-by-side ideas",
+          "left{}, right{}",
+          "—"
+        ],
+        [
+          "comparison",
+          "Pros vs cons",
+          "pros[], cons[]",
+          "—"
+        ],
+        [
+          "table",
+          "Grid / reference data",
+          "headers[], rows[]",
+          "—"
+        ],
+        [
+          "timeline",
+          "Phases / roadmap",
+          "phases[]",
+          "—"
+        ],
+        [
+          "quote",
+          "Memorable statement",
+          "text, attribution",
+          "—"
+        ]
+      ],
+      "narration": "When you have more than two things to compare across more than two dimensions, you need an actual table, not a metaphorical one. This one maps six layouts against their best use case, their key fields, and their interactive effects. Tables are the most information-dense layout in the toolkit, which is both their strength and their limit. One rule: if any cell needs more than a short phrase to make its point, you've hit the ceiling of what a table can communicate cleanly. At that point, split the slide or reach for the explain_split layout instead. Keep it scannable, keep it honest."
+    },
+    {
+      "layout": "timeline",
+      "title": "Timeline — phases, plans, roadmaps",
+      "phases": [
+        {
+          "name": "Design",
+          "time": "Week 1–2",
+          "items": [
+            "Define layout catalogue",
+            "Sketch JSON schema",
+            "Pick accent colours"
+          ]
+        },
+        {
+          "name": "Implement",
+          "time": "Week 3–4",
+          "items": [
+            "Build Python renderers",
+            "Write CSS + JS layer",
+            "Wire interactive effects"
+          ]
+        },
+        {
+          "name": "Test",
+          "time": "Week 5",
+          "items": [
+            "Render all 20 layouts",
+            "Cross-browser check",
+            "Fix edge cases"
+          ]
+        },
+        {
+          "name": "Ship",
+          "time": "Week 6",
+          "items": [
+            "Render reference deck",
+            "Write documentation",
+            "Demo to team"
+          ]
+        }
+      ],
+      "narration": "Every project has a story, and the timeline layout tells it visually. Four phases here: design, implementation, testing, and ship. Each phase gets its own colour from the accent palette, its own time label, and its own list of deliverables. The alternating colours give the phases natural reading rhythm — your eye moves along the row without any extra visual guidance needed. Use it for roadmaps, project plans, historical milestones, or any content where sequence and time are the point. And if your phases don't have fixed dates yet, just leave the time field empty. It disappears cleanly. The layout adapts."
+    },
+    {
+      "layout": "quote",
+      "title": "Quote",
+      "text": "The best presentation layouts are the ones the audience never notices — they only remember the ideas.",
+      "attribution": "Layout & Effects Guide, 2026",
+      "narration": "Sometimes the most powerful slide is the quietest one. One idea. One voice. The entire screen devoted to a single thought. The quote layout gives you a giant opening quotation mark, centred text with room to breathe, and an attribution below. Strip out the bullets. Remove the diagrams. Clear the chrome. Just the idea, standing alone. Use it after a section where you want the audience to pause and sit with something. Use it to introduce a principle that everything else follows from. Use it when you have already said the most important thing and you want it to land, undiluted, in the silence that follows."
+    },
+    {
+      "layout": "section",
+      "title": "Visual Layouts",
+      "subtitle": "key_points · icon_grid · icon_flow · explain_split · diagram",
+      "narration": "Step up a level. Visual layouts are for when the content isn't a list — it's a system, a concept, a pipeline, a structure that would take paragraphs of prose to describe. Key points for card-based concept summaries. Icon grid and icon flow for pipeline and process diagrams. Explain split when every concept has both a short hook and a longer explanation sitting side by side. Diagram when you have an actual Mermaid graph that earns its screen space. Each of these layouts is built around making complex structure immediately scannable, without forcing your audience to read their way into understanding it."
+    },
+    {
+      "layout": "key_points",
+      "title": "Key Points — card grid with optional hover detail",
+      "points": [
+        {
+          "icon": "🎯",
+          "title": "Focused Cards",
+          "text": "Each point gets its own card — icon, title, and body text at a glance.",
+          "tooltip": "key_points is perfect when you have 2–4 concepts of equal importance. Each deserves a card of its own. Hover reveals the extra detail you're reading now."
+        },
+        {
+          "icon": "💬",
+          "title": "Hover Tooltips",
+          "text": "Add a tooltip key to show extra detail on hover — no screen clutter.",
+          "tooltip": "Tooltips are rendered via tippy.js. They appear on mouseenter and disappear on mouseleave. Use them for supplemental info that is true but not essential to scan."
+        },
+        {
+          "icon": "🔢",
+          "title": "Auto Grid",
+          "text": "Column count is computed automatically — up to 3 across, or use icon_file.",
+          "tooltip": "If you add an icon_file key pointing to an SVG in the icons/ folder, it renders a larger SVG icon instead of an emoji. Great for branded or technical icons."
+        }
+      ],
+      "narration": "Key points is what you reach for when you have two to four concepts of equal importance, each deserving more than a bullet — a visual anchor, a short title, a supporting sentence, and optionally a deeper detail on hover. The grid adapts automatically: one item fills the full width, three items split into three equal columns. And the tooltip is the secret weapon here. Try hovering over one of these cards right now. The extra context appears on demand, without cluttering the slide for everyone who already knows it. Information density delivered politely — the summary for everyone, the depth for those who want it."
+    },
+    {
+      "layout": "icon_grid",
+      "title": "Icon Grid — concept map or pipeline with SVG icons",
+      "items": [
+        {
+          "icon_file": "human",
+          "label": "Author",
+          "sublabels": [
+            "writes JSON"
+          ]
+        },
+        {
+          "icon_file": "logic",
+          "label": "Renderer",
+          "sublabels": [
+            "render_html.py"
+          ]
+        },
+        {
+          "icon_file": "document",
+          "label": "HTML Slide",
+          "sublabels": [
+            "standalone file"
+          ]
+        },
+        {
+          "icon_file": "users",
+          "label": "Audience",
+          "sublabels": [
+            "opens in browser"
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "label": "defines"
+        },
+        {
+          "label": "produces"
+        },
+        {
+          "label": "presents to"
+        }
+      ],
+      "caption": "Use icon_grid to map systems, actors, or pipeline steps. Add the arrows array to show relationships between items.",
+      "narration": "Icon grid is where a sequence of entities or concepts gets actual visual identities. Here you see the four actors in the presentation pipeline: an author who writes the JSON, a renderer that processes it, an HTML slide that gets produced, and an audience that experiences it. The arrows between them tell the story — defines, produces, presents to — so the whole system reads like a sentence. Use the bundled SVG icons for a polished look, or drop in emoji if you're moving fast. Either way, the grid aligns everything automatically. No positioning, no sizing, no manual spacing."
+    },
+    {
+      "layout": "icon_flow",
+      "title": "Icon Flow — two-row pipeline with hover tooltips",
+      "rows": [
+        {
+          "items": [
+            {
+              "icon_file": "human",
+              "label": "Author",
+              "sublabel": "writes JSON",
+              "tooltip": "The author writes slides as a JSON array. No HTML, CSS, or JS required."
+            },
+            {
+              "icon_file": "data-code-doc",
+              "label": "JSON Deck",
+              "sublabel": "slide definitions",
+              "tooltip": "A deck is a JSON file with a slides array. Each slide has a layout key plus layout-specific fields."
+            },
+            {
+              "icon_file": "logic",
+              "label": "Renderer",
+              "sublabel": "Python script",
+              "tooltip": "render_html.py reads the JSON and outputs a single self-contained HTML file with all CSS, JS, and icons embedded."
+            }
+          ],
+          "arrows": [
+            "creates",
+            "fed into"
+          ]
+        },
+        {
+          "items": [
+            {
+              "icon_file": "agent",
+              "label": "Browser",
+              "sublabel": "serves HTML",
+              "tooltip": "The output is a single .html file. Open it in Chrome, Firefox, or Edge — no server needed."
+            },
+            {
+              "icon_file": "llm",
+              "label": "Navigation",
+              "sublabel": "keyboard-driven",
+              "tooltip": "Arrow keys navigate slides. / searches, N toggles notes, T starts a timer, F goes fullscreen."
+            },
+            {
+              "icon_file": "users",
+              "label": "Audience",
+              "sublabel": "clear message",
+              "tooltip": "Each layout is optimised for a specific communication goal — the right layout gets the right idea across."
+            }
+          ],
+          "arrows": [
+            "delivers to",
+            "experienced by"
+          ]
+        }
+      ],
+      "caption": "Hover any icon to see its tooltip. icon_flow supports up to two rows connected by a down-arrow connector.",
+      "narration": "Icon flow takes icon grid one step further and adds directionality across multiple rows. Look at what's happening here. Row one flows left to right: the author creates a JSON deck, which feeds into the renderer. The flow hits the right edge, drops down, and row two reverses direction — the browser delivers the HTML, navigation happens, the audience receives the message. That snake pattern lets you show a longer pipeline without the slide feeling stretched or crowded. Hover any icon to read its tooltip. This is the layout for AI workflows, data pipelines, CI/CD processes — anything with a defined direction that benefits from a visual path."
+    },
+    {
+      "layout": "explain_split",
+      "title": "Explain Split — label + explanation paired rows",
+      "points": [
+        {
+          "icon": "📐",
+          "title": "Label Column",
+          "body": "The left card is compact — just an icon and a short title. It acts as the hook or keyword that anchors the row. Use it for the concept name or action verb."
+        },
+        {
+          "icon": "📖",
+          "title": "Explanation Column",
+          "body": "The right card is wider and holds the full explanation. Use it for definitions, how-it-works descriptions, trade-off reasoning, or a feature-benefit pair."
+        },
+        {
+          "icon": "🎨",
+          "title": "Visual Rhythm",
+          "body": "Rows alternate between the two accent colours, creating a natural reading cadence that guides the eye down the slide without extra separators."
+        },
+        {
+          "icon": "✅",
+          "title": "When to Use",
+          "body": "Feature-benefit pairs, concept definitions, FAQ-style slides, or any time you need parallel structure without building a full table."
+        }
+      ],
+      "narration": "Explain split is for when every concept has two parts: a short name that anchors it, and a real explanation that earns the reader's trust. The left column is the hook — compact, bold, just enough to label the idea. The right column is where you actually explain it. Full sentences, context, nuance. No bullet fragments. Look at the visual rhythm across the rows: each one alternates between the two accent colours. Your eye moves down the page naturally, one concept at a time, left hook then right explanation. Use it wherever a bullet list feels too shallow and a table feels too mechanical."
+    },
+    {
+      "layout": "diagram",
+      "title": "Diagram — Mermaid with hover tooltips & click-to-zoom",
+      "mermaid": "flowchart LR\n  A[JSON Deck] --> B[render_html.py]\n  B --> C[HTML File]\n  C --> D[Browser]\n  D --> E[Audience]\n  B --> F[Theme + Effects]\n  F --> C",
+      "tooltips": {
+        "JSON Deck": "Your presentation source — a flat JSON file with a slides array. No HTML or CSS needed.",
+        "render_html.py": "The Python renderer — reads JSON, applies the theme, and outputs a standalone HTML file.",
+        "HTML File": "A single self-contained file with all CSS, JS, icons, and theme embedded inline.",
+        "Browser": "Open in Chrome, Firefox, or Edge. All effects run client-side with no server.",
+        "Audience": "Navigates with arrow keys. Effects like search, timer, and zoom are all keyboard-accessible.",
+        "Theme + Effects": "Dark/light themes, six interactive effects, and Mermaid diagrams are all compiled in at build time."
+      },
+      "caption": "Hover any node to see its tooltip. Click anywhere on the diagram to expand it fullscreen.",
+      "notes": "The click-to-zoom effect is automatic for any diagram layout — no extra config needed. Mermaid tooltips require a tooltips object keyed by the exact node label.",
+      "narration": "Diagrams are where Mermaid earns its keep in this toolkit. Any diagram type works — flowcharts, sequence diagrams, Gantt charts, entity relationships, pie charts. But the diagram layout adds two things on top. Hover over any node in this diagram and a tooltip appears with a deeper explanation of what that node does. Click anywhere on the diagram and it expands to fill the entire screen — full-bleed Mermaid, right in the browser, no presenter mode required. For complex architectures and system flows, this is often the single most valuable slide in a technical presentation. The ability to zoom into the detail without losing the overview changes how you present."
+    },
+    {
+      "layout": "section",
+      "title": "Content Blocks",
+      "subtitle": "stats · step_by_step · code_snippet · checklist",
+      "narration": "Content blocks are the data-heavy layouts. Stats for when you have numbers that need to hit hard. Step by step for walking through a process one move at a time. Code snippet for when the code itself is the argument. And checklist for showing status — what's done, what's in progress, what's at risk, and what was deliberately descoped. These are the layouts that make a technical presentation feel credible. Real data. Real structure. Real code. No hand-waving."
+    },
+    {
+      "layout": "stats",
+      "title": "Stats — animated counters on slide entry",
+      "items": [
+        {
+          "value": "20",
+          "label": "Layouts Available",
+          "sublabel": "title, bullets, diagram…"
+        },
+        {
+          "value": "6",
+          "label": "Interactive Effects",
+          "sublabel": "reveal, counter, zoom…"
+        },
+        {
+          "value": "1",
+          "label": "Output File",
+          "sublabel": "100% self-contained HTML"
+        },
+        {
+          "value": "0",
+          "label": "Dependencies",
+          "sublabel": "works in any browser"
+        }
+      ],
+      "caption": "Numbers animate from 0 to their target value when the slide is entered using requestAnimationFrame.",
+      "notes": "Use stats for your strongest 3–4 metrics. Keep values short — pure integers animate best. Suffixes like % or × render directly without animation.",
+      "narration": "Nothing lands a headline like a big number. The stats layout gives four metrics the full-screen treatment they deserve — and watch what happened when you arrived at this slide. The numbers animated up from zero. Twenty layouts. Six interactive effects. One output file. Zero external dependencies. That last number is the one that matters most: the entire presentation — all CSS, all JavaScript, all icons, all themes — is embedded in a single HTML file. Open it anywhere, offline, in any browser, with no installation and no server. The animation only runs for pure integers, which is intentional. If your value has a percent sign or an X, the number is already doing the work."
+    },
+    {
+      "layout": "step_by_step",
+      "title": "Step by Step — numbered guide with progressive reveal",
+      "reveal": true,
+      "steps": [
+        {
+          "icon": "📝",
+          "title": "Write Your JSON",
+          "body": "Create a slides array. Each slide needs at minimum a layout key plus the layout-specific fields."
+        },
+        {
+          "icon": "🎨",
+          "title": "Choose a Theme",
+          "body": "Pass --theme dark for dark mode, or omit the flag for the default light theme."
+        },
+        {
+          "icon": "▶",
+          "title": "Run the Renderer",
+          "body": "python render_html.py your_deck.json -o output.html --open"
+        },
+        {
+          "icon": "✅",
+          "title": "Present",
+          "body": "Navigate with ← → arrow keys. Press N for notes, / for search, T for a timer, F for fullscreen."
+        }
+      ],
+      "notes": "This slide uses reveal: true. Press → to reveal each step one at a time. The first step appears automatically on slide entry.",
+      "narration": "This slide is going to make you participate. Press the right arrow. Step one appears: write your JSON. Press again: choose a theme. Again: run the renderer. One more: present. The reveal effect is controlled pacing — you decide when each step appears, so nobody reads ahead while you're still on step one. Four steps, zero ambiguity, nothing hidden. Use step by step for processes, installation guides, sequential decisions, or any content where order matters and you want to preserve the narrative tension of what comes next. The connector line between numbered circles is intentional too — it shows continuity without implying the steps overlap."
+    },
+    {
+      "layout": "code_snippet",
+      "title": "Code Snippet — highlighted code with line annotations",
+      "lang": "python",
+      "code": "LAYOUT_RENDERERS = {\n    \"title\":       _render_title,\n    \"bullets\":     _render_bullets,\n    \"diagram\":     _render_diagram,\n    \"stats\":       _render_stats,\n    \"step_by_step\": _render_step_by_step,\n    \"checklist\":   _render_checklist,\n    # ... 14 more layouts\n}\n\ndef build_slide(slide, num, theme):\n    layout   = slide.get(\"layout\", \"bullets\")\n    renderer = LAYOUT_RENDERERS.get(layout, _render_bullets)\n    return renderer(slide, num, theme)",
+      "annotations": [
+        {
+          "line": 1,
+          "text": "LAYOUT_RENDERERS maps each layout name to its Python renderer function."
+        },
+        {
+          "line": 11,
+          "text": "build_slide() looks up the renderer by name. Unknown layouts fall back to bullets."
+        }
+      ],
+      "caption": "Use code_snippet for code samples, CLI commands, config snippets, or API payloads. Lang is shown as a header label only — no syntax colouring library is required.",
+      "narration": "Here is the heart of the renderer in about fifteen lines of Python. The LAYOUT_RENDERERS dictionary maps every layout name to its render function. When a slide object arrives, build_slide looks up the right function by name. If the name is unknown, it falls back gracefully to the bullets renderer — no crash, no error, just a sensible default. The line annotations below the code block call out exactly which lines matter and why. Use code_snippet whenever the code is the argument: config files, CLI commands, API payloads, implementation details. No syntax colouring library is needed, which keeps the output entirely self-contained."
+    },
+    {
+      "layout": "checklist",
+      "title": "Checklist — status rows with progressive reveal",
+      "reveal": true,
+      "items": [
+        {
+          "status": "done",
+          "label": "Define all 20 layouts",
+          "detail": "catalogue complete"
+        },
+        {
+          "status": "done",
+          "label": "Implement Python renderers",
+          "detail": "all in LAYOUT_RENDERERS"
+        },
+        {
+          "status": "done",
+          "label": "Add 6 interactive effects",
+          "detail": "reveal, counter, zoom, search, timer, print"
+        },
+        {
+          "status": "warn",
+          "label": "Image hosting support",
+          "detail": "needs a public URL — no local paths"
+        },
+        {
+          "status": "todo",
+          "label": "Syntax highlighting library",
+          "detail": "planned for next version"
+        },
+        {
+          "status": "fail",
+          "label": "Server-side rendering",
+          "detail": "out of scope — client-only by design"
+        }
+      ],
+      "notes": "Status icons: done=✓ green, warn=⚠ amber, todo=○ grey, fail=✗ red. This slide uses reveal: true — items appear one at a time with →.",
+      "narration": "Here's the honest scorecard. This checklist also uses reveal — step through each item with the right arrow. Three green check marks: all twenty layouts built, six interactive effects shipped, renderers complete. Then an amber warning on image hosting — it requires a public URL since local paths don't resolve in a self-contained file. A grey to-do for syntax highlighting, planned for the next version. And a red fail on server-side rendering, worn with pride: this is a client-only system by design. The fail icon is not an apology. It's a decision, documented clearly in the slide where anyone can see it."
+    },
+    {
+      "layout": "section",
+      "title": "People & Media",
+      "subtitle": "image_text · person_grid",
+      "narration": "Two more layouts before we get to navigation. These are the human-facing ones. Image text for when a visual is doing half the communicative work — a screenshot, a chart, a photo of the actual thing. And person grid for putting faces and names to the people behind a project. Simple layouts, but they carry social weight that bullet points can't replicate. A well-placed team slide builds trust in a way a list of names simply cannot. These layouts exist because not everything worth communicating is a list."
+    },
+    {
+      "layout": "image_text",
+      "title": "Image Text — visual on one side, details on the other",
+      "image": "",
+      "image_side": "left",
+      "subtitle": "Fields & Usage",
+      "body": "Use image_text when a screenshot, diagram, chart, or photo provides context that words alone cannot. The image fills one half, the text fills the other.",
+      "bullets": [
+        "image — any public URL or data URI (empty = placeholder)",
+        "image_side — left or right (default: left)",
+        "subtitle — heading above the body text",
+        "body — paragraph description",
+        "bullets — list of details or features"
+      ],
+      "narration": "Image text is the layout for when the visual does the heavy lifting. A screenshot of the interface. A chart from your last experiment. A photo of the problem in the field. The image fills one half of the slide, your text fills the other — a subtitle as a heading, a body paragraph, an optional bullet list. The image defaults to the left side, but flip it to right if the visual reads better that way. One important caveat: the image needs a public URL or a data URI. Local file paths don't resolve in a self-contained HTML file. Host the image somewhere accessible, point the field at it, and it renders on the next reload."
+    },
+    {
+      "layout": "person_grid",
+      "title": "Person Grid — team or contributor showcase",
+      "cols": 4,
+      "people": [
+        {
+          "name": "Alice Martin",
+          "role": "Layout Designer",
+          "detail": "Defined all 20 layout schemas",
+          "email": "alice@example.com",
+          "github": "alice-martin"
+        },
+        {
+          "name": "Bob Chen",
+          "role": "Python Dev",
+          "detail": "Built render_html.py",
+          "email": "bob@example.com",
+          "github": "bobchen"
+        },
+        {
+          "name": "Claire Dubois",
+          "role": "CSS Engineer",
+          "detail": "Theme system + animations",
+          "github": "claire-d"
+        },
+        {
+          "name": "David Park",
+          "role": "JS Developer",
+          "detail": "Interactive effects layer",
+          "email": "david@example.com"
+        }
+      ],
+      "narration": "Photo is optional — omit the avatar field and a coloured initials badge appears instead. Each card also accepts an email address (rendered as a clickable mailto link) and a GitHub handle (links straight to their profile). No avatar URL required. Use the person grid for team slides, contributor credits, expert panels, or stakeholder introductions."
+    },
+    {
+      "layout": "section",
+      "title": "Navigation Layouts",
+      "subtitle": "title · section · agenda — the structural skeleton of any deck",
+      "narration": "All the content layouts are behind us. Now a quick look at the three layouts that give a deck its skeleton: title, section, and agenda. These aren't information layouts — they're orientation layouts. Your audience always needs to know where they are in the story. They need to know when one chapter ends and another begins. They need to see the map before they start the journey. These three layouts do exactly that, and knowing when and how to use each one is what separates a deck that guides from a deck that loses people halfway through."
+    },
+    {
+      "layout": "explain_split",
+      "title": "Navigation Layout Reference",
+      "points": [
+        {
+          "icon": "🏠",
+          "title": "title",
+          "body": "The cover slide. Fields: title, subtitle, badge, badge_color, badge_text_color, brand. Use exactly once as the first slide of the deck."
+        },
+        {
+          "icon": "📂",
+          "title": "section",
+          "body": "A chapter divider with a bold gradient background. Fields: title, subtitle. Use between topic groups to orient the audience and signal a change of subject."
+        },
+        {
+          "icon": "📋",
+          "title": "agenda",
+          "body": "A numbered list of items. Fields: items[] (each with label and sublabel), two_col for 6+ items. Use at the start and optionally as a mid-deck recap slide."
+        }
+      ],
+      "narration": "Three layouts, three structural roles. Title is the cover — use it exactly once, at the very start, as the first impression. Section is the chapter divider — a full-bleed gradient that signals unmistakably that the subject is changing. Agenda is the numbered roadmap — show it at the opening to set expectations, and consider repeating it mid-deck as a progress check-in. Notice that this slide itself uses explain_split, which feels appropriately self-referential. Each left card names the layout, and the right card tells you when and how to apply it. The medium demonstrating the message."
+    },
+    {
+      "layout": "bullets",
+      "title": "Interactive Effects — keyboard shortcuts & gestures",
+      "bullets": [
+        "→ / Space — next slide (or reveal next item when reveal:true is active)",
+        "← — previous slide",
+        "/ — open the slide search overlay — type to filter, Enter to jump",
+        "T — start / pause the presenter timer shown in the notes panel",
+        "N — toggle speaker notes panel (add a notes key to any slide)",
+        "F — toggle browser fullscreen",
+        "Click any Mermaid diagram — expands it fullscreen (click or Esc to close)",
+        "Hover any icon, bullet, key_point card, or icon_flow cell with a tooltip key",
+        "Add ?print to the URL — reveals all slides for browser print-to-PDF"
+      ],
+      "callout": "💡 All effects are pure client-side JavaScript — they work offline in any modern browser with no server required.",
+      "notes": "Demonstrate live: press / to search for a slide, T to start the timer, click the Mermaid diagram on the Diagram slide, and add ?print to the URL to see all 27 slides at once.",
+      "narration": "Before we close, here are all the keyboard shortcuts — because a presentation you can drive without looking at your hands is a completely different experience from one that needs a clicker and a script. Right arrow or space to advance. Left arrow to go back. Slash to open the search overlay: type any keyword and jump directly there. T to start the presenter timer in the notes panel. N to toggle the notes panel itself. F for fullscreen. Click any Mermaid diagram to zoom it full screen, Escape to close. Hover anything with a tooltip key for deeper detail. And add question-mark-print to the URL to reveal all slides simultaneously for browser print-to-PDF. All of this, client-side, offline, any browser."
+    },
+    {
+      "layout": "title",
+      "title": "That's All 20 Layouts",
+      "subtitle": "Use this deck as a hands-on reference whenever you start a new presentation",
+      "badge": "End of Reference Deck",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "narration": "Twenty layouts. Six interactive effects. Three themes. One self-contained HTML file. No dependencies, no server, no setup. This deck is your reference — bookmark it, use the slash key to search it, hand it to the next person who asks which layout they should reach for. The JSON is the documentation. The rendered file is the live demo. Together they cover every presentation scenario you're likely to face. Now close this deck, open a new JSON file, and go build something worth presenting."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "title": "productivity-tool",
+    "theme": "dark"
+  },
+  "company": "haal-ai",
+  "author": "Owner contributors",
+  "email": "owner.contributors@custom.com",
+  "maturity": "Ideation",
+  "date": "2026-04-17",
+  "valid_until": "2026-05-15",
+  "confidentiality": "internal",
+  "site": "",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "productivity-tool",
+      "subtitle": "AI-powered M365 & Atlassian productivity — from inbox triage to Confluence research",
+      "badge": "haal-ai · Ideation",
+      "badge_color": "#1e1b4b",
+      "badge_text_color": "#a5b4fc",
+      "brand": "Owner contributors · 2026",
+      "narration": "Welcome. This deck introduces productivity-tool, an AI-powered toolkit that connects Microsoft 365 and Atlassian services through a set of composable agent skills. The idea is simple: instead of switching between Outlook, Teams, Confluence and Jira all day, you talk to one agent and it handles the context-switching for you."
+    },
+    {
+      "layout": "bullets",
+      "title": "The problem: too many tools, too much context-switching",
+      "bullets": [
+        "Emails, Teams chats, Confluence pages and Jira tickets all live in separate places",
+        "Each tool has a different auth flow, API quirk and data model",
+        "Reading and acting on information requires jumping between 4+ apps",
+        "No single place to triage, research and produce outputs in one session"
+      ],
+      "callout": "💡 The cost is not the tools — it's the mental overhead of switching between them constantly.",
+      "narration": "The problem we're solving is not that these tools are bad. Outlook, Teams, Confluence and Jira are all fine individually. The cost is context-switching. By the time you've read an email, found the related Confluence page, checked the Jira ticket and come back to draft a reply, you've lost twenty minutes and three trains of thought. productivity-tool eliminates that loop."
+    },
+    {
+      "layout": "icon_flow",
+      "title": "One agent layer across all your services",
+      "icon_size": 72,
+      "rows": [
+        {
+          "items": [
+            {"label": "You", "icon_file": "human", "sublabel": "natural language"},
+            {"label": "Agent", "icon_file": "agent", "sublabel": "skill router"},
+            {"label": "LLM", "icon_file": "llm", "sublabel": "Claude / GPT"}
+          ],
+          "arrows": ["asks", "reasons with"]
+        },
+        {
+          "items": [
+            {"label": "Action", "icon_file": "document", "sublabel": "email · reply · article"},
+            {"label": "Logic", "icon_file": "logic", "sublabel": "triage · search · publish"},
+            {"label": "Services", "icon_file": "data-code-doc", "sublabel": "M365 · Atlassian"}
+          ],
+          "arrows": ["produces", "via"]
+        }
+      ],
+      "caption": "Skills are composable — chain triage → research → publish in one session",
+      "narration": "The architecture is a thin agent layer. You express an intent in natural language. The agent picks the right skill, calls an LLM for reasoning, and talks to the relevant API. The output is an action — a reply, a published article, a status report. You never touch the underlying API directly."
+    },
+    {
+      "layout": "section",
+      "title": "The Skills",
+      "subtitle": "14 composable capabilities · M365 · Atlassian · Presentations",
+      "narration": "Let's walk through the fourteen skills available today."
+    },
+    {
+      "layout": "table",
+      "title": "Microsoft 365 & SharePoint skills",
+      "headers": ["Skill", "Service", "What it does", "Key output"],
+      "rows": [
+        ["triage-outlook-email", "Outlook", "Read unread emails, score for action, present reply / task / flag / delete per message", "Inbox zero with every action verified"],
+        ["sync-teams-chat", "Teams", "Read, send, delete and analyse chat threads; sync full history via Graph API", "Message history + threaded analysis"],
+        ["brief-daily", "M365", "Morning or end-of-day catch-up: email triage + next 3 days of meetings + Teams watchlist digest", "Single-session daily brief"],
+        ["browse-sharepoint-site", "SharePoint", "Navigate site hierarchy, extract document tree, convert pages to Markdown, push content back", "Markdown export / page update"],
+        ["analyze-sharepoint-pptx", "SharePoint", "Download any PPTX from SharePoint, extract slide-by-slide content, cluster topics, flag open questions", "Structured slide analysis report"]
+      ],
+      "narration": "Five skills cover Microsoft 365 and SharePoint. Email triage scores every unread message and acts on it. Teams sync handles sending and analysis. The daily brief combines inbox, calendar and Teams into one catch-up session. SharePoint browse lets you navigate sites like a file system and export pages as Markdown. PPTX analysis downloads and unpacks any presentation shared on SharePoint."
+    },
+    {
+      "layout": "table",
+      "title": "Atlassian & research output skills",
+      "headers": ["Skill", "Service", "What it does", "Key output"],
+      "rows": [
+        ["research-confluence-topic", "Confluence", "Multi-query BM25 semantic search across embedded index; downloads cross-space pages; clusters by theme", "Clustered research report"],
+        ["publish-confluence-article", "Confluence", "Publish learning report + derived article to personal space; auto-creates parent; updates existing pages", "Two linked Confluence pages"],
+        ["manage-jira-issue", "Jira", "Read, create, update and transition issues; query backlogs; add comments via REST + MCP", "Issue state changes + comments"],
+        ["research-and-report", "Web", "Web search on any topic, synthesise current industry state, write findings into .olaf/studies/ file", "Populated study file"],
+        ["report-chat-status", "Teams", "Read all messages in a Teams chat; produce structured status.md with highlights and open questions; diff mode on re-run", "status.md · diff on update"],
+        ["tips-to-article", "Writing", "Turn a practitioner tip from .olaf/tips/ into one or more short publishable articles — one concept per post", "Draft article(s) in tips/drafts/"],
+        ["render-presentation-slide", "Slides", "JSON deck → self-contained HTML presentation with 20 layouts, dark/light/HC themes, narration, PDF/PPTX export", "This deck"]
+      ],
+      "narration": "Seven skills cover Atlassian and research output. The Confluence research skill is the most powerful — deep multi-query semantic search producing a clustered report. Publish-article handles the full Confluence workflow from Markdown to live page. Manage-Jira covers tickets end-to-end. The three output skills — research, report-chat, tips-to-article — each turn raw information into a structured artefact. And render-presentation-slide built this deck."
+    },
+    {
+      "layout": "section",
+      "title": "Knowledge Management",
+      "subtitle": "Capturing what the LLM can't figure out alone — so it gets it right next time",
+      "narration": "Beyond the skills themselves, the toolkit has a knowledge management layer. Its purpose is precise: it captures the places where a capable LLM would get something wrong, and surfaces those know-items to the agent before it makes the same mistake again."
+    },
+    {
+      "layout": "explain_split",
+      "title": "MCP knowledge server",
+      "points": [
+        {
+          "icon": "🔍",
+          "title": "BM25 search",
+          "body": "Domain-vocabulary BM25 search (rank_bm25.BM25Okapi) across all know-items. The agent calls search_knowledge() before writing any non-trivial code. Every retrieval is logged to retrieval_log.jsonl for usage analysis."
+        },
+        {
+          "icon": "📋",
+          "title": "10 curated know-items",
+          "body": "Five taxonomy categories: api-gotcha · tool-quirk · design-decision · pattern · anti-pattern. Each item has a 'Why the LLM fails here' section that names the exact failure mode — silent errors, undocumented APIs, repo-specific decisions."
+        },
+        {
+          "icon": "🔄",
+          "title": "Review routines",
+          "body": "Four cadences: --daily (items touched today, scope=user promotion flag), --weekly (zero-retrieval noise), --monthly (stale candidates with --mark-stale flag), --quarterly (full audit — distribution, top performers, promotion candidates)."
+        },
+        {
+          "icon": "🎯",
+          "title": "Creation gate",
+          "body": "A know-item is only written if a capable LLM would get it wrong without it. General knowledge the model already has does not belong here. Scope=repo stays local; scope=user syncs to /memories/ for cross-workspace persistence."
+        }
+      ],
+      "caption": "Integrated into GitHub Copilot and Kiro via MCP config — available to every agent session automatically",
+      "narration": "The knowledge server exposes four MCP tools: search_knowledge, get_know_item, create_know_item, and list_stale. BM25 ranking ensures domain vocabulary surfaces the right items. The creation gate is the discipline that keeps the store clean: if a capable LLM would solve it correctly on the first try, it does not belong here."
+    },
+    {
+      "layout": "section",
+      "title": "Authentication",
+      "subtitle": "How the toolkit handles tokens across every service",
+      "narration": "Authentication deserves its own section because it's the piece that makes everything else reliable."
+    },
+    {
+      "layout": "explain_split",
+      "title": "One auth manager, every service",
+      "points": [
+        {
+          "icon": "🔑",
+          "title": "auth_manager.py",
+          "body": "Central library in productivity-lib/lib/. Manages token acquisition, refresh and storage for all services — Outlook, Graph, SharePoint, Teams, GitHub."
+        },
+        {
+          "icon": "🌐",
+          "title": "Browser-based SSO",
+          "body": "Each skill's probe script opens a browser login flow. Tokens are cached locally. On expiry, the probe re-runs automatically — the agent never fails silently."
+        },
+        {
+          "icon": "⚠️",
+          "title": "Outlook ≠ Graph",
+          "body": "One key rule: outlook.office.com/api/v2.0 uses the Outlook token; graph.microsoft.com uses the Graph token. Mixing them causes silent 401s."
+        },
+        {
+          "icon": "🕐",
+          "title": "Paris timezone",
+          "body": "All Outlook times are UTC. The toolkit always converts to Europe/Paris (UTC+2 CEDT). A 'today' filter means T22:00:00Z of the previous day."
+        }
+      ],
+      "narration": "The auth manager is a shared library that all skills import. It handles OAuth token flow, caching and refresh. There are two separate token namespaces — Outlook REST and Microsoft Graph — and mixing them produces silent wrong results. The Paris timezone rule exists because the user is in CEDT and all API dates come back in UTC."
+    },
+    {
+      "layout": "section",
+      "title": "How to Use It",
+      "subtitle": "Running skills · Adding logos · Extending the toolkit",
+      "narration": "Let's cover the practical usage."
+    },
+    {
+      "layout": "step_by_step",
+      "title": "Running a skill end to end",
+      "two_col": true,
+      "steps": [
+        {
+          "title": "Authenticate once per service",
+          "body": "Run the skill's probe script (e.g. outlook_probe.py). A browser window opens, you complete SSO, and the token is cached locally. Every subsequent call reuses the cache — no re-login needed until expiry.",
+          "icon": "1️⃣"
+        },
+        {
+          "title": "Invoke via the agent in plain language",
+          "body": "Tell Copilot, Claude or Kiro what you need: 'triage my inbox', 'research topic X in Confluence', 'publish to my personal space'. The agent reads the SKILL.md, loads the right tool, and calls the API.",
+          "icon": "2️⃣"
+        },
+        {
+          "title": "Review options and act",
+          "body": "For action skills (triage, manage-jira), the agent presents a decision menu per item — reply / task / flag / skip / delete. Your choice is executed immediately and a follow-up GET confirms the operation succeeded.",
+          "icon": "3️⃣"
+        },
+        {
+          "title": "Chain skills across services",
+          "body": "Auth is shared across all skills. After researching a topic in Confluence you can immediately publish the article — no re-login, no copy-paste between tools. The output of one skill becomes the input to the next.",
+          "icon": "4️⃣"
+        }
+      ],
+      "narration": "Using a skill is four steps: authenticate once with the probe script, invoke via the agent in plain language, review options and act, then chain across services if needed. The shared auth layer and file workspace make chaining seamless — research a Confluence topic and publish the article in the same session."
+    },
+    {
+      "layout": "two_column",
+      "title": "Skill naming convention & folder structure",
+      "left": {
+        "title": "Naming: verb-entity-component",
+        "bullets": [
+          "verb: triage · browse · analyze · render · sync · research · manage · publish",
+          "entity: outlook · sharepoint · confluence · teams · presentation",
+          "component: email · site · pptx · topic · issue · slide",
+          "Example: triage-outlook-email ✓",
+          "Never: outlook-email-triage ✗"
+        ]
+      },
+      "right": {
+        "title": "Each skill folder contains",
+        "bullets": [
+          "SKILL.md — instructions loaded by the agent",
+          "tools/ — Python scripts (probe, main tool, helpers)",
+          "output/ — generated files land here",
+          "No script duplication with old domain folders"
+        ]
+      },
+      "narration": "Skills follow a strict naming convention: verb, then entity, then component, all in kebab-case. The verb comes first so skills sort logically by action. Inside each skill folder you'll find a SKILL.md the agent reads, a tools directory with the Python scripts, and an output directory."
+    },
+    {
+      "layout": "checklist",
+      "title": "What's working today",
+      "two_col": true,
+      "items": [
+        {"status": "done", "label": "triage-outlook-email", "detail": "probe · read · triage · reply · batch"},
+        {"status": "done", "label": "sync-teams-chat", "detail": "probe · sync · send · delete · analyze"},
+        {"status": "done", "label": "browse-sharepoint-site", "detail": "probe · hierarchy · sp_to_md · push"},
+        {"status": "done", "label": "analyze-sharepoint-pptx", "detail": "probe · sp_pptx_analyze"},
+        {"status": "done", "label": "research-confluence-topic", "detail": "search · to_md · bulk · embed · agent"},
+        {"status": "done", "label": "manage-jira-issue", "detail": "jira_client · jira_mcp"},
+        {"status": "done", "label": "render-presentation-slide", "detail": "20 layouts · dark/light/HC · narration"},
+        {"status": "done", "label": "brief-daily", "detail": "email + meetings + Teams digest"},
+        {"status": "done", "label": "publish-confluence-article", "detail": "report + article + cross-link"},
+        {"status": "done", "label": "research-and-report", "detail": "web search → study file"},
+        {"status": "done", "label": "report-chat-status", "detail": "Teams chat → status.md diff"},
+        {"status": "done", "label": "tips-to-article", "detail": "tip → publishable article"},
+        {"status": "done", "label": "search-and-learn", "detail": "master coordinator skill"},
+        {"status": "done", "label": "knowledge-mcp-server", "detail": "BM25 search · 10 know-items · review routines"},
+        {"status": "todo", "label": "Calendar / meetings skill", "detail": "planned"}
+      ],
+      "narration": "Thirteen skills are fully operational, and the knowledge management infrastructure is live. The only remaining backlog item is a dedicated calendar and meetings skill. Everything else — from inbox triage to Confluence publishing to the knowledge server — is working and tested."
+    },
+    {
+      "layout": "title",
+      "title": "productivity-tool",
+      "subtitle": "One agent layer · Zero context-switching · Everything connected",
+      "badge": "owner.contributors@custom.com",
+      "badge_color": "#0f172a",
+      "badge_text_color": "#38bdf8",
+      "brand": "haal-ai · Internal · Valid until 2026-05-02",
+      "narration": "To close: the goal of productivity-tool is to eliminate context-switching. One agent that knows all your tools, handles the auth, and lets you stay focused on the work that matters. Thank you."
+    }
+  ]
+}

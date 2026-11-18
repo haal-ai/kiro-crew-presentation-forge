@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Canvas Layout Demo",
+    "filename": "canvas-layout-demo.html"
+  },
+  "slides": [
+    {
+      "layout": "icon_grid",
+      "title": "Wide Logos On Dark Theme",
+      "subtitle": "Brand marks keep their aspect ratio instead of being squeezed into square icon slots",
+      "cols": 4,
+      "icon_size": 72,
+      "items": [
+        {"label": "GitHub Copilot", "icon_file": "github-copilot"},
+        {"label": "Claude Code", "icon_file": "claude-code"},
+        {"label": "AWS", "icon_file": "aws"},
+        {"label": "Windsurf", "icon_file": "windsurf"}
+      ],
+      "caption": "Shared logos render through the same icon pipeline, but wide marks now keep logo-friendly sizing."
+    },
+    {
+      "layout": "canvas",
+      "title": "Spec-Driven Delivery Canvas",
+      "subtitle": "A freeform layout for slides that need spatial storytelling instead of rows or columns",
+      "items": [
+        {"id": "vision", "x": 4, "y": 60, "w": 14, "h": 14, "label": "Vision", "icon": "💡", "style": "accent"},
+        {"id": "requirements", "x": 24, "y": 60, "w": 18, "h": 14, "label": "Requirements", "icon": "📋"},
+        {"id": "design", "x": 48, "y": 54, "w": 20, "h": 18, "label": "Design", "note": "HLD + LLD", "icon_file": "claude-code", "asset_fit": "logo"},
+        {"id": "plan", "x": 72, "y": 60, "w": 16, "h": 14, "label": "Task Plan", "icon": "📝"},
+        {
+          "id": "message",
+          "x": 67,
+          "y": 16,
+          "w": 27,
+          "h": 22,
+          "label": "Takeaway",
+          "body": "Start from intent. Design before you code. The renderer now supports a slide-level canvas when rigid layouts get in the way.",
+          "style": "outline"
+        }
+      ],
+      "connectors": [
+        {"from": "vision", "to": "requirements"},
+        {"from": "requirements", "to": "design"},
+        {"from": "design", "to": "plan"},
+        {"from": "design", "to": "message", "from_side": "top", "to_side": "left", "style": "dashed"}
+      ],
+      "caption": "Canvas items use percentage positioning, so the composition survives theme changes and viewport scaling."
+    }
+  ]
+}

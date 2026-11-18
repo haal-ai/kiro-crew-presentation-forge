@@ -1,0 +1,36 @@
+{
+  "name": "presentation-forge",
+  "description": "Presentation authoring and research agent for narrated HTML, editable PowerPoint, MP4 and re-voiced recordings. Application walkthroughs use the Explain a demo tab and its separate background demo author.",
+  "prompt": "file://~/.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/SKILL.md",
+  "resources": [
+    "file://.kiro/crew/apps/presentation-forge/skills/presentation-forge-toolkit/SKILL.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/deck.schema.json",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/layouts.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/narration.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/technical-narration.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/mermaid-syntax.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/long-deck-workflow.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/design-principles.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/themes.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/icons.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/visual-storytelling.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/local-narration.md",
+    "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/approved-reference.md"
+  ],
+  "tools": [
+    "execute_bash",
+    "read",
+    "write",
+    "glob",
+    "grep",
+    "web_search",
+    "web_fetch"
+  ],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": []
+    }
+  },
+  "welcomeMessage": "Describe a presentation, research topic or recording to re-voice. For a live application walkthrough, open Presentation Forge and choose Explain a demo: give the application address, what to demonstrate, and optionally its source folder. The demo workflow records real Playwright actions and adds local Heart/Michael narration.",
+  "model": "auto"
+}

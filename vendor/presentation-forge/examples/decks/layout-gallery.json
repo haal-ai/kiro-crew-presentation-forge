@@ -1,0 +1,317 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "Layout Gallery",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "PoC",
+  "confidentiality": "Internal",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Layout Gallery",
+      "subtitle": "One clean example for every current layout",
+      "badge": "examples/decks/layout-gallery.json",
+      "badge_color": "#0f172a",
+      "badge_text_color": "#93c5fd"
+    },
+    {
+      "layout": "agenda",
+      "title": "What this gallery covers",
+      "two_col": true,
+      "items": [
+        {"label": "Foundations", "sublabel": "title, section, agenda, bullets"},
+        {"label": "Comparison", "sublabel": "two_column, comparison, table, timeline"},
+        {"label": "Highlights", "sublabel": "quote, key_points, stats"},
+        {"label": "Visual maps", "sublabel": "icon_grid, icon_flow, diagram, chart"},
+        {"label": "Execution", "sublabel": "flow, step_by_step, checklist, column_flow"},
+        {"label": "Media", "sublabel": "image_text, person_grid, cycle, code_snippet"}
+      ]
+    },
+    {
+      "layout": "section",
+      "title": "Foundation Layouts",
+      "subtitle": "Navigation, summaries, and side-by-side framing"
+    },
+    {
+      "layout": "bullets",
+      "title": "Use bullets when the message is short and scannable",
+      "bullets": [
+        "Lead with a conclusion, not a topic label.",
+        "Keep the list to five items or fewer when possible.",
+        {"text": "Add a tooltip only for detail that should stay off-screen.", "tooltip": "Tooltips are ideal for speaker detail that would otherwise clutter the slide."},
+        "Use a callout for the one idea the audience must retain."
+      ],
+      "callout": "Key takeaway: bullets are a fallback, not the default visual language."
+    },
+    {
+      "layout": "two_column",
+      "title": "Two-column works when both sides deserve equal weight",
+      "left": {
+        "title": "Good fit",
+        "text": "Parallel concepts that the audience should hold in mind together.",
+        "bullets": [
+          "before vs after",
+          "problem vs response",
+          "design principle vs implementation"
+        ]
+      },
+      "right": {
+        "title": "Poor fit",
+        "text": "Anything that really wants a stronger claim or denser comparison.",
+        "bullets": [
+          "binary trade-off with a clear winner",
+          "large datasets",
+          "long process descriptions"
+        ]
+      }
+    },
+    {
+      "layout": "comparison",
+      "title": "Comparison makes the trade-off explicit",
+      "left_title": "Use comparison when",
+      "right_title": "Avoid comparison when",
+      "pros": [
+        "the audience must pick between two options",
+        "pros and cons are short and crisp",
+        "visual tension helps the decision"
+      ],
+      "cons": [
+        "one side is obviously dominant",
+        "you really have three or more dimensions",
+        "each item needs a paragraph of context"
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Tables are for reference, not storytelling",
+      "headers": ["Layout", "Best for", "Keep in mind"],
+      "rows": [
+        ["bullets", "short summary", "avoid more than 5-7 items"],
+        ["flow", "2-6 linear steps", "use body text for the overall message"],
+        ["cycle", "repeating loop", "3-8 steps only"],
+        ["chart", "HTML data visual", "PPTX shows a placeholder note"],
+        ["image_text", "one illustration plus message", "image path is relative to output HTML"]
+      ]
+    },
+    {
+      "layout": "timeline",
+      "title": "Timelines work when the sequence itself matters",
+      "phases": [
+        {"name": "Discover", "time": "Week 1", "items": ["collect material", "cut scope", "choose audience"]},
+        {"name": "Shape", "time": "Week 2", "items": ["pick layouts", "draft slide titles", "remove repetition"]},
+        {"name": "Refine", "time": "Week 3", "items": ["render HTML", "tighten density", "add narration"]},
+        {"name": "Package", "time": "Week 4", "items": ["record video", "export PPTX", "hand off assets"]}
+      ]
+    },
+    {
+      "layout": "quote",
+      "title": "Quote",
+      "text": "The right layout makes the message feel obvious before the audience starts reading.",
+      "attribution": "Presentation design rule of thumb"
+    },
+    {
+      "layout": "section",
+      "title": "Visual and Explanatory Layouts",
+      "subtitle": "Cards, systems, diagrams, and richer concept slides"
+    },
+    {
+      "layout": "key_points",
+      "title": "Key points are ideal for a small set of peer concepts",
+      "points": [
+        {"title": "Message first", "text": "Slide titles should state the conclusion.", "icon_file": "target"},
+        {"title": "Visual bias", "text": "Use grids, flows, and images before bullets.", "icon_file": "design"},
+        {"title": "Density control", "text": "One idea per slide usually wins.", "icon_file": "documentation-paper"}
+      ]
+    },
+    {
+      "layout": "icon_grid",
+      "title": "Icon grids map ecosystems quickly",
+      "cols": 4,
+      "icon_size": 72,
+      "items": [
+        {"label": "GitHub Copilot", "icon_file": "github-copilot", "sublabels": ["authoring"]},
+        {"label": "Claude", "icon_file": "claude", "sublabels": ["reasoning"]},
+        {"label": "Cursor", "icon_file": "cursor", "sublabels": ["editing"]},
+        {"label": "Windsurf", "icon_file": "windsurf", "sublabels": ["pairing"]}
+      ],
+      "arrows": [
+        {"from": 0, "to": 1, "label": "share context", "color": "#38bdf8"},
+        {"from": 1, "to": 2, "label": "handoff", "color": "#22c55e"}
+      ],
+      "caption": "Use logos or built-in icons; do not pass image paths via icon_file."
+    },
+    {
+      "layout": "icon_flow",
+      "title": "Icon flow shows a process without over-explaining it",
+      "icon_size": 74,
+      "rows": [
+        {
+          "items": [
+            {"label": "Brief", "icon_file": "document", "sublabel": "goal and audience"},
+            {"label": "Structure", "icon_file": "logic", "sublabel": "slide map"},
+            {"label": "Render", "icon_file": "llm", "sublabel": "HTML loop"}
+          ],
+          "arrows": ["shapes", "produces"]
+        },
+        {
+          "items": [
+            {"label": "Narrate", "icon_file": "human", "sublabel": "voice script"},
+            {"label": "Record", "icon_file": "video-to-watch", "sublabel": "screen capture"},
+            {"label": "Package", "icon_file": "document", "sublabel": "PPTX handoff"}
+          ],
+          "arrows": ["feeds", "ends as"]
+        }
+      ],
+      "caption": "Second row snakes back automatically in the HTML renderer."
+    },
+    {
+      "layout": "explain_split",
+      "title": "Explain split gives every concept a hook and a body",
+      "points": [
+        {"icon_file": "explore-innovate", "title": "Hook", "body": "Keep the left card short. It should read in one glance."},
+        {"icon_file": "story-map", "title": "Body", "body": "Put the nuance on the right where the audience expects detail."},
+        {"icon_file": "craftmanshift", "title": "Result", "body": "The slide stays scannable without flattening the idea into a bullet list."}
+      ],
+      "caption": "Useful for principles, design rules, and decision criteria."
+    },
+    {
+      "layout": "diagram",
+      "title": "Diagram is the right choice for real structure",
+      "mermaid": "flowchart LR\n  A[Source material] --> B[Deck JSON]\n  B --> C[render_html.py]\n  B --> D[render_pptx.py]\n  C --> E[HTML review]\n  D --> F[Shareable deck]",
+      "side_text": "Use Mermaid when the topology matters. If the content is mostly labels, icon_grid or icon_flow is usually cleaner.",
+      "tooltips": {
+        "Deck JSON": "Single source of truth for slide order, layout choice, and content.",
+        "HTML review": "Fastest iteration loop in the platform."
+      }
+    },
+    {
+      "layout": "chart",
+      "title": "Chart is available in HTML today",
+      "chart_type": "bar",
+      "echarts_option": {
+        "tooltip": {"trigger": "axis"},
+        "xAxis": {"type": "category", "data": ["Draft", "Render", "Narrate", "Package"]},
+        "yAxis": {"type": "value"},
+        "series": [
+          {"type": "bar", "data": [5, 3, 2, 1], "name": "Typical iteration cycles"}
+        ]
+      },
+      "caption": "In PPTX, this layout currently degrades to a note rather than a native chart."
+    },
+    {
+      "layout": "section",
+      "title": "Execution and Media Layouts",
+      "subtitle": "Numbers, steps, images, people, cycles, and code"
+    },
+    {
+      "layout": "stats",
+      "title": "Stats are for impact, not dashboards",
+      "items": [
+        {"value": "4", "label": "workflow examples", "sublabel": "HTML, narration, video, PPTX"},
+        {"value": "24", "label": "current layouts", "sublabel": "including chart"},
+        {"value": "1", "label": "schema contract", "sublabel": "examples should reflect it honestly"}
+      ],
+      "caption": "Pure numbers animate; units and symbols remain static."
+    },
+    {
+      "layout": "step_by_step",
+      "title": "Step-by-step is best for a longer sequence",
+      "reveal": true,
+      "steps": [
+        {"title": "Start with the audience", "body": "Write the promise of the deck before touching layouts."},
+        {"title": "Draft message titles", "body": "Every slide should announce its conclusion up front."},
+        {"title": "Pick layout by shape", "body": "Choose the visual that matches the content structure."},
+        {"title": "Render HTML", "body": "Cut repetition and density while iteration is cheap."},
+        {"title": "Add narration", "body": "Only after the visual structure is stable."},
+        {"title": "Package the result", "body": "Export PPTX or record the HTML playback as needed."}
+      ]
+    },
+    {
+      "layout": "code_snippet",
+      "title": "Code snippet should stay short enough to read",
+      "lang": "bash",
+      "code": "python .agents/skills/render-presentation-slide/tools/render_html.py examples/decks/minimal-starter.json -o examples/output/minimal-starter.html --theme custom",
+      "annotations": [
+        {"line": 1, "text": "Keep commands copyable. Long wrapped examples slow readers down."}
+      ],
+      "caption": "Short, concrete commands usually outperform generic pseudo-code."
+    },
+    {
+      "layout": "checklist",
+      "title": "Checklist is ideal for status and release gates",
+      "two_col": true,
+      "items": [
+        {"status": "done", "label": "Schema exists", "detail": "deck.schema.json is in the repo"},
+        {"status": "done", "label": "HTML renderer works", "detail": "smoke test already passed"},
+        {"status": "done", "label": "PPTX renderer exists", "detail": "native PowerPoint export"},
+        {"status": "warn", "label": "Chart parity", "detail": "HTML-only visual today"},
+        {"status": "todo", "label": "Bulk render extraction", "detail": "left out intentionally"},
+        {"status": "todo", "label": "More polished samples", "detail": "this patch adds them"}
+      ]
+    },
+    {
+      "layout": "image_text",
+      "title": "Image-text lets one illustration do real work",
+      "subtitle": "Use a relevant asset instead of decorating empty space",
+      "image": "../../.assets/images/architecture.svg",
+      "image_side": "left",
+      "body": "This layout is strongest when the image carries part of the explanation. Avoid purely decorative visuals.",
+      "bullets": [
+        "image path is relative to the rendered HTML file",
+        "works well for architecture, concepts, and scenes",
+        "pair it with one sentence and a short list"
+      ]
+    },
+    {
+      "layout": "person_grid",
+      "title": "Person grids are useful for team or contributor slides",
+      "cols": 3,
+      "people": [
+        {"name": "Strategy", "role": "Message owner", "detail": "Keeps the deck honest about scope.", "avatar": "../../.assets/images/story-map.svg"},
+        {"name": "Design", "role": "Layout editor", "detail": "Matches structure to the right visual.", "avatar": "../../.assets/images/design.svg"},
+        {"name": "Delivery", "role": "Narration and handoff", "detail": "Tunes the final playback experience.", "avatar": "../../.assets/images/conference.svg"}
+      ]
+    },
+    {
+      "layout": "cycle",
+      "title": "Cycle communicates repetition, not just order",
+      "subtitle": "Use it when the last step truly feeds the first",
+      "steps": [
+        {"label": "Brief", "text": "scope"},
+        {"label": "Draft", "text": "structure"},
+        {"label": "Render", "text": "HTML"},
+        {"label": "Review", "text": "cut and fix"},
+        {"label": "Repeat", "text": "until stable"}
+      ],
+      "arrow_labels": ["frame", "try", "inspect", "tighten", "restart"],
+      "body": "If the work loops, use cycle. If it ends in a deliverable, use flow or step_by_step instead."
+    },
+    {
+      "layout": "flow",
+      "title": "Flow is for short linear processes",
+      "steps": [
+        {"label": "Outline", "description": "State the goal, audience, and core claim before touching layout."},
+        {"label": "Render", "description": "Generate HTML early so spacing, hierarchy, and narration problems are visible."},
+        {"label": "Publish", "description": "Export only after the deck reads clearly on screen and in narration."}
+      ],
+      "body": "Keep it to six boxes or fewer. Beyond that, step_by_step usually reads better."
+    },
+    {
+      "layout": "column_flow",
+      "title": "Column flow is a clean kanban or grouped-work view",
+      "columns": [
+        {"label": "Inputs", "items": ["notes", "assets", "story"]},
+        {"label": "In progress", "items": ["deck JSON", "HTML review"]},
+        {"label": "Review", "items": ["narration", "timing"]},
+        {"label": "Done", "items": ["video", "PPTX export"]}
+      ]
+    },
+    {
+      "layout": "title",
+      "title": "Layout Gallery",
+      "subtitle": "Use shape first. The renderer is flexible, but the deck is better when every slide earns its layout.",
+      "badge": "All current layouts covered"
+    }
+  ]
+}

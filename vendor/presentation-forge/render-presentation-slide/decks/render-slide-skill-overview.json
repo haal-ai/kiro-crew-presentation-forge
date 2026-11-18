@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "title": "render-presentation-slide — how it works",
+    "theme": "dark"
+  },
+  "company": "haal-ai",
+  "author": "Owner contributors",
+  "date": "2026-04-17",
+  "confidentiality": "internal",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "render-presentation-slide",
+      "subtitle": "One JSON spec → HTML slideshow + PowerPoint deck, both with embedded narration",
+      "badge": "haal-ai · skill deep-dive",
+      "badge_color": "#1e1b4b",
+      "badge_text_color": "#a5b4fc",
+      "narration": "This deck explains how the render-presentation-slide skill is built. The core idea is simple: you write one JSON file describing your slides, and the skill produces two completely different outputs — a self-contained HTML slideshow and a native PowerPoint deck — both from the same source. Both can include voice narration that automatically plays when you open each slide."
+    },
+    {
+      "layout": "explain_split",
+      "title": "The core idea: one spec, two renderers",
+      "points": [
+        {
+          "icon": "📄",
+          "title": "Single JSON source",
+          "body": "One .json file declares all slides: layout type, content fields, narration text. No duplication between formats."
+        },
+        {
+          "icon": "🌐",
+          "title": "HTML renderer",
+          "body": "render_html.py produces a fully self-contained .html file. No server needed — open in any browser. Supports click/keyboard navigation, speaker notes, theme switching, full-screen and print-to-PDF."
+        },
+        {
+          "icon": "📊",
+          "title": "PPTX renderer",
+          "body": "render_pptx.py builds a native .pptx using python-pptx. All 20 layouts are implemented as pure Python — no template files required. Output opens in PowerPoint exactly as any manually authored deck."
+        },
+        {
+          "icon": "🔁",
+          "title": "Same layouts everywhere",
+          "body": "Every layout type works identically in both renderers. Change a layout in JSON and you get the same visual structure in HTML and PPTX."
+        }
+      ],
+      "narration": "The fundamental design decision is separation of content from rendering. You author the deck once in JSON — choosing a layout, writing bullets or table rows or step-by-step instructions — and the two renderers each interpret that spec independently. HTML gives you an interactive browser experience; PPTX gives you a file you can share via email or present in a meeting room."
+    },
+    {
+      "layout": "diagram",
+      "title": "How a deck is built",
+      "mermaid": "flowchart LR\n    J[deck.json] --> HR[render_html.py]\n    J --> PR[render_pptx.py]\n    HR --> H[.html\ntext only]\n    PR --> P[.pptx\nXML zip]\n    PR --> TTS[edge-tts]\n    HR --> WS[Web Speech API]\n    TTS --> MP3[MP3 per slide\nembedded in zip\n+1.5 MB]\n    WS --> N[browser TTS\non demand\n+0 KB]\n    style J fill:#1e293b,stroke:#38bdf8,color:#f1f5f9\n    style H fill:#0f2744,stroke:#38bdf8,color:#f1f5f9\n    style P fill:#1e1b4b,stroke:#818cf8,color:#f1f5f9",
+      "narration": "The pipeline is straightforward. The JSON deck is the single input. render_html.py parses it and writes one self-contained HTML file — all CSS, JavaScript and slide content inline. render_pptx.py builds the python-pptx Presentation object slide by slide, saves it, then optionally calls edge-tts to generate MP3 audio for each slide and injects those into the PPTX zip. The HTML uses the browser's Web Speech API for narration on demand, while PPTX embeds real MP3 files that auto-play in slideshow mode."
+    },
+    {
+      "layout": "section",
+      "title": "The 20 layouts",
+      "subtitle": "From title cards to diagrams — every content type is covered",
+      "narration": "The skill ships with twenty layout types. Let's walk through the most important ones."
+    },
+    {
+      "layout": "two_column",
+      "title": "Layout catalogue — structural",
+      "left": {
+        "title": "Slide structure",
+        "bullets": [
+          "title — hero slide with badge and subtitle",
+          "section — full-bleed gradient divider",
+          "bullets — list with optional callout box",
+          "two_column — side-by-side card pair",
+          "comparison — pros / cons columns",
+          "agenda — numbered entry list"
+        ]
+      },
+      "right": {
+        "title": "Content-rich",
+        "bullets": [
+          "table — auto-stretching rows, styled header",
+          "explain_split — icon+title left, body right",
+          "step_by_step — numbered steps with connector",
+          "checklist — ✓/✗/⚠/○ status rows",
+          "key_points — icon cards grid",
+          "icon_flow — pipeline diagram with arrows"
+        ]
+      },
+      "narration": "There are twelve layout types for structuring content. Six handle presentation scaffolding — title cards, section dividers, bullets, two-column comparisons. Six handle richer content — tables, step sequences, checklists, icon-based pipeline diagrams. All take the same JSON shape: a layout name plus typed fields the renderer knows how to place."
+    },
+    {
+      "layout": "two_column",
+      "title": "Layout catalogue — data & media",
+      "left": {
+        "title": "Data & diagrams",
+        "bullets": [
+          "diagram — full Mermaid flowchart / sequence",
+          "stats — animated giant numbers",
+          "timeline — phase cards with connectors",
+          "quote — large pull-quote with attribution",
+          "code_snippet — syntax block with annotations"
+        ]
+      },
+      "right": {
+        "title": "People & images",
+        "bullets": [
+          "person_grid — avatar + name + role cards",
+          "image_text — photo beside text column",
+          "icon_grid — large icon matrix",
+          "icon_flow — two-row pipeline (special case)"
+        ]
+      },
+      "narration": "The remaining eight layouts cover data visualisation, diagrams, media and people. Mermaid diagrams render live in the browser using the Mermaid JavaScript library. Stats slides animate counters up when the slide enters. Person grids auto-generate initial badges when no avatar photo is provided. Icon flow is the most complex layout — it renders a two-row pipeline with SVG icons, arrows and sublabels."
+    },
+    {
+      "layout": "explain_split",
+      "title": "Narration — how it works",
+      "points": [
+        {
+          "icon": "✍️",
+          "title": "Author once in JSON",
+          "body": "Each slide has a \"narration\" field — plain prose, no markup. Same text is used by both renderers."
+        },
+        {
+          "icon": "🔊",
+          "title": "HTML: Web Speech API",
+          "body": "Browser reads the narration text aloud using the system TTS voice. No audio files, no network calls. Triggered by keyboard shortcut or auto-play mode."
+        },
+        {
+          "icon": "🎙️",
+          "title": "PPTX: edge-tts + MP3 injection",
+          "body": "Python calls Microsoft's edge-tts service (en-US-GuyNeural) to generate one MP3 per slide. Audio is injected into the PPTX zip with exact OOXML structure matching what PowerPoint itself generates."
+        },
+        {
+          "icon": "▶️",
+          "title": "Auto-advance in slideshow",
+          "body": "Each slide gets a <p:transition advTm=\"N\"/> element timed to its MP3 duration (measured with mutagen). Slides advance automatically when narration ends. Manual click still works."
+        }
+      ],
+      "narration": "Narration is a first-class feature. You write one narration field in JSON and both outputs can speak it. HTML uses the browser's built-in speech synthesis — zero extra files. PPTX goes further: it pre-generates high-quality MP3 audio using Microsoft's neural voice service, embeds it directly inside the PowerPoint file, and sets the slide to auto-advance when the audio finishes. The result is a self-running presentation that requires no human operator."
+    },
+    {
+      "layout": "stats",
+      "title": "File size: HTML vs PPTX (with narration)",
+      "items": [
+        {
+          "value": "122 KB",
+          "label": "HTML slideshow",
+          "sublabel": "12 slides · all layouts · browser TTS"
+        },
+        {
+          "value": "1.65 MB",
+          "label": "PPTX with narration",
+          "sublabel": "12 slides · 12 MP3 files embedded"
+        },
+        {
+          "value": "13.5×",
+          "label": "size difference",
+          "sublabel": "MP3 audio accounts for ~1.53 MB"
+        }
+      ],
+      "caption": "This very deck — same 12 slides rendered twice. Both WITH narration: HTML uses browser TTS (zero bytes), PPTX embeds 12 MP3s.",
+      "narration": "These numbers come from this very deck — the one you are watching right now. Both versions have narration. The HTML is 122 kilobytes because the browser speaks the text live, storing nothing. The PPTX is 1.65 megabytes because it pre-generates twelve MP3 audio files and bakes them into the zip. That is the same content, the same narration, a 13.5 times size difference — entirely due to how audio is handled."
+    },
+    {
+      "layout": "explain_split",
+      "title": "Why such different sizes?",
+      "points": [
+        {
+          "icon": "🌐",
+          "title": "HTML is just text",
+          "body": "All slide content, CSS and JavaScript fits in one text file. Browser renders everything natively. No binary assets unless you embed images."
+        },
+        {
+          "icon": "📦",
+          "title": "PPTX is a zip of XML + binaries",
+          "body": "python-pptx produces one XML file per slide plus relationship files and media files. Without audio the base size is small."
+        },
+        {
+          "icon": "🎵",
+          "title": "MP3 per slide = bulk of the weight",
+          "body": "Each edge-tts MP3 averages 100–180 KB at 48kbps. 12 slides × ~128 KB = 1.53 MB added to the zip — 96% of the total PPTX file weight."
+        },
+        {
+          "icon": "⚡",
+          "title": "HTML streams TTS on demand",
+          "body": "Web Speech API speaks text live — zero pre-generated audio stored. Trades file size for a real-time dependency on the browser voice engine."
+        }
+      ],
+      "narration": "The size difference is entirely explained by narration strategy. HTML narration is ephemeral \u2014 text-to-speech runs live in the browser, nothing is stored. PPTX narration is persistent \u2014 MP3 files are baked into the zip so the deck plays back offline, on any machine, exactly as authored. To be clear on the comparison: the 122 KB HTML includes narration text; the 1.76 MB PPTX includes narration audio. Strip narration from both and a bare PPTX is actually slightly smaller than the HTML, because XML compresses well inside a zip."
+    },
+    {
+      "layout": "step_by_step",
+      "title": "How to create a deck",
+      "two_col": true,
+      "steps": [
+        {
+          "title": "Write deck.json",
+          "body": "Set meta, author, date fields. Add a slides array — each with layout + content fields."
+        },
+        {
+          "title": "Choose layouts",
+          "body": "Pick from 20 layout types. Each has a defined set of fields documented in layout-guide.json."
+        },
+        {
+          "title": "Add narration fields",
+          "body": "Write prose in the narration field of each slide. Both renderers use the same text."
+        },
+        {
+          "title": "Render HTML",
+          "body": "python render_html.py deck.json --theme dark --open"
+        },
+        {
+          "title": "Render PPTX",
+          "body": "python render_pptx.py deck.json --theme dark --narrate -o output/deck.pptx"
+        },
+        {
+          "title": "Present",
+          "body": "HTML: open in browser, press F for full-screen. PPTX: press F5 — narration auto-plays and advances slides."
+        }
+      ],
+      "narration": "Creating a deck takes three steps. First, write the JSON — meta fields like title, author and date, then a slides array where each slide specifies a layout name and the content fields that layout expects. Second, optionally add narration text to each slide. Third, run either renderer. For quick iteration use HTML — it's instant. For sharing or presenting offline use PPTX with narration, which takes about two minutes to generate the audio."
+    },
+    {
+      "layout": "checklist",
+      "title": "What both renderers share",
+      "two_col": true,
+      "items": [
+        {"status": "done", "label": "Same JSON input format", "detail": "identical deck.json"},
+        {"status": "done", "label": "All 20 layout types", "detail": "same names and fields"},
+        {"status": "done", "label": "Dark / light / high-contrast themes", "detail": "theme flag"},
+        {"status": "done", "label": "Narration text field", "detail": "\"narration\" key"},
+        {"status": "done", "label": "Slide number display", "detail": "bottom-right corner"},
+        {"status": "done", "label": "Accent bar per slide", "detail": "gradient top strip"},
+        {"status": "done", "label": "Section divider gradient", "detail": "full-bleed accent"},
+        {"status": "done", "label": "Table with styled header", "detail": "theme accent colour"},
+        {"status": "done", "label": "Two-column layouts", "detail": "50/50 split"},
+        {"status": "done", "label": "Icon flow pipeline", "detail": "rows + arrows + sublabels"},
+        {"status": "todo", "label": "SVG icons in PPTX", "detail": "needs cairosvg"},
+        {"status": "todo", "label": "Mermaid diagrams in PPTX", "detail": "planned"}
+      ],
+      "narration": "The two outputs share everything that matters: the same JSON source, all twenty layouts, all three themes, narration text, slide numbering, accent bars and section gradients. The remaining gaps are SVG icon rendering in PPTX, which requires an optional cairosvg dependency, and Mermaid diagrams, which need a headless browser to rasterize. Both are on the roadmap."
+    },
+    {
+      "layout": "title",
+      "title": "render-presentation-slide",
+      "subtitle": "One JSON · Two outputs · One voice · Zero duplication",
+      "narration": "To summarise: write content once in JSON, get a browser-ready HTML deck and a PowerPoint file. Add one narration field per slide to get voice narration in both. The HTML is lightweight and instant; the PPTX is a self-contained presentation that runs offline with auto-advancing audio. The skill is self-describing — this very deck was generated by it."
+    }
+  ]
+}

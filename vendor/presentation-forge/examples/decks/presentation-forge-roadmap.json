@@ -1,0 +1,903 @@
+{
+  "title": "Presentation Forge — Product Roadmap",
+  "subtitle": "From Ideation to Production",
+  "company": "HAAL AI",
+  "author": "Owner contributors",
+  "date": "2026-04-21",
+  "confidentiality": "internal",
+  "maturity": "Proof of Concept",
+  "narrator": {
+    "voice": "en-US-GuyNeural",
+    "style": "professional, clear, concise"
+  },
+  "meta": {
+    "title": "Presentation Forge — Product Roadmap",
+    "theme": "dark",
+    "filename": "presentation-forge-roadmap.html"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Presentation Forge",
+      "subtitle": "AI-Powered Presentation Platform — Product Roadmap",
+      "badge": "Internal · PoC → MVP",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "icon": "document",
+      "narration": "Welcome to the Presentation Forge product roadmap. This deck lays out what the platform does, who it's for, the goals we're targeting, and the phased plan to take us from proof-of-concept to production. Let's get started.",
+      "notes": "Opening slide — context for the whole team."
+    },
+
+    {
+      "layout": "agenda",
+      "title": "What We'll Cover",
+      "two_col": true,
+      "items": [
+        {"label": "Product Goals", "sublabel": "platform targets & constraints"},
+        {"label": "Who It's For", "sublabel": "target audience & use cases"},
+        {"label": "What It Does Today", "sublabel": "capabilities & architecture"},
+        {"label": "Authoring Workflow", "sublabel": "the 6-step process"},
+        {"label": "Roadmap: PoC → MVP → V2 → V3", "sublabel": "phased delivery plan"},
+        {"label": "Super-Skills", "sublabel": "specialized deck-building agents"},
+        {"label": "Layout Showcase", "sublabel": "every layout demonstrated"},
+        {"label": "Next Steps", "sublabel": "how to get started today"}
+      ],
+      "narration": "Here's what we'll cover. Product goals and constraints, who the platform is for, what it does today, the recommended workflow, the phased roadmap, the super-skills concept, a full layout showcase, and concrete next steps.",
+      "notes": "Table of contents — sets expectations."
+    },
+
+    {
+      "layout": "section",
+      "title": "Product Goals",
+      "subtitle": "platform targets · constraints · principles",
+      "narration": "Let's start with the goals and constraints that shape every decision we make.",
+      "notes": "Section divider — goals"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "Platform Goals",
+      "icon": "success",
+      "points": [
+        {
+          "title": "Windows + Mac Required",
+          "text": "Must work flawlessly on both Windows and macOS — the two platforms our teams use daily",
+          "icon": "💻",
+          "tooltip": "Linux support is a plus, especially for HTML output. PPTX rendering on Linux is best-effort."
+        },
+        {
+          "title": "HTML is First Citizen",
+          "text": "HTML is the primary output — richer, cross-platform, self-contained, with embedded narration and interactivity",
+          "icon": "🌐",
+          "tooltip": "HTML supports all 23 layouts, charts, diagrams, embedded audio, theme cycling, and works in any browser on any OS."
+        },
+        {
+          "title": "PPTX at the Same Level",
+          "text": "PPTX should match HTML fidelity as closely as possible — it's the handoff format for PowerPoint users",
+          "icon": "📊",
+          "tooltip": "Today PPTX covers 22 of 23 layouts. Chart and diagram gaps are on the V2 roadmap."
+        },
+        {
+          "title": "AI-Assisted, Human-Owned",
+          "text": "AI agents generate the first draft — humans review, iterate, and own the final content",
+          "icon": "🤝",
+          "tooltip": "The tool serves both workflows: AI-generated from a prompt, or hand-authored JSON."
+        }
+      ],
+      "narration": "Four platform goals. First, it must work on both Windows and Mac — those are our daily drivers. Linux is a plus, especially for HTML output. Second, HTML is our first citizen — it's richer, cross-platform, and self-contained. Third, PPTX should be at the same level as HTML wherever possible — it's how people hand off to PowerPoint users. And fourth, the workflow is AI-assisted but human-owned.",
+      "notes": "Core goals that shape all technical and product decisions."
+    },
+
+    {
+      "layout": "table",
+      "title": "Platform Support Matrix",
+      "icon": "world",
+      "headers": ["Feature", "Windows", "macOS", "Linux"],
+      "rows": [
+        ["HTML Rendering", "✅ Full", "✅ Full", "✅ Full"],
+        ["HTML Narration (embedded audio)", "✅ Full", "✅ Full", "✅ Full"],
+        ["HTML Interactive Features", "✅ Full", "✅ Full", "✅ Full"],
+        ["PPTX Rendering", "✅ Full", "✅ Full", "✅ Full"],
+        ["PPTX Narration (edge-tts)", "✅ Full", "✅ Full", "⚠️ Untested"],
+        ["PDF Export (Playwright)", "✅ Full", "✅ Full", "⚠️ Best-effort"],
+        ["PDF Export (LibreOffice)", "✅ Full", "✅ Full", "✅ Full"],
+        ["Browser Live Preview", "✅ Any browser", "✅ Any browser", "✅ Any browser"]
+      ],
+      "narration": "Here's the support matrix. HTML rendering, narration, and interactive features work everywhere — Windows, Mac, and Linux. PPTX rendering is Python-based so it works on all three. The only gaps are on Linux: PPTX narration is untested and PDF export via Playwright is best-effort. HTML is the universal equalizer.",
+      "notes": "This table makes platform support concrete for colleagues evaluating adoption."
+    },
+
+    {
+      "layout": "section",
+      "title": "Who It's For",
+      "subtitle": "target audience · use cases · what they need",
+      "narration": "Now let's talk about who this tool is actually for and what they need from it.",
+      "notes": "Section divider — audience"
+    },
+
+    {
+      "layout": "explain_split",
+      "title": "Three Target Audiences",
+      "icon": "users",
+      "points": [
+        {
+          "icon": "📋",
+          "icon_file": "human-hierarchy",
+          "title": "Mid-Level Managers",
+          "body": "Creating project status reports, quarterly reviews, team updates, and stakeholder briefings. They need polished decks fast — consistent branding, clear structure, professional narration. They don't want to wrestle with PowerPoint formatting."
+        },
+        {
+          "icon": "🔬",
+          "icon_file": "human-idea",
+          "title": "Engineers Presenting Research",
+          "body": "Sharing proof-of-concept results, architecture proposals, technology evaluations, and innovation demos. They need code snippets, diagrams, data charts, and technical depth — but presented clearly for a mixed audience."
+        },
+        {
+          "icon": "👥",
+          "icon_file": "human-relation",
+          "title": "Engineers & Managers (Consumers)",
+          "body": "The audience receiving these presentations. They need decks that are self-contained, work in any browser, have optional narration for async viewing, and can be shared via a simple file link — no PowerPoint installation required."
+        }
+      ],
+      "caption": "One tool, three personas — all served by the same JSON → render pipeline.",
+      "narration": "We have three target audiences. First, mid-level managers creating project reports, quarterly reviews, and stakeholder briefings — they need polished decks fast without wrestling with formatting. Second, engineers presenting research, architecture proposals, or demos — they need code snippets, diagrams, and charts presented clearly. Third, everyone consuming these presentations — they need self-contained files that work in any browser with optional narration for async viewing.",
+      "notes": "Audience-first framing helps colleagues understand who they're building for."
+    },
+
+    {
+      "layout": "icon_grid",
+      "title": "Use Cases by Audience",
+      "icon": "details",
+      "cols": 3,
+      "icon_size": 56,
+      "items": [
+        {"label": "Project Report", "icon_file": "human-hierarchy", "sublabels": ["Manager"]},
+        {"label": "Quarterly Review", "icon_file": "metric", "sublabels": ["Manager"]},
+        {"label": "Team Update", "icon_file": "meeting", "sublabels": ["Manager"]},
+        {"label": "PoC / Demo", "icon_file": "human-idea", "sublabels": ["Engineer"]},
+        {"label": "Architecture", "icon_file": "logic", "sublabels": ["Engineer"]},
+        {"label": "Tech Evaluation", "icon_file": "data-code-doc", "sublabels": ["Engineer"]},
+        {"label": "Innovation Pitch", "icon_file": "improvment", "sublabels": ["Engineer"]},
+        {"label": "Onboarding", "icon_file": "starting-your-learning", "sublabels": ["Any"]},
+        {"label": "Training", "icon_file": "progressing-your-learning", "sublabels": ["Any"]}
+      ],
+      "caption": "Each use case maps to specific layout preferences, narration tone, and deck structure.",
+      "narration": "Here are the concrete use cases. Managers produce project reports, quarterly reviews, and team updates. Engineers produce PoC demos, architecture proposals, tech evaluations, and innovation pitches. And anyone might produce onboarding or training decks. Each use case has its own preferred layouts, narration tone, and structure — that's where super-skills come in.",
+      "notes": "Bridge to the super-skills concept — each use case deserves specialized guidance."
+    },
+
+    {
+      "layout": "section",
+      "title": "What It Does Today",
+      "subtitle": "capabilities · outputs · architecture",
+      "narration": "Now let's look at what Presentation Forge actually does today.",
+      "notes": "Section divider — capabilities"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "The Problem We Solve",
+      "icon": "human-idea",
+      "points": [
+        {
+          "title": "Presentations Take Too Long",
+          "text": "Engineers and managers spend hours formatting slides instead of focusing on the message",
+          "icon": "⏱️",
+          "tooltip": "Average 2-4 hours per 15-slide deck, mostly layout and styling work"
+        },
+        {
+          "title": "Inconsistent Branding",
+          "text": "Every team produces decks that look different — no visual identity across the organization",
+          "icon": "🎨",
+          "tooltip": "Fonts, colours, spacing, and layouts vary across teams and individuals"
+        },
+        {
+          "title": "No Reusability",
+          "text": "Content is locked in binary PPTX files — can't be versioned, searched, or reused",
+          "icon": "🔒",
+          "tooltip": "Content trapped in Office XML — no git diff, no search, no automation"
+        },
+        {
+          "title": "Cross-Platform Pain",
+          "text": "PowerPoint renders differently on Mac vs Windows — narration quality varies by browser and OS",
+          "icon": "💻",
+          "tooltip": "Font rendering, animation support, and speech synthesis all platform-dependent"
+        }
+      ],
+      "narration": "The problem is straightforward. People spend hours formatting slides instead of thinking about the message. Branding is inconsistent across teams. Content is locked in binary files that can't be versioned or searched. And presentations look different on every platform. Presentation Forge fixes all of that.",
+      "notes": "Pain points — everyone in the audience has felt these."
+    },
+
+    {
+      "layout": "icon_flow",
+      "title": "How Presentation Forge Works",
+      "icon": "logic",
+      "icon_size": 64,
+      "rows": [
+        {
+          "items": [
+            {"label": "Author", "icon_file": "human", "sublabel": "writes JSON content", "tooltip": "Structured JSON with layout hints — author focuses on message, not formatting"},
+            {"label": "AI Agent", "icon_file": "agent", "sublabel": "generates deck JSON", "tooltip": "Copilot or Claude generates the JSON from a prompt, guided by a super-skill"},
+            {"label": "Schema", "icon_file": "data-code-doc", "sublabel": "validates structure", "tooltip": "JSON Schema Draft-07 ensures deck structure is correct before rendering"}
+          ],
+          "arrows": ["prompt", "validates"]
+        },
+        {
+          "items": [
+            {"label": "Share", "icon_file": "world", "sublabel": "open in any browser", "tooltip": "Self-contained HTML — no server needed, works offline, any OS"},
+            {"label": "HTML / PPTX", "icon_file": "document", "sublabel": "rendered output", "tooltip": "23 layouts rendered with CSS animations, themes, and embedded neural narration"},
+            {"label": "Renderer", "icon_file": "build", "sublabel": "render_html.py", "tooltip": "Python script transforms JSON into self-contained HTML or native PPTX"}
+          ],
+          "arrows": ["delivers", "produces"]
+        }
+      ],
+      "caption": "JSON in → beautiful presentation out. Works on Windows, Mac, Linux.",
+      "narration": "The workflow is simple. An author writes structured JSON — or more commonly, an AI agent generates it from a prompt, guided by a super-skill. The JSON is validated against a schema, then rendered into self-contained HTML or native PPTX. The output opens in any browser on any operating system, with no server required.",
+      "notes": "Core value proposition — JSON-driven, AI-assisted, cross-platform."
+    },
+
+    {
+      "layout": "icon_grid",
+      "title": "23 Layout Types",
+      "icon": "details",
+      "cols": 4,
+      "icon_size": 48,
+      "items": [
+        {"label": "Title", "icon": "🏷️", "sublabels": ["Opening / closing"]},
+        {"label": "Section", "icon": "📌", "sublabels": ["Chapter breaks"]},
+        {"label": "Bullets", "icon": "📝", "sublabels": ["Talking points"]},
+        {"label": "Two Column", "icon": "◻️◻️", "sublabels": ["Side-by-side"]},
+        {"label": "Comparison", "icon": "⚖️", "sublabels": ["Pros vs cons"]},
+        {"label": "Key Points", "icon": "💡", "sublabels": ["Concept cards"]},
+        {"label": "Table", "icon": "📊", "sublabels": ["Data grid"]},
+        {"label": "Timeline", "icon": "📅", "sublabels": ["Roadmap phases"]},
+        {"label": "Icon Grid", "icon": "🗺️", "sublabels": ["System map"]},
+        {"label": "Icon Flow", "icon": "🔄", "sublabels": ["Pipeline"]},
+        {"label": "Step by Step", "icon": "1️⃣", "sublabels": ["Process"]},
+        {"label": "Cycle", "icon": "♻️", "sublabels": ["Lifecycle loop"]},
+        {"label": "Flow", "icon": "➡️", "sublabels": ["Linear process"]},
+        {"label": "Stats", "icon": "📈", "sublabels": ["Impact numbers"]},
+        {"label": "Quote", "icon": "💬", "sublabels": ["Single statement"]},
+        {"label": "Code Snippet", "icon": "🖥️", "sublabels": ["Source code"]},
+        {"label": "Diagram", "icon": "🔀", "sublabels": ["Mermaid charts"]},
+        {"label": "Checklist", "icon": "✅", "sublabels": ["Status tracker"]},
+        {"label": "Image Text", "icon": "🖼️", "sublabels": ["Photo + text"]},
+        {"label": "Person Grid", "icon": "👥", "sublabels": ["Team credits"]},
+        {"label": "Column Flow", "icon": "📋", "sublabels": ["Kanban view"]},
+        {"label": "Explain Split", "icon": "📖", "sublabels": ["Label + detail"]},
+        {"label": "Chart", "icon": "📉", "sublabels": ["ECharts visual"]},
+        {"label": "Agenda", "icon": "🗓️", "sublabels": ["Table of contents"]}
+      ],
+      "narration": "The platform supports 23 distinct layout types. From bullet lists to interactive Mermaid diagrams, data charts, icon pipelines, timelines, and team grids. Each layout is purpose-built with responsive CSS, hover tooltips, and smooth animations. The author picks the layout in JSON — the renderer handles all the design.",
+      "notes": "Breadth of layouts — covers every use case."
+    },
+
+    {
+      "layout": "stats",
+      "title": "Where We Stand Today",
+      "icon": "metric",
+      "items": [
+        {"value": "23", "label": "Layouts", "sublabel": "HTML + PPTX"},
+        {"value": "4", "label": "Themes", "sublabel": "custom · dark · light · high-contrast"},
+        {"value": "58", "label": "Icons", "sublabel": "built-in SVG catalog"},
+        {"value": "0", "label": "Tests", "sublabel": "⚠️ needs attention"}
+      ],
+      "caption": "Feature-rich rendering — but no automated quality gates yet.",
+      "narration": "Here's where we stand. 23 layouts, 4 themes, 58 built-in icons. The rendering engine is feature-complete and produces high-quality output on both Windows and Mac. But we have zero automated tests — that's the critical gap we need to close.",
+      "notes": "Stats tell the honest story: powerful but unvalidated."
+    },
+
+    {
+      "layout": "section",
+      "title": "Recommended Authoring Workflow",
+      "subtitle": "6 steps · from prompt to polished deck",
+      "narration": "Now the workflow we want the whole team to follow.",
+      "notes": "Section divider — workflow"
+    },
+
+    {
+      "layout": "flow",
+      "title": "The 6-Step Process",
+      "icon": "progression",
+      "steps": [
+        {"label": "1. Brief", "bullets": ["Define audience & goal", "Outline key messages", "Pick confidentiality level"]},
+        {"label": "2. Generate", "bullets": ["AI agent creates deck JSON", "Pre-flight interview collects metadata", "Schema validates structure"]},
+        {"label": "3. Render", "bullets": ["python render_html.py deck.json", "Instant HTML output", "Self-contained, no server"]},
+        {"label": "4. Review", "bullets": ["Open in browser", "Check layout choices", "Verify narration text"]},
+        {"label": "5. Iterate", "bullets": ["Edit JSON directly", "Or ask AI to refine", "Re-render in seconds"]},
+        {"label": "6. Ship", "bullets": ["Share HTML file", "Export PPTX if needed", "Commit JSON to git"]}
+      ],
+      "body": "The entire cycle takes minutes, not hours. JSON is versioned in git — every change is tracked.",
+      "narration": "Six steps. Brief — define your audience and goal. Generate — have an AI agent create the deck JSON. Render — one command produces self-contained HTML. Review — check layouts and narration in your browser. Iterate — edit and re-render in seconds. Ship — share the HTML, export PPTX if needed, commit JSON to git. The whole cycle takes minutes.",
+      "notes": "This is the standardized workflow."
+    },
+
+    {
+      "layout": "code_snippet",
+      "title": "It's Just One Command",
+      "icon": "terminal",
+      "lang": "bash",
+      "code": "# Render HTML with embedded neural narration\npython render_html.py deck.json -o presentation.html --theme dark\n\n# Generate PPTX for PowerPoint users\npython render_pptx.py deck.json -o presentation.pptx --narrate\n\n# Quick iteration — render and open in browser\npython render_html.py deck.json --open",
+      "annotations": [
+        {"line": 2, "text": "Embedded neural audio — works on any browser, Windows + Mac + Linux"},
+        {"line": 5, "text": "Native PPTX — editable in PowerPoint with narration"},
+        {"line": 8, "text": "--open flag launches default browser automatically"}
+      ],
+      "caption": "All tools live in .agents/skills/render-presentation-slide/tools/",
+      "narration": "In practice, it's just one command. Run render HTML with your deck JSON, pick a theme, and you get a self-contained HTML file with embedded neural narration. Works on Windows, Mac, and Linux. Or render to PPTX for PowerPoint users. The open flag even launches the browser for you.",
+      "notes": "Concrete commands — what people will actually type."
+    },
+
+    {
+      "layout": "section",
+      "title": "Super-Skills",
+      "subtitle": "specialized agents · per-use-case guidance · curated examples",
+      "narration": "Now let me introduce the super-skills concept. This is how we go from a generic tool to one that produces great decks for specific use cases.",
+      "notes": "Section divider — super-skills (new concept)"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "What Are Super-Skills?",
+      "icon": "agent",
+      "points": [
+        {
+          "title": "Built on the Render Skill",
+          "text": "Each super-skill wraps the base render-presentation-slide skill with use-case-specific guidance",
+          "icon": "🧩",
+          "tooltip": "The base skill handles rendering. Super-skills handle content strategy, layout selection, and tone."
+        },
+        {
+          "title": "Deck Structure Templates",
+          "text": "Prescribed slide ordering — what comes first, what comes last, how many slides per section",
+          "icon": "📐",
+          "tooltip": "E.g., a project report always opens with status summary, then milestones, then risks, then next steps."
+        },
+        {
+          "title": "Layout & Narration Rules",
+          "text": "Which layouts to prefer, narration tone and length, when to use visuals vs text",
+          "icon": "🎯",
+          "tooltip": "E.g., research decks favour diagrams and code_snippet; manager reports favour stats and timeline."
+        },
+        {
+          "title": "Curated Examples",
+          "text": "Each super-skill ships with example deck JSON files that demonstrate the target output quality",
+          "icon": "📖",
+          "tooltip": "Examples serve as few-shot prompts — the AI agent learns the expected structure from real decks."
+        }
+      ],
+      "narration": "Super-skills are specialized agents built on top of the base render skill. Each one injects use-case-specific guidance: prescribed deck structure and slide ordering, preferred layouts and narration rules, and curated example decks that show the AI what good output looks like. Think of them as expert templates that shape both the content strategy and the visual choices.",
+      "notes": "This is the key differentiator — generic tool becomes expert tool."
+    },
+
+    {
+      "layout": "icon_flow",
+      "title": "How Super-Skills Work",
+      "icon": "logic",
+      "icon_size": 56,
+      "rows": [
+        {
+          "items": [
+            {"label": "User Prompt", "icon_file": "human", "sublabel": "\"Create a project report\"", "tooltip": "User describes what they need in natural language"},
+            {"label": "Super-Skill", "icon_file": "agent", "sublabel": "injects rules & examples", "tooltip": "Adds deck ordering, layout preferences, narration tone, and example JSONs"},
+            {"label": "AI Agent", "icon_file": "llm", "sublabel": "generates deck JSON", "tooltip": "Claude/Copilot follows super-skill guidance to produce structured JSON"}
+          ],
+          "arrows": ["activates", "guides"]
+        },
+        {
+          "items": [
+            {"label": "Polished Deck", "icon_file": "success", "sublabel": "consistent quality", "tooltip": "Output follows organizational standards and best practices for this use case"},
+            {"label": "HTML / PPTX", "icon_file": "document", "sublabel": "rendered output", "tooltip": "Same rendering pipeline — but the content is shaped by super-skill rules"},
+            {"label": "Render Engine", "icon_file": "build", "sublabel": "render_html.py", "tooltip": "Unchanged base renderer — super-skills only shape the JSON input"}
+          ],
+          "arrows": ["delivers", "produces"]
+        }
+      ],
+      "caption": "Super-skills shape the input (what JSON gets generated). The render engine is unchanged.",
+      "narration": "Here's how it flows. The user says something like 'create a project report'. That activates the project-report super-skill, which injects deck ordering rules, layout preferences, narration tone, and example JSONs into the AI agent's context. The agent generates structured JSON following those rules. Then the same render engine produces the HTML or PPTX. The super-skill shapes the input — the renderer is unchanged.",
+      "notes": "Architecture clarity — super-skills are prompt-layer, not code-layer."
+    },
+
+    {
+      "layout": "column_flow",
+      "title": "Planned Super-Skills",
+      "icon": "agent",
+      "columns": [
+        {
+          "label": "📋 Project Report",
+          "items": [
+            "Opens with status summary (stats)",
+            "Milestones & timeline",
+            "Risks & mitigations (checklist)",
+            "Next steps (key_points)",
+            "Tone: factual, concise",
+            "Length: 10–15 slides",
+            "Narration: 30–40 words/slide"
+          ]
+        },
+        {
+          "label": "🔬 Research / PoC Demo",
+          "items": [
+            "Opens with problem statement",
+            "Architecture diagram",
+            "Code snippets & data",
+            "Results (stats + charts)",
+            "Tone: technical, precise",
+            "Length: 12–20 slides",
+            "Narration: 40–60 words/slide"
+          ]
+        },
+        {
+          "label": "🗺️ Strategy / Roadmap",
+          "items": [
+            "Opens with vision (quote)",
+            "Goals (key_points)",
+            "Phased timeline",
+            "Resource plan (table)",
+            "Tone: aspirational, clear",
+            "Length: 15–25 slides",
+            "Narration: 40–50 words/slide"
+          ]
+        },
+        {
+          "label": "🎓 Training / Onboarding",
+          "items": [
+            "Opens with learning objectives",
+            "Step-by-step processes",
+            "Interactive diagrams",
+            "Practice exercises (checklist)",
+            "Tone: instructional, friendly",
+            "Length: 20–30 slides",
+            "Narration: 50–70 words/slide"
+          ]
+        }
+      ],
+      "narration": "We're planning four super-skills. Project Report — concise, factual, ten to fifteen slides with status stats and risk checklists. Research Demo — technical and precise, with architecture diagrams, code snippets, and data charts. Strategy Roadmap — aspirational, with timelines and resource tables. And Training — instructional and friendly, with step-by-step processes and interactive diagrams. Each has specific layout preferences, narration length, and example decks.",
+      "notes": "Four super-skills covering the main use cases. Each prescribes structure, tone, and length."
+    },
+
+    {
+      "layout": "table",
+      "title": "Super-Skill Guidance Dimensions",
+      "icon": "data-code-doc",
+      "headers": ["Dimension", "What It Controls", "Example"],
+      "rows": [
+        ["Deck Ordering", "Which slide types appear and in what sequence", "Project report: always status → milestones → risks → next steps"],
+        ["Layout Preferences", "Which of the 23 layouts to favour or avoid", "Research: prefer diagram, code_snippet, chart. Avoid: quote, person_grid"],
+        ["Narration Tone", "Voice style — formal, casual, technical, aspirational", "Manager report: factual and concise. Training: warm and instructional"],
+        ["Narration Length", "Words per slide — controls pacing", "Project report: 30–40 words. Training: 50–70 words"],
+        ["Visual Density", "How many items per slide, icon vs text ratio", "Strategy: sparse, big visuals. Research: dense, data-heavy"],
+        ["Required Sections", "Mandatory slides that must appear", "Every project report must have a risk checklist and next-steps slide"],
+        ["Example Decks", "Reference JSONs shipped with the super-skill", "2–3 real decks that demonstrate the target quality and structure"]
+      ],
+      "narration": "Each super-skill controls seven dimensions. Deck ordering — what slides appear and in what sequence. Layout preferences — which of the 23 layouts to favour or avoid. Narration tone and length. Visual density. Required sections that must always appear. And example decks that serve as few-shot templates for the AI agent.",
+      "notes": "This table defines what a super-skill specification looks like."
+    },
+
+    {
+      "layout": "two_column",
+      "title": "Super-Skill Example: Project Report",
+      "icon": "human-hierarchy",
+      "left": {
+        "title": "📐 Structure Rules",
+        "bullets": [
+          "Slide 1: Title with project badge",
+          "Slide 2: Status summary (stats layout)",
+          "Slide 3: Key achievements (checklist — done items)",
+          "Slide 4–6: Milestone timeline (timeline layout)",
+          "Slide 7: Risks & blockers (checklist — warn/fail items)",
+          "Slide 8: Dependencies (icon_grid or table)",
+          "Slide 9: Next steps (key_points)",
+          "Slide 10: Closing (title layout)"
+        ]
+      },
+      "right": {
+        "title": "🎯 Content Rules",
+        "bullets": [
+          "Narration: 30–40 words per slide, factual tone",
+          "Favour stats, timeline, checklist, table layouts",
+          "Avoid code_snippet, diagram, quote layouts",
+          "Every slide must have narration text",
+          "Use company icons from .assets/logos/",
+          "Status colours: green=done, amber=warn, red=fail",
+          "Maximum 15 slides total",
+          "Ship with 2 example project report JSONs"
+        ]
+      },
+      "narration": "Here's a concrete example. The project-report super-skill prescribes a ten-slide structure: title, status summary, achievements, milestones, risks, dependencies, next steps, and closing. Content rules specify thirty to forty words per slide in a factual tone, favouring stats and timeline layouts, avoiding code snippets and diagrams. It ships with two example JSONs that demonstrate the target quality.",
+      "notes": "Concrete enough for a colleague to implement this super-skill."
+    },
+
+    {
+      "layout": "section",
+      "title": "Roadmap: PoC → MVP → V2 → V3",
+      "subtitle": "phased plan · what ships when · who does what",
+      "narration": "Now the phased roadmap. How we take Presentation Forge from proof-of-concept to a product the team can rely on.",
+      "notes": "Section divider — roadmap"
+    },
+
+    {
+      "layout": "timeline",
+      "title": "Phased Delivery Plan",
+      "icon": "progression",
+      "phases": [
+        {
+          "name": "✅ PoC (Done)",
+          "time": "Jan–Apr 2026",
+          "items": [
+            "23 layouts — HTML + PPTX renderers",
+            "4 themes with runtime switcher",
+            "58 SVG icons + brand logos",
+            "Neural narration (edge-tts embedded audio)",
+            "JSON Schema validation",
+            "Comprehensive documentation",
+            "Windows + Mac verified"
+          ]
+        },
+        {
+          "name": "🎯 MVP",
+          "time": "May–Jun 2026",
+          "items": [
+            "Pytest suite — schema + render + layout fidelity",
+            "GitHub Actions CI — lint, test, render gates",
+            "pyproject.toml + pip-installable package",
+            "validate-deck CLI tool",
+            "First super-skill: Project Report",
+            "Windows + Mac CI matrix"
+          ]
+        },
+        {
+          "name": "🚀 V2",
+          "time": "Jul–Sep 2026",
+          "items": [
+            "Chart layout in PPTX",
+            "Mermaid diagram PNG fallback in PPTX",
+            "3 more super-skills (Research, Strategy, Training)",
+            "Live preview server (watch mode)",
+            "Python SDK — build decks programmatically",
+            "Linux CI verification"
+          ]
+        },
+        {
+          "name": "🌍 V3",
+          "time": "Q4 2026+",
+          "items": [
+            "REST API — render-as-a-service",
+            "Web UI for visual deck editing",
+            "Multi-language narration",
+            "Additional super-skills based on team needs",
+            "Video export with narration capture"
+          ]
+        }
+      ],
+      "narration": "Four phases. The PoC is done — 23 layouts, neural narration, verified on Windows and Mac. MVP runs May through June: automated tests, CI/CD, pip packaging, and the first super-skill for project reports. V2 in Q3 fills the PPTX gaps, adds more super-skills, and a live preview server. V3 in Q4 brings platform capabilities: REST API, web UI, multi-language narration, and additional super-skills based on what the team actually needs.",
+      "notes": "Note: super-skills are now integrated into the roadmap timeline."
+    },
+
+    {
+      "layout": "column_flow",
+      "title": "MVP — What Ships First",
+      "icon": "build",
+      "columns": [
+        {
+          "label": "🧪 Testing",
+          "items": [
+            "Schema validation tests",
+            "Example deck render tests",
+            "Layout fidelity checks",
+            "Narration audio generation",
+            "Windows + Mac CI matrix"
+          ]
+        },
+        {
+          "label": "⚙️ CI/CD",
+          "items": [
+            "GitHub Actions workflow",
+            "Lint on PR (flake8 + black)",
+            "Test on PR (pytest)",
+            "Example render gate",
+            "Schema sync checker"
+          ]
+        },
+        {
+          "label": "📦 Packaging",
+          "items": [
+            "pyproject.toml",
+            "pip install presentation-forge",
+            "Version pinning",
+            "CLI entry points",
+            "validate-deck command"
+          ]
+        },
+        {
+          "label": "🎯 First Super-Skill",
+          "items": [
+            "Project Report super-skill",
+            "Deck ordering rules",
+            "Layout + narration guidance",
+            "2 example deck JSONs",
+            "User-facing documentation"
+          ]
+        }
+      ],
+      "narration": "The MVP has four work streams. Testing — pytest suite with Windows and Mac CI matrix. CI/CD — GitHub Actions with lint, test, and render gates. Packaging — pip-installable with CLI entry points. And the first super-skill: project report, complete with deck ordering rules, narration guidance, and example JSONs.",
+      "notes": "Actionable breakdown — co-developer picks a stream and starts."
+    },
+
+    {
+      "layout": "comparison",
+      "title": "MVP vs V2 — What Can Wait",
+      "icon": "logic",
+      "left_title": "🎯 MVP (Must Have)",
+      "right_title": "🚀 V2 (Can Wait)",
+      "pros": [
+        "Automated tests (zero today → coverage)",
+        "CI pipeline (lint + test + render gate)",
+        "pip install (no manual path setup)",
+        "validate-deck CLI (catch errors early)",
+        "Project Report super-skill",
+        "Windows + Mac CI verification"
+      ],
+      "cons": [
+        "Charts in PPTX (HTML works fine)",
+        "Mermaid PNG in PPTX (code fallback OK)",
+        "3 more super-skills (1 is enough for MVP)",
+        "Live preview server (manual render is fast)",
+        "Python SDK (CLI is sufficient for now)",
+        "Linux CI (HTML already works there)"
+      ],
+      "narration": "Here's how to prioritize. MVP must-haves: tests, CI, pip packaging, deck validation, the project-report super-skill, and Windows plus Mac CI. Everything else can wait for V2 — charts in PPTX, additional super-skills, live preview, and Linux CI. If it doesn't have tests and CI, it's not an MVP.",
+      "notes": "Clear prioritization for the team."
+    },
+
+    {
+      "layout": "checklist",
+      "title": "Current Status",
+      "icon": "todo-list",
+      "two_col": true,
+      "items": [
+        {"status": "done", "label": "HTML renderer — 23 layouts", "detail": "Feature-complete with animations, tooltips, themes"},
+        {"status": "done", "label": "PPTX renderer — 22 layouts", "detail": "Missing chart layout only"},
+        {"status": "done", "label": "Neural narration (edge-tts)", "detail": "Embedded MP3 in HTML + PPTX"},
+        {"status": "done", "label": "4 built-in themes", "detail": "custom, dark, light, high-contrast"},
+        {"status": "done", "label": "58 SVG icons + logos", "detail": "Built-in catalog + brand assets"},
+        {"status": "done", "label": "Windows + Mac verified", "detail": "Both platforms tested manually"},
+        {"status": "done", "label": "Comprehensive documentation", "detail": "SKILL.md + 5 reference guides"},
+        {"status": "done", "label": "7 example decks", "detail": "All render successfully"},
+        {"status": "warn", "label": "No dependency pinning", "detail": "requirements.txt has no versions"},
+        {"status": "fail", "label": "Zero automated tests", "detail": "No pytest, no test files"},
+        {"status": "fail", "label": "No CI/CD pipeline", "detail": "No GitHub Actions"},
+        {"status": "fail", "label": "Not pip-installable", "detail": "No pyproject.toml"},
+        {"status": "todo", "label": "Project Report super-skill", "detail": "First super-skill to build"},
+        {"status": "todo", "label": "validate-deck CLI", "detail": "Check JSON before rendering"},
+        {"status": "todo", "label": "Developer onboarding guide", "detail": "How to add layouts, run tests"},
+        {"status": "todo", "label": "Chart in PPTX (V2)", "detail": "HTML-only today"}
+      ],
+      "narration": "Full status. Eight items done — rendering, narration, themes, icons, docs, and platform support. Critical gaps: zero tests, no CI, not pip-installable. MVP priorities: tests, CI, packaging, the project-report super-skill, and a deck validation tool.",
+      "notes": "Honest status."
+    },
+
+    {
+      "layout": "explain_split",
+      "title": "What the Co-Developer Will Own",
+      "icon": "human-relation",
+      "points": [
+        {
+          "icon": "🧪",
+          "title": "Testing & Quality Gates",
+          "body": "Build a pytest suite that renders every layout, checks output structure, and validates narration. Set up GitHub Actions CI with Windows + macOS runners, lint, and a render gate on every push."
+        },
+        {
+          "icon": "📦",
+          "title": "Packaging & Maintainability",
+          "body": "Add pyproject.toml with pinned dependencies, CLI entry points, and proper versioning. The goal: pip install and it just works — on both Windows and Mac. Keep the codebase clean and easy to extend."
+        },
+        {
+          "icon": "🎯",
+          "title": "First Super-Skill",
+          "body": "Implement the Project Report super-skill end-to-end: deck ordering rules, layout preferences, narration guidance, and 2 example JSONs. This proves the super-skill model works and becomes the template for all future ones."
+        },
+        {
+          "icon": "🔧",
+          "title": "Ongoing Maintenance",
+          "body": "Bug fixes, dependency updates, layout improvements based on user feedback. The codebase must remain understandable and well-tested — no one should need to reverse-engineer it to make changes."
+        }
+      ],
+      "caption": "One person, four responsibilities — bring this from PoC to a maintainable MVP.",
+      "narration": "Here's what the co-developer will own. Testing and quality gates — pytest suite, CI pipeline, render validation. Packaging and maintainability — pyproject, pinned deps, clean code. The first super-skill — project report, end-to-end. And ongoing maintenance — the codebase must stay understandable and well-tested.",
+      "notes": "Scoped for one person. Not open-source — internal tool, small team."
+    },
+
+    {
+      "layout": "section",
+      "title": "Layout Showcase",
+      "subtitle": "every layout in action · real examples",
+      "narration": "Now let me show you every layout type in action, so you see the full range of what's possible.",
+      "notes": "Section divider — layout showcase"
+    },
+
+    {
+      "layout": "bullets",
+      "title": "Bullets — The Workhorse Layout",
+      "icon": "document",
+      "bullets": [
+        {"text": "Default layout for talking points and summaries", "tooltip": "Most versatile — use when no visual layout fits better"},
+        {"text": "Supports plain strings or objects with tooltips", "tooltip": "Hover over any bullet to see this tooltip"},
+        {"text": "Optional callout box for key takeaways", "tooltip": "Highlighted box at the bottom of the slide"},
+        {"text": "Optional side_visual for inline Mermaid diagrams", "tooltip": "Adds a diagram column alongside the bullet list"},
+        {"text": "Reveal mode: bullets appear one-by-one on click", "tooltip": "Set reveal: true to animate bullet appearance"}
+      ],
+      "callout": "💡 Design rule: only use bullets when no visual layout (icon_grid, flow, key_points) fits the content better.",
+      "narration": "The bullets layout is the workhorse. It supports tooltips, an optional callout box, and even a side visual for Mermaid diagrams. But the design rule is — only fall back to bullets when no visual layout fits better.",
+      "notes": "Demonstrate bullets with tooltips and callout."
+    },
+
+    {
+      "layout": "two_column",
+      "title": "Two Column — Side-by-Side Concepts",
+      "icon": "logic",
+      "left": {
+        "title": "HTML Output",
+        "bullets": [
+          "Self-contained single file",
+          "All 23 layouts supported",
+          "Embedded neural narration",
+          "Interactive features (zoom, search)",
+          "Theme cycling at runtime"
+        ]
+      },
+      "right": {
+        "title": "PPTX Output",
+        "bullets": [
+          "Native PowerPoint format",
+          "22 layouts (no chart yet)",
+          "Embedded MP3 narration",
+          "Editable by anyone",
+          "Theme import from existing PPTX"
+        ]
+      },
+      "narration": "The two-column layout puts concepts side by side. Here — HTML versus PPTX output. HTML is richer with all 23 layouts and interactivity. PPTX is the handoff format, native PowerPoint, editable by anyone.",
+      "notes": "Real comparison content."
+    },
+
+    {
+      "layout": "quote",
+      "text": "The best presentation tool is the one where you spend your time on the message, not the formatting.",
+      "attribution": "Presentation Forge Design Philosophy",
+      "icon": "human-idea",
+      "narration": "This captures the core philosophy. Spend time on the message, not the formatting.",
+      "notes": "Quote layout."
+    },
+
+    {
+      "layout": "image_text",
+      "title": "Image Text — Visuals Meet Content",
+      "subtitle": "Architecture diagram alongside explanation",
+      "image": "../../.assets/images/architecture.svg",
+      "image_side": "left",
+      "body": "The image_text layout pairs a visual with structured text. Perfect for architecture diagrams, screenshots, or illustrations from the .assets/images/ pool.",
+      "bullets": [
+        "Image on left or right (image_side field)",
+        "Body text + bullet points alongside",
+        "SVG and PNG images supported",
+        "Path relative to rendered HTML file"
+      ],
+      "narration": "The image-text layout pairs a visual with content. Here we show an architecture illustration alongside bullet points. Great for diagrams or screenshots that need explanation.",
+      "notes": "Uses a real asset from .assets/images/."
+    },
+
+    {
+      "layout": "step_by_step",
+      "title": "Step by Step — Getting Started",
+      "icon": "progression",
+      "steps": [
+        {"title": "Install dependencies", "body": "pip install -r requirements.txt", "icon": "📦"},
+        {"title": "Create deck JSON", "body": "Write content or ask AI to generate it", "icon": "📝"},
+        {"title": "Choose a theme", "body": "custom, dark, light, or high-contrast", "icon": "🎨"},
+        {"title": "Render to HTML", "body": "python render_html.py deck.json --open", "icon": "⚡"},
+        {"title": "Review and iterate", "body": "Edit JSON, re-render, repeat", "icon": "🔄"},
+        {"title": "Share the result", "body": "Self-contained HTML — send to anyone", "icon": "🚀"}
+      ],
+      "narration": "Step-by-step shows sequential processes. Here's the getting-started guide: install, create JSON, pick a theme, render, iterate, share.",
+      "notes": "Step-by-step layout demo."
+    },
+
+    {
+      "layout": "cycle",
+      "title": "Continuous Improvement Loop",
+      "icon": "progression",
+      "steps": [
+        {"label": "Author", "text": "Create deck JSON"},
+        {"label": "Render", "text": "Generate HTML/PPTX"},
+        {"label": "Review", "text": "Check output quality"},
+        {"label": "Feedback", "text": "Report issues & ideas"},
+        {"label": "Improve", "text": "Fix renderer / add layouts"}
+      ],
+      "arrow_labels": ["triggers", "produces", "identifies", "drives", "enables"],
+      "body": "Every deck authored is a test case. Every bug report improves the renderer. The tool gets better the more people use it.",
+      "narration": "The cycle layout shows circular processes. Here — every deck authored is a test case, every bug report drives a fix, every feature request shapes the roadmap. The more people use it, the better it gets.",
+      "notes": "Cycle layout demo + adoption message."
+    },
+
+    {
+      "layout": "diagram",
+      "title": "Architecture Overview",
+      "icon": "logic",
+      "mermaid": "graph LR\n  A[Deck JSON] --> B[Schema Validator]\n  B --> C{Format?}\n  C -->|HTML| D[render_html.py]\n  C -->|PPTX| E[render_pptx.py]\n  D --> F[edge-tts]\n  E --> F\n  F --> G[HTML Output]\n  F --> H[PPTX Output]",
+      "caption": "Single JSON input → multiple output formats. Shared theme engine and layout renderers.",
+      "side_text": "JSON goes in, gets validated, then routes to HTML or PPTX. Both share the same theme engine and layout catalog. Narration is generated once and embedded in the output.",
+      "tooltips": {
+        "Schema Validator": "JSON Schema Draft-07 — catches errors before rendering",
+        "render_html.py": "~4200 lines — self-contained HTML with CSS, JS, audio",
+        "render_pptx.py": "~2100 lines — native PowerPoint via python-pptx",
+        "edge-tts": "Microsoft Neural TTS — natural MP3 audio from text",
+        "Theme Engine": "4 themes + custom CSS + runtime cycling"
+      },
+      "narration": "The diagram layout renders interactive Mermaid charts. Click to zoom, hover for tooltips. Here's the architecture — JSON validated, routed to HTML or PPTX, with shared theme engine, layout renderers, and narration pipeline.",
+      "notes": "Diagram layout demo — interactive."
+    },
+
+    {
+      "layout": "person_grid",
+      "title": "Person Grid — Team Credits",
+      "icon": "users",
+      "cols": 4,
+      "people": [
+        {"name": "Owner contributors", "role": "Creator & Product Owner", "detail": "Architecture, design, vision"},
+        {"name": "AI Agent", "role": "Co-Author", "detail": "JSON generation, layout selection, narration"},
+        {"name": "Co-Developer", "role": "MVP Engineer", "detail": "Tests, CI/CD, packaging, super-skills"},
+        {"name": "Target Users", "role": "Feedback & Validation", "detail": "Managers & engineers using the tool"}
+      ],
+      "narration": "Person-grid shows the team. Me as product owner, an AI co-author, and a co-developer who will own testing, CI, packaging, and the first super-skill — taking this from proof-of-concept to a maintainable MVP.",
+      "notes": "Person grid — small team, not open-source."
+    },
+
+    {
+      "layout": "section",
+      "title": "Next Steps",
+      "subtitle": "what to do · starting today",
+      "narration": "Let's wrap up with concrete next steps.",
+      "notes": "Section divider — closing"
+    },
+
+    {
+      "layout": "key_points",
+      "title": "Your First Actions",
+      "icon": "starting-your-learning",
+      "points": [
+        {
+          "title": "Try It Now",
+          "text": "Clone the repo, install requirements, render an example deck — see what it produces on your machine.",
+          "icon_file": "terminal",
+          "tooltip": "git clone → pip install -r requirements.txt → python render_html.py examples/decks/layout-gallery.json --open"
+        },
+        {
+          "title": "Use It for a Real Deck",
+          "text": "Pick an upcoming presentation and build it with Presentation Forge. Real usage finds real gaps.",
+          "icon_file": "document",
+          "tooltip": "Copy an example JSON, adapt the content, render and share — the best way to evaluate the tool"
+        },
+        {
+          "title": "Own the MVP Track",
+          "text": "If you're the co-developer: start with tests and CI — that's the foundation everything else builds on.",
+          "icon_file": "build",
+          "tooltip": "Tests first, then packaging, then the first super-skill. See the co-developer slide for the full scope."
+        }
+      ],
+      "narration": "Three next steps. Try it — clone the repo and render an example. Use it for a real upcoming presentation. For the co-developer: start with tests and CI — that's the foundation.",
+      "notes": "Concrete, actionable closing."
+    },
+
+    {
+      "layout": "title",
+      "title": "Ready for the Next Step",
+      "subtitle": "Owner contributors · HAAL AI · Internal Tool",
+      "badge": "Presentation Forge · PoC → MVP",
+      "badge_color": "#0f1a2e",
+      "badge_text_color": "#60a5fa",
+      "icon": "success",
+      "narration": "That's the plan. Presentation Forge is feature-complete at the proof-of-concept level. The team is in place — now we execute the roadmap to make it production-ready and maintainable.",
+      "notes": "Closing slide — internal tool, not open source."
+    }
+  ]
+}

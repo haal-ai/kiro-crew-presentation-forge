@@ -1,0 +1,95 @@
+{
+  "$schema": "../../.agents/skills/render-presentation-slide/deck.schema.json",
+  "title": "PPTX Workflow Example",
+  "company": "haal-ai",
+  "author": "GitHub Copilot",
+  "date": "2026-04-21",
+  "maturity": "Production",
+  "confidentiality": "Internal",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "PPTX Workflow",
+      "subtitle": "Export PowerPoint once the deck is stable enough to share",
+      "badge": "packaging and handoff"
+    },
+    {
+      "layout": "agenda",
+      "title": "What PPTX is for in this platform",
+      "items": [
+        {"label": "Shareability", "sublabel": "email, meeting rooms, external handoff"},
+        {"label": "Editability", "sublabel": "native PowerPoint file"},
+        {"label": "Portability", "sublabel": "assets and narration can travel with the deck"}
+      ]
+    },
+    {
+      "layout": "section",
+      "title": "PPTX should come late",
+      "subtitle": "The deck is cheaper to improve before you package it"
+    },
+    {
+      "layout": "icon_grid",
+      "title": "A handoff deck often needs brand context",
+      "cols": 5,
+      "icon_size": 64,
+      "items": [
+        {"label": "GitHub", "icon_file": "github"},
+        {"label": "Microsoft", "icon_file": "microsoft"},
+        {"label": "Google", "icon_file": "google"},
+        {"label": "Oracle", "icon_file": "oracle"},
+        {"label": "PostgreSQL", "icon_file": "postgresql"}
+      ],
+      "caption": "Brand assets can be used via icon_file when the logo exists in .assets/logos."
+    },
+    {
+      "layout": "image_text",
+      "title": "Pick layouts that export cleanly and communicate fast",
+      "subtitle": "A shareable deck benefits from deliberate, familiar structure",
+      "image": "../../.assets/images/architecture.svg",
+      "image_side": "left",
+      "body": "For a PPTX-oriented deck, prefer layouts that remain strong when shared offline or opened by someone who never saw the HTML version.",
+      "bullets": [
+        "flow for concise process explanation",
+        "table for reference comparisons",
+        "image_text for one strong visual plus message"
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Recommended packaging sequence",
+      "steps": [
+        {"label": "Finalize", "bullets": ["titles", "order", "density"]},
+        {"label": "Export PPTX", "bullets": ["theme", "assets", "optional narration"]},
+        {"label": "Hand off", "bullets": ["share file", "present or review"]}
+      ],
+      "body": "If the deck is still changing structurally, go back to HTML before exporting again."
+    },
+    {
+      "layout": "table",
+      "title": "Format decision guide",
+      "headers": ["Need", "Prefer", "Why"],
+      "rows": [
+        ["fast iteration", "HTML", "browser loop is cheaper"],
+        ["voice-first playback", "HTML or PPTX", "depends on packaging target"],
+        ["offline shareable file", "PPTX", "native PowerPoint package"],
+        ["rich chart visual", "HTML", "chart is not native in PPTX yet"]
+      ]
+    },
+    {
+      "layout": "checklist",
+      "title": "Export only when this checklist is green",
+      "items": [
+        {"status": "done", "label": "deck content is stable"},
+        {"status": "done", "label": "assets resolve correctly"},
+        {"status": "done", "label": "layout choices are final"},
+        {"status": "warn", "label": "avoid HTML-only chart dependency", "detail": "use alternative layouts if PPTX fidelity matters"},
+        {"status": "todo", "label": "generate narration audio if required"}
+      ]
+    },
+    {
+      "layout": "title",
+      "title": "PPTX as packaging",
+      "subtitle": "Use it when the deck is ready to travel, not while you are still discovering what it should say."
+    }
+  ]
+}

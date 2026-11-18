@@ -1,0 +1,2169 @@
+{
+  "title": "Agent Commanders",
+  "author": "Owner contributors",
+  "date": "2026-10-28",
+  "meta": {
+    "theme": "custom"
+  },
+  "pptx": {
+    "animate": "none",
+    "transition": "fade"
+  },
+  "slides": [
+    {
+      "layout": "scene",
+      "title": "Agent Commanders",
+      "surface": "light",
+      "composition": "editorial-cover",
+      "elements": [
+        {
+          "kind": "rect",
+          "id": "sidebar",
+          "x": 900,
+          "y": 0,
+          "w": 380,
+          "h": 720,
+          "fill": "navy"
+        },
+        {
+          "kind": "text",
+          "id": "label",
+          "x": 64,
+          "y": 56,
+          "w": 750,
+          "h": 40,
+          "text": "A MANAGEMENT PERSPECTIVE",
+          "font_size": 22,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 140,
+          "w": 800,
+          "h": 245,
+          "text": "Agent\nCommanders",
+          "font_size": 96,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "definition",
+          "x": 64,
+          "y": 420,
+          "w": 750,
+          "h": 105,
+          "text": "One place to direct AI work\nand review its results.",
+          "font_size": 38,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "category",
+          "x": 64,
+          "y": 568,
+          "w": 730,
+          "h": 60,
+          "text": "A working term, not an established industry category.",
+          "font_size": 23,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "right-label",
+          "x": 940,
+          "y": 128,
+          "w": 290,
+          "h": 45,
+          "text": "THE WORKSPACE",
+          "font_size": 21,
+          "color": "paper",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "right-words",
+          "x": 940,
+          "y": 230,
+          "w": 290,
+          "h": 230,
+          "text": "Objectives\nSessions\nEvidence",
+          "font_size": 38,
+          "color": "paper",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "presenter",
+          "x": 64,
+          "y": 630,
+          "w": 790,
+          "h": 28,
+          "text": "Owner contributors | 28 October 2026",
+          "font_size": 20,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "The paper uses Agent Commander as a working term. It describes an interface from which a person can start, organize, supervise and coordinate several AI agents or sessions. Product inclusion does not imply that every candidate implements all the capabilities described.\n\nThe managerial question is how ongoing AI work can be made understandable and controllable. This presentation explains the category and a way to evaluate it. It does not establish market adoption or a product ranking.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "From steps to objectives",
+      "surface": "dark",
+      "composition": "attention-shift",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "The work shifts\nfrom steps to objectives",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "before-label",
+          "x": 64,
+          "y": 220,
+          "w": 500,
+          "h": 44,
+          "text": "CODING ASSISTANCE",
+          "font_size": 23,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "after-label",
+          "x": 740,
+          "y": 220,
+          "w": 475,
+          "h": 44,
+          "text": "MANAGING OBJECTIVES",
+          "font_size": 23,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "person",
+          "x": 64,
+          "y": 310,
+          "w": 190,
+          "h": 90,
+          "text": "Person",
+          "fill": "surface",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line",
+          "bold": true,
+          "continuity": "supervisor"
+        },
+        {
+          "kind": "node",
+          "id": "research",
+          "x": 360,
+          "y": 280,
+          "w": 250,
+          "h": 70,
+          "text": "Research",
+          "fill": "none",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line",
+          "padding": 18
+        },
+        {
+          "kind": "edge",
+          "id": "assign-research",
+          "from": "person",
+          "to": "research",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "node",
+          "id": "change",
+          "x": 360,
+          "y": 380,
+          "w": 250,
+          "h": 70,
+          "text": "Change",
+          "fill": "none",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line",
+          "padding": 18
+        },
+        {
+          "kind": "edge",
+          "id": "assign-change",
+          "from": "person",
+          "to": "change",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "node",
+          "id": "test",
+          "x": 360,
+          "y": 480,
+          "w": 250,
+          "h": 70,
+          "text": "Test",
+          "fill": "none",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line",
+          "padding": 18
+        },
+        {
+          "kind": "edge",
+          "id": "assign-test",
+          "from": "person",
+          "to": "test",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "node",
+          "id": "objective",
+          "x": 740,
+          "y": 300,
+          "w": 470,
+          "h": 175,
+          "text": "An agreed result\nwith limits and evidence",
+          "fill": "surface",
+          "font_size": 34,
+          "color": "ink",
+          "stroke": "accent",
+          "padding": 30,
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "left-detail",
+          "x": 64,
+          "y": 590,
+          "w": 540,
+          "h": 50,
+          "text": "The person directs each action.",
+          "font_size": 26,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "right-detail",
+          "x": 740,
+          "y": 540,
+          "w": 470,
+          "h": 90,
+          "text": "The person follows progress\nand reviews the result.",
+          "font_size": 28,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "Potential scope: requirements through maintenance. Adoption is not measured by the paper.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "In a traditional workflow, the editor and terminal are the main working environment, with AI assisting individual activities. An agent-first workspace puts objectives, assignments and supervision at the centre. Editors and terminals remain useful execution tools.\n\nThis could affect requirements, research, design, testing, documentation and maintenance as well as implementation. The paper interprets product developments as a signal of change. It contains no validated market study showing how widely this way of working has been adopted. Avoid presenting the shift as universal or inevitable.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "The workspace connects the work",
+      "surface": "dark",
+      "composition": "layered-workspace",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "The workspace connects the work",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "rect",
+          "id": "boundary",
+          "x": 64,
+          "y": 218,
+          "w": 1152,
+          "h": 390,
+          "fill": "none",
+          "stroke": "line",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "id": "boundary-label",
+          "x": 90,
+          "y": 236,
+          "w": 620,
+          "h": 45,
+          "text": "CONCEPTUAL COMMANDER WORKSPACE",
+          "font_size": 23,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "user",
+          "x": 480,
+          "y": 135,
+          "w": 320,
+          "h": 66,
+          "text": "Person",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "accent",
+          "continuity": "supervisor"
+        },
+        {
+          "kind": "node",
+          "id": "sessions",
+          "x": 100,
+          "y": 324,
+          "w": 320,
+          "h": 84,
+          "text": "Sessions and projects",
+          "fill": "surface",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "specialists",
+          "x": 480,
+          "y": 324,
+          "w": 320,
+          "h": 84,
+          "text": "Specialists",
+          "fill": "surface",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "capabilities",
+          "x": 860,
+          "y": 324,
+          "w": 320,
+          "h": 84,
+          "text": "Tools and applications",
+          "fill": "surface",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "schedules",
+          "x": 100,
+          "y": 520,
+          "w": 320,
+          "h": 75,
+          "text": "Schedules and workflows",
+          "fill": "none",
+          "font_size": 25,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "knowledge",
+          "x": 480,
+          "y": 520,
+          "w": 320,
+          "h": 75,
+          "text": "Memory and knowledge",
+          "fill": "none",
+          "font_size": 25,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "artifacts",
+          "x": 860,
+          "y": 520,
+          "w": 320,
+          "h": 75,
+          "text": "Artifacts and reviews",
+          "fill": "none",
+          "font_size": 25,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "edge",
+          "id": "direct",
+          "from": "user",
+          "to": "specialists",
+          "from_side": "bottom",
+          "to_side": "top"
+        },
+        {
+          "kind": "edge",
+          "id": "retain",
+          "from": "specialists",
+          "to": "knowledge",
+          "from_side": "bottom",
+          "to_side": "top"
+        },
+        {
+          "kind": "edge",
+          "id": "execute",
+          "from": "sessions",
+          "to": "schedules",
+          "from_side": "bottom",
+          "to_side": "top"
+        },
+        {
+          "kind": "edge",
+          "id": "deliver",
+          "from": "capabilities",
+          "to": "artifacts",
+          "from_side": "bottom",
+          "to_side": "top"
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 620,
+          "w": 1140,
+          "h": 30,
+          "text": "Conceptual relationships. Capability availability varies by product and harness.",
+          "font_size": 17,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "The workspace connects several kinds of information that are often spread across separate chats and tools. Session management organizes conversations and projects. Execution capabilities include tools, applications, schedules and reusable workflows. Memory, source knowledge and artifacts preserve useful information beyond one conversation.\n\nThese are capability areas to inspect, not a statement that every candidate supports each one. A visible control alone does not prove that the underlying operation is supported by the chosen harness. For a manager, the first test is whether the workspace gives an accurate picture of ongoing work and outstanding decisions.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 2, 3, 4, 6, 7, 11 and 13.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "beats": [
+        {
+          "label": "Complete explanation",
+          "focus": []
+        },
+        {
+          "label": "Organize the work",
+          "focus": [
+            "sessions",
+            "specialists",
+            "capabilities",
+            "direct",
+            "user"
+          ]
+        },
+        {
+          "label": "Retain state and results",
+          "focus": [
+            "schedules",
+            "knowledge",
+            "artifacts",
+            "execute",
+            "retain",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "scene",
+      "title": "A reported defect becomes a reviewable change",
+      "surface": "light",
+      "composition": "worked-example",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 60,
+          "w": 470,
+          "h": 200,
+          "text": "A defect\nis reported.",
+          "font_size": 68,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "premise",
+          "x": 64,
+          "y": 312,
+          "w": 430,
+          "h": 150,
+          "text": "Define the intended result.\nMake the work inspectable.\nAccept it against evidence.",
+          "font_size": 30,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "qualification",
+          "x": 64,
+          "y": 560,
+          "w": 430,
+          "h": 80,
+          "text": "Illustrative workflow.\nNot a demonstrated product result.",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "ellipse",
+          "id": "define-number",
+          "x": 570,
+          "y": 100,
+          "w": 62,
+          "h": 62,
+          "fill": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "define-n",
+          "x": 570,
+          "y": 115,
+          "w": 62,
+          "h": 40,
+          "text": "01",
+          "font_size": 26,
+          "color": "on_accent",
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "kind": "text",
+          "id": "define",
+          "x": 665,
+          "y": 100,
+          "w": 550,
+          "h": 48,
+          "text": "Define",
+          "font_size": 34,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "define-detail",
+          "x": 665,
+          "y": 153,
+          "w": 550,
+          "h": 70,
+          "text": "Defect, scope and acceptance criteria",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "ellipse",
+          "id": "investigate-number",
+          "x": 570,
+          "y": 235,
+          "w": 62,
+          "h": 62,
+          "fill": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "investigate-n",
+          "x": 570,
+          "y": 250,
+          "w": 62,
+          "h": 40,
+          "text": "02",
+          "font_size": 26,
+          "color": "on_accent",
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "kind": "text",
+          "id": "investigate",
+          "x": 665,
+          "y": 235,
+          "w": 550,
+          "h": 48,
+          "text": "Investigate",
+          "font_size": 34,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "investigate-detail",
+          "x": 665,
+          "y": 288,
+          "w": 550,
+          "h": 70,
+          "text": "Reproduce the problem and inspect code",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "edge",
+          "id": "investigate-link",
+          "from": "define-number",
+          "to": "investigate-number",
+          "from_side": "bottom",
+          "to_side": "top",
+          "color": "line"
+        },
+        {
+          "kind": "ellipse",
+          "id": "fix-number",
+          "x": 570,
+          "y": 370,
+          "w": 62,
+          "h": 62,
+          "fill": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "fix-n",
+          "x": 570,
+          "y": 385,
+          "w": 62,
+          "h": 40,
+          "text": "03",
+          "font_size": 26,
+          "color": "on_accent",
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "kind": "text",
+          "id": "fix",
+          "x": 665,
+          "y": 370,
+          "w": 550,
+          "h": 48,
+          "text": "Fix and test",
+          "font_size": 34,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "fix-detail",
+          "x": 665,
+          "y": 423,
+          "w": 550,
+          "h": 70,
+          "text": "A change with test evidence",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "edge",
+          "id": "fix-link",
+          "from": "investigate-number",
+          "to": "fix-number",
+          "from_side": "bottom",
+          "to_side": "top",
+          "color": "line"
+        },
+        {
+          "kind": "ellipse",
+          "id": "review-number",
+          "x": 570,
+          "y": 505,
+          "w": 62,
+          "h": 62,
+          "fill": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "review-n",
+          "x": 570,
+          "y": 520,
+          "w": 62,
+          "h": 40,
+          "text": "04",
+          "font_size": 26,
+          "color": "on_accent",
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "kind": "text",
+          "id": "review",
+          "x": 665,
+          "y": 505,
+          "w": 550,
+          "h": 48,
+          "text": "Review",
+          "font_size": 34,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "review-detail",
+          "x": 665,
+          "y": 558,
+          "w": 550,
+          "h": 70,
+          "text": "A person accepts the result",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "edge",
+          "id": "review-link",
+          "from": "fix-number",
+          "to": "review-number",
+          "from_side": "bottom",
+          "to_side": "top",
+          "color": "line"
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "Success is an accepted result, not just a worker report.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "This is a constructed example that combines needs described in the paper. It is not evidence that a named product has performed this sequence successfully. A manager or developer sets the intended result, the relevant repository, limits on actions and acceptance criteria. Work then produces a reviewable change and test evidence.\n\nThe LLM selects the next action from capabilities placed in its context. The agent executes the requested tools through the harness and returns their results. A human remains responsible for accepting the outcome. Running a test is evidence about the tested behaviour, not proof that every defect has been removed.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 13, 16 and 18.2 through 18.5.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "Parallel work and coordinated work differ",
+      "surface": "dark",
+      "composition": "coordination-lanes",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "Several sessions are not yet\na coordinated workflow",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "parallel-label",
+          "x": 64,
+          "y": 210,
+          "w": 1140,
+          "h": 40,
+          "text": "PARALLEL SESSIONS | THE PERSON CONNECTS THE RESULTS",
+          "font_size": 22,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "parallel-user",
+          "x": 64,
+          "y": 280,
+          "w": 230,
+          "h": 70,
+          "text": "Person",
+          "fill": "surface",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "parallel-a",
+          "x": 540,
+          "y": 260,
+          "w": 290,
+          "h": 70,
+          "text": "Research session",
+          "fill": "none",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "parallel-b",
+          "x": 900,
+          "y": 340,
+          "w": 310,
+          "h": 70,
+          "text": "Change session",
+          "fill": "none",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "edge",
+          "id": "pa",
+          "from": "parallel-user",
+          "to": "parallel-a",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "pb",
+          "from": "parallel-user",
+          "to": "parallel-b",
+          "from_side": "right",
+          "to_side": "left",
+          "color": "line"
+        },
+        {
+          "kind": "text",
+          "id": "parallel-note",
+          "x": 64,
+          "y": 375,
+          "w": 720,
+          "h": 40,
+          "text": "The person combines the independent results.",
+          "font_size": 20,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "coordinated-label",
+          "x": 64,
+          "y": 430,
+          "w": 1140,
+          "h": 40,
+          "text": "COORDINATED WORK | ASSIGNMENTS AND FOLLOW-UP",
+          "font_size": 22,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "objective",
+          "x": 64,
+          "y": 505,
+          "w": 230,
+          "h": 80,
+          "text": "Objective",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "accent"
+        },
+        {
+          "kind": "node",
+          "id": "delegation",
+          "x": 390,
+          "y": 505,
+          "w": 270,
+          "h": 80,
+          "text": "Delegation",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "accent"
+        },
+        {
+          "kind": "node",
+          "id": "report",
+          "x": 760,
+          "y": 505,
+          "w": 210,
+          "h": 80,
+          "text": "Reports",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "accent"
+        },
+        {
+          "kind": "node",
+          "id": "acceptance",
+          "x": 1060,
+          "y": 505,
+          "w": 160,
+          "h": 80,
+          "text": "Review",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "accent"
+        },
+        {
+          "kind": "edge",
+          "id": "cd",
+          "from": "objective",
+          "to": "delegation",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "cr",
+          "from": "delegation",
+          "to": "report",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "ca",
+          "from": "report",
+          "to": "acceptance",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 620,
+          "w": 1140,
+          "h": 30,
+          "text": "The LLM directs delegation. Agents execute tool requests through the harness.",
+          "font_size": 17,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "The source makes a clear distinction between managing several independent sessions and having an agent coordinate other agents. Both may be useful, but they offer different levels of coordination. In independent sessions the user carries the responsibility for bringing outputs together.\n\nIn a conductor workflow, the LLM directs delegation through the available tools. Agents execute those instructions and return reports. Inspect task assignments, dependencies and acceptance records. A worker saying it finished is different from evidence that the result was accepted. Coordination features should be tested with a real dependency and a failed or incomplete worker result.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 2.5, 5.6 and 13.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "beats": [
+        {
+          "label": "Complete explanation",
+          "focus": []
+        },
+        {
+          "label": "Independent sessions",
+          "focus": [
+            "parallel-user",
+            "parallel-a",
+            "parallel-b",
+            "pa",
+            "pb",
+            "parallel-note"
+          ]
+        },
+        {
+          "label": "Tracked dependencies",
+          "focus": [
+            "objective",
+            "delegation",
+            "report",
+            "acceptance",
+            "cd",
+            "cr",
+            "ca"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "scene",
+      "title": "History, memory and knowledge are different",
+      "surface": "light",
+      "composition": "typographic-triptych",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "History, memory and knowledge are different",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "history",
+          "x": 64,
+          "y": 200,
+          "w": 350,
+          "h": 80,
+          "text": "History",
+          "font_size": 52,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "history-detail",
+          "x": 64,
+          "y": 310,
+          "w": 350,
+          "h": 110,
+          "text": "What was discussed\nand done",
+          "font_size": 29,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "memory",
+          "x": 465,
+          "y": 200,
+          "w": 350,
+          "h": 80,
+          "text": "Memory",
+          "font_size": 52,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "memory-detail",
+          "x": 465,
+          "y": 310,
+          "w": 350,
+          "h": 110,
+          "text": "Selected facts, decisions\nand corrections",
+          "font_size": 29,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "knowledge",
+          "x": 865,
+          "y": 200,
+          "w": 350,
+          "h": 80,
+          "text": "Knowledge",
+          "font_size": 52,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "knowledge-detail",
+          "x": 865,
+          "y": 310,
+          "w": 350,
+          "h": 110,
+          "text": "Source documents\nwith references",
+          "font_size": 29,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "rect",
+          "id": "divider-a",
+          "x": 420,
+          "y": 180,
+          "w": 2,
+          "h": 260,
+          "fill": "line"
+        },
+        {
+          "kind": "rect",
+          "id": "divider-b",
+          "x": 820,
+          "y": 180,
+          "w": 2,
+          "h": 260,
+          "fill": "line"
+        },
+        {
+          "kind": "rect",
+          "id": "takeaway-band",
+          "x": 0,
+          "y": 510,
+          "w": 1280,
+          "h": 150,
+          "fill": "navy"
+        },
+        {
+          "kind": "text",
+          "id": "takeaway",
+          "x": 64,
+          "y": 538,
+          "w": 1150,
+          "h": 60,
+          "text": "Retaining information does not retrain the model.",
+          "font_size": 37,
+          "color": "paper",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "control",
+          "x": 64,
+          "y": 603,
+          "w": 1140,
+          "h": 37,
+          "text": "Inspect ownership, access, correction and deletion.",
+          "font_size": 23,
+          "color": "paper",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "A long transcript, a reusable specialist prompt and persistent specialist memory are different things. Memory retains selected information for later retrieval. A knowledge library retains source material that can support referenced answers. Neither mechanism implies retraining the underlying model.\n\nManagers should check which information is shared, which belongs to a particular specialist, and how users can inspect and correct it. A no-memory session is also distinct from deleting its transcript. Local storage does not establish that embedding generation, retrieval processing or model inference all occur locally. Company knowledge packages should not copy another user's unrelated private conversations or credentials.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 2.6, 5 and 11.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "A result should outlive its conversation",
+      "surface": "dark",
+      "composition": "artifact-closeup",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "A result should outlive\nits conversation",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "produce",
+          "x": 64,
+          "y": 235,
+          "w": 220,
+          "h": 52,
+          "text": "Produce",
+          "font_size": 36,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "produce-detail",
+          "x": 295,
+          "y": 242,
+          "w": 400,
+          "h": 62,
+          "text": "A usable document or analysis",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "review",
+          "x": 64,
+          "y": 330,
+          "w": 220,
+          "h": 52,
+          "text": "Review",
+          "font_size": 36,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "review-detail",
+          "x": 295,
+          "y": 337,
+          "w": 400,
+          "h": 62,
+          "text": "Comments and corrections",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "retain",
+          "x": 64,
+          "y": 425,
+          "w": 220,
+          "h": 52,
+          "text": "Retain",
+          "font_size": 36,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "retain-detail",
+          "x": 295,
+          "y": 432,
+          "w": 400,
+          "h": 62,
+          "text": "Versions, sources and a location",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "reuse",
+          "x": 64,
+          "y": 520,
+          "w": 220,
+          "h": 52,
+          "text": "Reuse",
+          "font_size": 36,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "reuse-detail",
+          "x": 295,
+          "y": 527,
+          "w": 400,
+          "h": 62,
+          "text": "An input to later work",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "rect",
+          "id": "document",
+          "x": 810,
+          "y": 180,
+          "w": 360,
+          "h": 425,
+          "fill": "paper",
+          "radius": 3
+        },
+        {
+          "kind": "text",
+          "id": "doc-label",
+          "x": 840,
+          "y": 216,
+          "w": 300,
+          "h": 34,
+          "text": "ILLUSTRATIVE ARTIFACT",
+          "font_size": 18,
+          "color": "navy",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "doc-title",
+          "x": 840,
+          "y": 280,
+          "w": 290,
+          "h": 90,
+          "text": "Investigation\nreport",
+          "font_size": 36,
+          "color": "navy",
+          "bold": true
+        },
+        {
+          "kind": "rect",
+          "id": "doc-rule",
+          "x": 840,
+          "y": 402,
+          "w": 280,
+          "h": 3,
+          "fill": "line"
+        },
+        {
+          "kind": "text",
+          "id": "doc-version",
+          "x": 840,
+          "y": 430,
+          "w": 280,
+          "h": 95,
+          "text": "Version history\nSources and test evidence\nReview comments",
+          "font_size": 22,
+          "color": "navy",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "Publication is a separate delivery decision with an intended audience.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "Artifacts are usable outputs rather than merely messages in a conversation. The paper asks for persistence, organization, preview, editing, comments, version history and reuse as inputs to later sessions. Supported formats and editing depth vary.\n\nA link to download a file is different from an integrated editable artifact. A generated website preview is different from publication to the intended audience. Review should establish where the output is stored, whether it can be opened after the session is archived and how an earlier version can be restored. Publication and withdrawal need explicit controls.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 3.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "Ongoing work needs visible supervision",
+      "surface": "dark",
+      "composition": "oversight-orbit",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "Ongoing work needs visible supervision",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "ellipse",
+          "id": "centre",
+          "x": 438,
+          "y": 245,
+          "w": 405,
+          "h": 198,
+          "fill": "none",
+          "stroke": "line"
+        },
+        {
+          "kind": "text",
+          "id": "centre-text",
+          "x": 465,
+          "y": 298,
+          "w": 352,
+          "h": 100,
+          "text": "User stays\nin control",
+          "font_size": 36,
+          "color": "ink",
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "kind": "node",
+          "id": "request",
+          "x": 490,
+          "y": 145,
+          "w": 300,
+          "h": 76,
+          "text": "Request or schedule",
+          "fill": "none",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "accent",
+          "align": "center"
+        },
+        {
+          "kind": "node",
+          "id": "run",
+          "x": 940,
+          "y": 310,
+          "w": 275,
+          "h": 85,
+          "text": "Run within limits",
+          "fill": "none",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "accent",
+          "align": "center"
+        },
+        {
+          "kind": "node",
+          "id": "observe",
+          "x": 490,
+          "y": 510,
+          "w": 300,
+          "h": 80,
+          "text": "Observe the state",
+          "fill": "none",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "accent",
+          "align": "center"
+        },
+        {
+          "kind": "node",
+          "id": "intervene",
+          "x": 64,
+          "y": 310,
+          "w": 290,
+          "h": 85,
+          "text": "Give input or stop",
+          "fill": "none",
+          "font_size": 27,
+          "color": "ink",
+          "stroke": "accent",
+          "align": "center"
+        },
+        {
+          "kind": "edge",
+          "id": "start",
+          "from": "request",
+          "to": "run",
+          "from_side": "right",
+          "to_side": "top"
+        },
+        {
+          "kind": "edge",
+          "id": "report",
+          "from": "run",
+          "to": "observe",
+          "from_side": "bottom",
+          "to_side": "right"
+        },
+        {
+          "kind": "edge",
+          "id": "attention",
+          "from": "observe",
+          "to": "intervene",
+          "from_side": "left",
+          "to_side": "bottom"
+        },
+        {
+          "kind": "edge",
+          "id": "continue",
+          "from": "intervene",
+          "to": "request",
+          "from_side": "top",
+          "to_side": "left"
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 620,
+          "w": 1140,
+          "h": 30,
+          "text": "A local schedule depends on its execution host being available.",
+          "font_size": 17,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "Scheduling starts planned work without requiring a person to initiate each run. It does not make supervision unnecessary. Each run needs a defined task, configuration, maximum duration and behaviour when another run is still active. Accessible history should retain outputs and failures even if automated conversations are hidden from the ordinary session list.\n\nUseful notifications identify the work, the result and any next action. Clearing an alert does not resolve its underlying problem. For installed execution, verify awake-host and running-service requirements, handling of missed executions and continuation after the interface closes. Do not credit a cloud-only scheduler as a local capability.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 4, 5.7 and 8.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "beats": [
+        {
+          "label": "Complete explanation",
+          "focus": []
+        },
+        {
+          "label": "Start with limits",
+          "focus": [
+            "request",
+            "start",
+            "run"
+          ]
+        },
+        {
+          "label": "Observe actual execution",
+          "focus": [
+            "run",
+            "report",
+            "observe"
+          ]
+        },
+        {
+          "label": "Keep intervention available",
+          "focus": [
+            "observe",
+            "attention",
+            "intervene",
+            "continue",
+            "request"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "scene",
+      "title": "Connect company context to usable delivery",
+      "surface": "light",
+      "composition": "integration-bridge",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "Connect company context to usable delivery",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "inputs-label",
+          "x": 64,
+          "y": 180,
+          "w": 330,
+          "h": 45,
+          "text": "COMPANY CONTEXT",
+          "font_size": 23,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "inputs",
+          "x": 64,
+          "y": 270,
+          "w": 300,
+          "h": 175,
+          "text": "Issues\nRepositories\nDocuments",
+          "fill": "none",
+          "font_size": 32,
+          "color": "ink",
+          "padding": 0
+        },
+        {
+          "kind": "rect",
+          "id": "workspace-boundary",
+          "x": 455,
+          "y": 180,
+          "w": 370,
+          "h": 340,
+          "fill": "surface",
+          "stroke": "line",
+          "radius": 16
+        },
+        {
+          "kind": "text",
+          "id": "workspace-label",
+          "x": 480,
+          "y": 218,
+          "w": 320,
+          "h": 50,
+          "text": "Workspace",
+          "font_size": 35,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "applications",
+          "x": 495,
+          "y": 320,
+          "w": 290,
+          "h": 115,
+          "text": "Tools and\nworkflow views",
+          "fill": "none",
+          "font_size": 30,
+          "color": "ink",
+          "stroke": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "outputs-label",
+          "x": 920,
+          "y": 180,
+          "w": 300,
+          "h": 45,
+          "text": "REVIEWABLE OUTPUTS",
+          "font_size": 23,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "outputs",
+          "x": 920,
+          "y": 270,
+          "w": 300,
+          "h": 180,
+          "text": "Changes\nTest evidence\nResearch",
+          "fill": "none",
+          "font_size": 32,
+          "color": "ink",
+          "padding": 0
+        },
+        {
+          "kind": "edge",
+          "id": "in",
+          "from": "inputs",
+          "to": "applications",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "out",
+          "from": "applications",
+          "to": "outputs",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "text",
+          "id": "practical-check",
+          "x": 455,
+          "y": 545,
+          "w": 755,
+          "h": 75,
+          "text": "Verify installation, maintainer, permissions\nand dependencies.",
+          "font_size": 28,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "An extension that could be built is different from an installed, verified capability.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "Applications combine an interface and related AI capabilities to meet a particular need. Connected tools can expose repositories, issue trackers or internal systems. MCP is one protocol used to expose tools and information; it is not a guarantee of permission enforcement or end-to-end integration.\n\nThe source lists practical needs including issue handling, PR review, security scanning, research, presentations and specification-driven development. Credit an actual working solution with a known maintainer and installation route, not something merely possible to develop. Owner's own custom applications should be described as proofs of concept requiring further work and live verification, rather than as production-ready solutions.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 7, 9 and 18.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "Execution and model processing are separate",
+      "surface": "dark",
+      "composition": "ownership-boundaries",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 42,
+          "w": 1152,
+          "h": 110,
+          "text": "Local execution does not imply\nlocal model processing",
+          "font_size": 44,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "rect",
+          "id": "company-boundary",
+          "x": 64,
+          "y": 185,
+          "w": 750,
+          "h": 420,
+          "fill": "surface",
+          "stroke": "line",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "id": "company-label",
+          "x": 90,
+          "y": 210,
+          "w": 680,
+          "h": 45,
+          "text": "USER OR COMPANY CONTROLLED EXECUTION",
+          "font_size": 22,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "local",
+          "x": 100,
+          "y": 290,
+          "w": 270,
+          "h": 85,
+          "text": "Local computer",
+          "fill": "surface",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "host",
+          "x": 100,
+          "y": 480,
+          "w": 270,
+          "h": 85,
+          "text": "Company host",
+          "fill": "surface",
+          "font_size": 28,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "local-model",
+          "x": 480,
+          "y": 385,
+          "w": 280,
+          "h": 90,
+          "text": "Local model option",
+          "fill": "none",
+          "font_size": 26,
+          "color": "ink",
+          "stroke": "line"
+        },
+        {
+          "kind": "node",
+          "id": "external",
+          "x": 940,
+          "y": 260,
+          "w": 275,
+          "h": 120,
+          "text": "External\nmodel service",
+          "fill": "paper",
+          "font_size": 29,
+          "color": "navy",
+          "bold": true
+        },
+        {
+          "kind": "node",
+          "id": "remote-model",
+          "x": 940,
+          "y": 465,
+          "w": 275,
+          "h": 105,
+          "text": "External\nmodel service",
+          "fill": "paper",
+          "font_size": 29,
+          "color": "navy",
+          "bold": true
+        },
+        {
+          "kind": "edge",
+          "id": "external-path",
+          "from": "local",
+          "to": "external",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "host-path",
+          "from": "host",
+          "to": "remote-model",
+          "from_side": "right",
+          "to_side": "left"
+        },
+        {
+          "kind": "edge",
+          "id": "local-path",
+          "from": "local",
+          "to": "local-model",
+          "from_side": "bottom",
+          "to_side": "left",
+          "color": "line"
+        },
+        {
+          "kind": "text",
+          "id": "transmission",
+          "x": 525,
+          "y": 245,
+          "w": 260,
+          "h": 62,
+          "text": "Selected context\nmay leave the host",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 620,
+          "w": 1140,
+          "h": 30,
+          "text": "Conceptual options, not product claims. Vendor-hosted agent execution is outside this paper.",
+          "font_size": 17,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "The paper focuses on installed software running on the user's PC, with company-controlled remote installations assessed separately. A self-managed remote installation is an additional host that owns its own execution, state and configuration. It is not equivalent to a vendor-hosted agent service.\n\nExecution location differs from inference location. A local agent environment can call an external model and transmit context. Likewise locally stored knowledge may have been processed externally. Inspect actual data paths, credentials, memory ownership and host availability. Copying a session to another host does not automatically synchronize files, credentials, memory or workspace state.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 11.9 and 17.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n",
+      "beats": [
+        {
+          "label": "Complete explanation",
+          "focus": []
+        },
+        {
+          "label": "Execution ownership",
+          "focus": [
+            "company-boundary",
+            "company-label",
+            "local",
+            "host"
+          ]
+        },
+        {
+          "label": "Inspect external processing",
+          "focus": [
+            "local",
+            "host",
+            "external",
+            "remote-model",
+            "external-path",
+            "host-path",
+            "transmission"
+          ]
+        },
+        {
+          "label": "Check a local model option",
+          "focus": [
+            "local",
+            "local-model",
+            "local-path"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "scene",
+      "title": "Authority has limits",
+      "surface": "accent",
+      "composition": "statement-with-conditions",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 100,
+          "w": 610,
+          "h": 240,
+          "text": "Authority\nhas limits.",
+          "font_size": 83,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "condition",
+          "x": 64,
+          "y": 440,
+          "w": 580,
+          "h": 145,
+          "text": "Verify enforcement on\nthe actual platform\nand harness.",
+          "font_size": 34,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "access",
+          "x": 760,
+          "y": 115,
+          "w": 450,
+          "h": 48,
+          "text": "Access",
+          "font_size": 35,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "access-detail",
+          "x": 760,
+          "y": 167,
+          "w": 450,
+          "h": 60,
+          "text": "Files, tools and destinations",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "credentials",
+          "x": 760,
+          "y": 245,
+          "w": 450,
+          "h": 48,
+          "text": "Secrets",
+          "font_size": 35,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "credentials-detail",
+          "x": 760,
+          "y": 297,
+          "w": 450,
+          "h": 60,
+          "text": "Credentials and extension trust",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "approval",
+          "x": 760,
+          "y": 375,
+          "w": 450,
+          "h": 48,
+          "text": "Approvals",
+          "font_size": 35,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "approval-detail",
+          "x": 760,
+          "y": 427,
+          "w": 450,
+          "h": 60,
+          "text": "Scope, expiry and revocation",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "audit",
+          "x": 760,
+          "y": 505,
+          "w": 450,
+          "h": 48,
+          "text": "Audit",
+          "font_size": 35,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "audit-detail",
+          "x": 760,
+          "y": 557,
+          "w": 450,
+          "h": 60,
+          "text": "Actions, grants and refusals",
+          "font_size": 24,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "A visible setting or a clean credential scan does not prove complete protection.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "The paper separates sandboxing, mandatory denials, user approvals, extension trust and credential management. These controls have different enforcement points. Approval of a command or a session should not imply permission to weaken company policy. Time-limited automatic approval needs visible scope, expiry and revocation.\n\nSecurity is not established by the existence of a settings page. Inspect platform and harness differences, backend-native tool paths, application privileges, network egress and audit coverage. A credential scan has size and format limits, and a clean scan cannot establish that every secret is absent. Practical testing must verify the effective restrictions in the chosen configuration.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 16.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    },
+    {
+      "layout": "scene",
+      "title": "Evaluate delivery before choosing a product",
+      "surface": "light",
+      "composition": "decision-close",
+      "elements": [
+        {
+          "kind": "text",
+          "id": "title",
+          "x": 64,
+          "y": 70,
+          "w": 600,
+          "h": 220,
+          "text": "Test the work.\nThen choose.",
+          "font_size": 72,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "scope",
+          "x": 64,
+          "y": 340,
+          "w": 560,
+          "h": 100,
+          "text": "The same bounded task.\nThe same acceptance criteria.",
+          "font_size": 32,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "candidates-label",
+          "x": 760,
+          "y": 80,
+          "w": 450,
+          "h": 50,
+          "text": "CANDIDATES NAMED IN THE PAPER",
+          "font_size": 20,
+          "color": "accent",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "candidates",
+          "x": 760,
+          "y": 155,
+          "w": 450,
+          "h": 270,
+          "text": "Kiro Crew\nCognition: Devin Desktop\nAnthropic: Claude Desktop / Code\nOpenAI: ChatGPT desktop / Codex\nCursor: Agents Window\nMicrosoft / GitHub: Copilot app",
+          "font_size": 24,
+          "color": "ink",
+          "bold": false
+        },
+        {
+          "kind": "rect",
+          "id": "evaluation-rule",
+          "x": 64,
+          "y": 490,
+          "w": 1152,
+          "h": 3,
+          "fill": "accent"
+        },
+        {
+          "kind": "text",
+          "id": "quality",
+          "x": 64,
+          "y": 525,
+          "w": 275,
+          "h": 55,
+          "text": "Quality",
+          "font_size": 31,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "quality-detail",
+          "x": 64,
+          "y": 590,
+          "w": 275,
+          "h": 65,
+          "text": "Accepted output",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "time",
+          "x": 360,
+          "y": 525,
+          "w": 275,
+          "h": 55,
+          "text": "Elapsed time",
+          "font_size": 31,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "time-detail",
+          "x": 360,
+          "y": 590,
+          "w": 275,
+          "h": 65,
+          "text": "Start to acceptance",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "cost",
+          "x": 656,
+          "y": 525,
+          "w": 275,
+          "h": 55,
+          "text": "Total cost",
+          "font_size": 31,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "cost-detail",
+          "x": 656,
+          "y": 590,
+          "w": 275,
+          "h": 65,
+          "text": "Execution and models",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "effort",
+          "x": 952,
+          "y": 525,
+          "w": 275,
+          "h": 55,
+          "text": "Human effort",
+          "font_size": 31,
+          "color": "ink",
+          "bold": true
+        },
+        {
+          "kind": "text",
+          "id": "effort-detail",
+          "x": 952,
+          "y": 590,
+          "w": 275,
+          "h": 65,
+          "text": "Guidance and correction",
+          "font_size": 22,
+          "color": "muted",
+          "bold": false
+        },
+        {
+          "kind": "text",
+          "id": "footer",
+          "x": 64,
+          "y": 630,
+          "w": 1140,
+          "h": 30,
+          "text": "Verify permissions, data paths and recovery. Installed scope only. No ranking established.",
+          "font_size": 18,
+          "color": "muted",
+          "bold": false
+        }
+      ],
+      "animate": false,
+      "notes": "These are the six candidates listed in the supplied paper, not an independently verified current inventory of products or features. The paper is a draft evaluation framework and does not provide completed comparative scores or a winner. Names on the slide follow the supplied draft; validate current packaging when preparing a real product selection.\n\nThe pilot is a proposed managerial next step rather than a measured finding. Use the same inputs, task boundaries and acceptance criteria. Record accepted output quality, elapsed time, full execution and model cost, and time spent guiding or correcting the work. Test interruption and permission enforcement. Distinguish documented, source-inspected, runtime-verified and unsupported capabilities, and record local and self-managed remote results separately.\n\n## Source\n\nAgent Commanders: a comparison of local agent-first workspaces. Working draft updated 27 October 2026. Sections 1, 16, 17 and 18.\n\nSource: supplied Agent Commanders working draft, updated 27 October 2026.\n"
+    }
+  ]
+}
