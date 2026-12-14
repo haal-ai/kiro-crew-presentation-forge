@@ -1,0 +1,12 @@
+{
+  "title": "Change review",
+  "message": "A reviewer checks the evidence before a change can proceed.",
+  "status": "Example",
+  "rows": [
+    [{"id":"draft","label":"Author submits change","detail":"Attach the proposed edit and its evidence."}],
+    [{"id":"review","label":"Reviewer checks evidence","detail":"Compare the result with the acceptance criteria."}],
+    [{"id":"accept","label":"Pass: accept change","detail":"Record the decision."},{"id":"revise","label":"Retry: request revisions","detail":"Return feedback to the author."}]
+  ],
+  "edges": [["draft","review"],["review","accept"],["review","revise"]],
+  "sources": ["Illustrative workflow supplied in the example brief"]
+}

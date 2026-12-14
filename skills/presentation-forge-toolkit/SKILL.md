@@ -15,6 +15,15 @@ vendored skill loaded as this agent's prompt:
 `~/.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/SKILL.md`.
 This file only covers the **mechanics**: bootstrap, path resolution, command shapes.
 
+## Concept cards
+
+For a concept card request, follow the bundled `skills/create-concept-card/SKILL.md` before starting any deck workflow. Collect the source location, what the diagram should show, and what the audience should remember. Use the user's output folder or the Presentation Forge workspace. Run the card renderer with system Python 3 and return both the SVG and Mermaid files. This workflow needs no deck environment setup.
+
+```bash
+CARD_SKILL="$HOME/.kiro/crew/apps/presentation-forge/skills/create-concept-card"
+python3 "$CARD_SKILL/scripts/render_card.py" "$BRIEF_JSON" "$OUTPUT_STEM"
+```
+
 ## 0. First-use bootstrap (run silently, idempotent)
 
 For exact playback of an approved PowerPoint, read

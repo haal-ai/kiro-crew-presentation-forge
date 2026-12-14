@@ -21,6 +21,7 @@
     "screen-recording"
   ],
   "highlights": [
+    "Concept cards: use the Presentation Forge authoring chat to create a graphical SVG and an editable Mermaid diagram from the same brief.",
     "Create a podcast: one to four people, as an interview with a host or as a discussion, written from your topic, documents, web pages or project folders.",
     "Local voices: Heart and Michael by default, four more voices to vary, and your own voice recorded or uploaded in the app.",
     "Checked speech: every sentence is turned back into text and compared with the script; missing words, stalls and repeats are spoken again.",
@@ -101,7 +102,8 @@
     "agents/presentation-forge-wording.json"
   ],
   "skills": [
-    "skills/presentation-forge-toolkit"
+    "skills/presentation-forge-toolkit",
+    "skills/create-concept-card"
   ],
   "setup": {
     "onInstall": "scripts/install.sh",

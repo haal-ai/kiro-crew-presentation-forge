@@ -40,6 +40,8 @@ Author structured presentations from **one JSON deck model** and render the same
 
 It also supports these workflows:
 
+- **Concept cards.** In the Presentation Forge authoring chat, ask for a concept card. Supply the source, the relationship to show, and the message for the audience. The bundled skill creates a standalone SVG and editable Mermaid file with local Python 3.
+
 - **Explain a demo.** Give an application address and a demonstration brief, with an
   optional source folder. Playwright records a real journey through Kiro Crew, a
   Crew app or another accessible web application. Local Chatterbox narration uses

@@ -4,6 +4,7 @@
   "prompt": "file://~/.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/SKILL.md",
   "resources": [
     "file://.kiro/crew/apps/presentation-forge/skills/presentation-forge-toolkit/SKILL.md",
+    "file://.kiro/crew/apps/presentation-forge/skills/create-concept-card/SKILL.md",
     "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/deck.schema.json",
     "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/layouts.md",
     "file://.kiro/crew/apps/presentation-forge/vendor/presentation-forge/render-presentation-slide/references/narration.md",
@@ -31,6 +32,6 @@
       "allowedCommands": []
     }
   },
-  "welcomeMessage": "Describe a presentation, research topic or recording to re-voice. For a live application walkthrough, open Presentation Forge and choose Explain a demo: give the application address, what to demonstrate, and optionally its source folder. The demo workflow records real Playwright actions and adds local Heart/Michael narration.",
+  "welcomeMessage": "Ask me to create a concept card from a source, what you want to show, and your message. Describe a presentation, research topic or recording to re-voice. For a live application walkthrough, open Presentation Forge and choose Explain a demo: give the application address, what to demonstrate, and optionally its source folder. The demo workflow records real Playwright actions and adds local Heart/Michael narration.",
   "model": "auto"
 }
